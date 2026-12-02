@@ -56,6 +56,12 @@ O arquivo `ghost-rider.js` define os troféus bilíngues, o roadmap em quatro et
 
 Os ícones da pasta `assets/gr-trophy-art` são arte original simples, feita para o RetroProfiles. A capa `assets/covers/ghost-rider-cover.webp` foi fornecida pelo usuário.
 
+## Guia de 28 troféus de Dragon Ball Z: Sagas
+
+O arquivo `dragon-ball-z-sagas.js` define os troféus bilíngues, o roadmap em três etapas, os checklists e os vídeos do jogo de PlayStation 2 (Avalanche Software, Atari, 2005). Os troféus cobrem as 19 fases da história, da chegada de Raditz até o Cell Perfeito, a Sala do Pêndulo, os personagens secretos (Broly, Bardock, Kuririn, Tenshinhan e Yamcha), o cooperativo, as Esferas do Dragão, as cápsulas e as melhorias. A lista de fases segue os títulos da série de vídeos do canal PlayGamesLK, que também fornece os vídeos de cada fase. As condições de desbloqueio seguem guias e prévias da época e estão indicadas como tal no guia. O progresso fica em `retroprofiles-dbz-v1` e os checklists em `retroprofiles-dbz-guide-v1`.
+
+Os ícones da pasta `assets/dbz-trophy-art` e a capa `assets/covers/dragon-ball-z-sagas-cover.svg` são arte original simples, feita para o RetroProfiles. A capa é provisória e pode ser trocada por uma imagem fornecida pelo usuário.
+
 ## Login e sincronização entre dispositivos
 
 O arquivo `account-sync.js` adiciona login com conta Google ou com e-mail e senha (Firebase Authentication) e guarda o progresso no Firestore, no documento `users/{uid}`. Ele espelha toda chave do `localStorage` que começa com `retroprofiles-` ou `rp-`: troféus, datas de conquista, checklists dos guias e preferências. Cada alteração sobe para a nuvem em menos de um segundo. Os outros dispositivos conectados recebem a mudança na hora e recarregam a página.
