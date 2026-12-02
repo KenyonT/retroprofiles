@@ -90,11 +90,13 @@ const ootTrophyData = [
     'Na margem de Lake Hylia, toque oito notas para Bonooru enquanto criança e anote a sequência. Volte adulto e repita as mesmas notas para ele. A música invoca Pierre nos pontos em que Navi sinalizar, criando um alvo para Hookshot ou Longshot.'],
   ['b','Full Wardrobe','Guarda-roupa Completo','Collect all three tunics and all three pairs of boots.','Tenha todas as túnicas e botas.','goron-tunic.png','COLLECTABLE',
     'A Kokiri Tunic e as Kokiri Boots são iniciais. Obtenha a Goron Tunic com o jovem Goron em Goron City e a Zora Tunic descongelando King Zora com Blue Fire. As Iron Boots ficam na Ice Cavern, e as Hover Boots no Shadow Temple.'],
-];
+].map(([tier,title,portugueseTitle,englishDescription,description,art,tag,tip])=>({
+  tier,title,portugueseTitle,englishDescription,description,art,tag,tip,
+}));
 
 const ootTrophyListText = {
-  en: ootTrophyData.map(t=>t[3]),
-  pt: ootTrophyData.map(t=>t[2]),
+  en: ootTrophyData.map(t=>t.englishDescription),
+  pt: ootTrophyData.map(t=>t.portugueseTitle),
   secrets: [1,26,29],
 };
 
@@ -108,7 +110,7 @@ const ootRoadmap = [
 
 const ootGuideTags = [
   ['STORY','STORY'],['COLLECTABLE','COLLECTABLE'],['SIDE QUEST','SIDE QUEST'],['MINIGAME','MINIGAME'],
-].map(([label,tag])=>[label,ootTrophyData.flatMap((t,i)=>t[7]===tag?[i]:[])]);
+].map(([label,tag])=>[label,ootTrophyData.flatMap((t,i)=>t.tag===tag?[i]:[])]);
 
 const ootGuideChecklists = {
   2:['Kokiri Forest / Lost Woods / Sacred Forest Meadow','Hyrule Field / Market / Castle','Kakariko / Graveyard','Death Mountain / Goron City','Zora’s River / Domain / Fountain','Lake Hylia / Lon Lon Ranch','Gerudo Valley / Fortress / Desert','Todas as dungeons'],
