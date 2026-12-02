@@ -124,10 +124,10 @@ const ootrChecklists = {
 };
 
 const ootrTrophyVideos = {
-  2:{id:'HAWjxTJVT6A',title:'As 100 Gold Skulltulas do remake, do início ao fim (Switch 2)',credit:''},
-  3:{id:'FEsNEmLUGL8',title:'Os 36 Pedaços de Coração do remake, em ordem (Switch 2)',credit:'HarryNinetyFour'},
-  48:{id:'Vp-PELSrlAU',title:'Como chegar ao Hall of Fallen Foes',credit:''},
-  50:{id:'Y2KjdGsDMO4',title:'Trial of the Hero of Time — maratona final de chefes (spoilers)',credit:''},
+  2:{id:'HAWjxTJVT6A',title:'As 100 Gold Skulltulas do remake, do início ao fim (Switch 2)',credit:'vAnother Level'},
+  3:{id:'FEsNEmLUGL8',title:'Os 36 Pedaços de Coração do remake, em ordem (Switch 2)',credit:'YTSunny'},
+  48:{id:'Vp-PELSrlAU',title:'Como chegar ao Hall of Fallen Foes',credit:'Ape Knight Gaming'},
+  50:{id:'Y2KjdGsDMO4',title:'Trial of the Hero of Time — maratona final de chefes (spoilers)',credit:'BeardBear'},
 };
 
 const ootrChecklistKey = 'retroprofiles-ootr-guide-v1';
