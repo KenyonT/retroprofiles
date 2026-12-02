@@ -37,3 +37,9 @@ O arquivo `silent-hill-4.js` define a ordem da campanha, os troféus bilíngues,
 O arquivo `ocarina-of-time-remake.js` define o remake de Nintendo Switch 2, lançado em 5 de novembro de 2026. Os IDs 0–44 reaproveitam os troféus e os textos do guia de N64 (`ocarina-of-time-guide.js`), porque o remake mantém a história, as regiões e as dungeons. Os IDs 45–50 cobrem os recursos novos: botão de pulo, ocarina pelo microfone, Threads of Time e Hall of Fallen Foes (revanche e maratona de chefes). O progresso fica em `retroprofiles-ootr-v1` e não se mistura com o de N64. As quantidades de colecionáveis seguem a versão original e devem ser conferidas no jogo.
 
 Os ícones dos troféus reaproveitam a pasta `oot-trophy-art`. A capa `ocarina-of-time-remake-cover.webp` foi fornecida para o RetroProfiles. O layout usa as classes `sh4-*` do guia de Silent Hill 4, que funcionam como estilos genéricos de guia.
+
+## Guia de 38 troféus de A Link to the Past
+
+O arquivo `a-link-to-the-past.js` define os troféus bilíngues, as quatro etapas do roadmap, os checklists e os vídeos do SNES. Ele substitui o código antigo que ficava dentro do `index.html`. Na primeira abertura, o RetroProfiles migra os 26 troféus da lista antiga (`retroprofiles-alttp-v1`) para os IDs novos, copia as datas de conquista para o espaço `alttp-38` e leva junto as marcações dos checklists. A platina é recalculada sobre os 38 troféus.
+
+Os doze troféus novos cobrem Ice Rod, Magic Cape, Cane of Byrna, Magical Boomerang, Bug-Catching Net, Zora’s Flippers, a Tempered Sword, o inventário completo e os quatro minigames da Village of Outcasts e de Kakariko. Como a Zelda Dungeon não estava acessível ao montar o guia, esses troféus reaproveitam os sprites da pasta `alttp-trophy-art`.
