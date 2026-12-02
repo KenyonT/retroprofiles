@@ -50,6 +50,12 @@ O arquivo `donkey-kong-country.js` define os troféus bilíngues, o roadmap em t
 
 Os ícones da pasta `dkc-trophy-art` são arte original simples, feita para o RetroProfiles. A capa (`donkey-kong-country-cover.webp`) foi fornecida pelo usuário. Algumas dicas, como a fase em que Expresso aparece pela primeira vez, foram escritas de forma genérica porque não puderam ser conferidas em fonte confiável.
 
+## Guia de 30 troféus de Ghost Rider
+
+O arquivo `ghost-rider.js` define os troféus bilíngues, o roadmap em quatro etapas, os checklists e os vídeos do jogo de PlayStation 2 (Climax, 2K Games, 2007). Os troféus cobrem os chefes dos 30 capítulos (Terrorsmith, Vengeance, os Elementais da Terra e da Água, Lilith, Blackout, Scarecrow, Muck Monster e Blackheart), capítulos marcantes, a loja de almas (golpes, vida, espírito, quadrinhos, artes e vídeos), os visuais desbloqueáveis (Blade, Ghost Rider 2099, Ultimate Ghost Rider, Vengeance e Classic Ghost Rider) e a dificuldade Extreme. A lista de capítulos e chefes segue os títulos da série de vídeos do canal Mirauder's Gaming. As condições de desbloqueio dos visuais seguem guias de truques e estão indicadas como tal no guia. O progresso fica em `retroprofiles-gr-v1` e os checklists em `retroprofiles-gr-guide-v1`.
+
+Os ícones da pasta `gr-trophy-art` e a capa `ghost-rider-cover.svg` são arte original simples, feita para o RetroProfiles. A capa é provisória e pode ser trocada por uma imagem fornecida pelo usuário.
+
 ## Login e sincronização entre dispositivos
 
 O arquivo `account-sync.js` adiciona login com conta Google ou com e-mail e senha (Firebase Authentication) e guarda o progresso no Firestore, no documento `users/{uid}`. Ele espelha toda chave do `localStorage` que começa com `retroprofiles-` ou `rp-`: troféus, datas de conquista, checklists dos guias e preferências. Cada alteração sobe para a nuvem em menos de um segundo. Os outros dispositivos conectados recebem a mudança na hora e recarregam a página.

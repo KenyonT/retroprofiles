@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><defs><radialGradient id="f" cx="50%" cy="85%" r="80%"><stop offset="0" stop-color="#ff7a1a"/><stop offset=".55" stop-color="#7a1200"/><stop offset="1" stop-color="#0a0100"/></radialGradient></defs>
+<rect width="400" height="400" fill="url(#f)"/>
+<g fill="#ffb21a" opacity=".85"><path d="M40 400c10-60 50-70 40-140 30 30 40 70 40 90 10-50 30-90 30-150 40 50 60 90 50 160 15-25 20-50 15-80 40 40 55 90 45 120Z"/><path d="M220 400c10-60 50-70 40-140 30 30 40 70 40 90 10-50 30-90 30-150 40 50 60 90 50 160Z"/></g>
+<g transform="translate(200 250) scale(3.4) translate(-32 -34)"><path d="M32 18c-10 0-16 7-16 15 0 5 2 8 5 10v6h22v-6c3-2 5-5 5-10 0-8-6-15-16-15Z" fill="#f2eadb" stroke="#1a0300" stroke-width="2"/><ellipse cx="26" cy="34" rx="4" ry="4.5" fill="#ff3a00"/><ellipse cx="38" cy="34" rx="4" ry="4.5" fill="#ff3a00"/><path d="M30 41l2-3 2 3Z" fill="#1a0300"/><path d="M25 49v-4M29 49v-4M33 49v-4M37 49v-4" stroke="#1a0300" stroke-width="1.2"/></g>
+<g font-family="Arial Black,Arial,sans-serif" font-weight="900" text-anchor="middle" paint-order="stroke" stroke-linejoin="round">
+<text x="200" y="92" font-size="70" fill="#ffd23a" stroke="#1a0300" stroke-width="10">GHOST</text>
+<text x="200" y="160" font-size="70" fill="#ffd23a" stroke="#1a0300" stroke-width="10">RIDER</text></g>
+</svg>
