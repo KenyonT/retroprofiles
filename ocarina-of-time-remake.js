@@ -48,7 +48,7 @@ const ootRemake = {
   platformName: 'Nintendo Switch 2',
   route: 'data-page="ootr-guide"',
   hash: 'ocarina-of-time-remake-guide',
-  coverPath: 'ocarina-of-time-remake-cover.svg',
+  coverPath: 'ocarina-of-time-remake-cover.webp',
   cover: () => `<div class="cover ootr-cover"><img src="${ootRemake.coverPath}" alt=""></div>`,
   difficulty: '4/10',
   playthroughs: 1,
