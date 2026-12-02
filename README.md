@@ -54,7 +54,7 @@ Os ícones da pasta `dkc-trophy-art` são arte original simples, feita para o Re
 
 O arquivo `ghost-rider.js` define os troféus bilíngues, o roadmap em quatro etapas, os checklists e os vídeos do jogo de PlayStation 2 (Climax, 2K Games, 2007). Os troféus cobrem os chefes dos 30 capítulos (Terrorsmith, Vengeance, os Elementais da Terra e da Água, Lilith, Blackout, Scarecrow, Muck Monster e Blackheart), capítulos marcantes, a loja de almas (golpes, vida, espírito, quadrinhos, artes e vídeos), os visuais desbloqueáveis (Blade, Ghost Rider 2099, Ultimate Ghost Rider, Vengeance e Classic Ghost Rider) e a dificuldade Extreme. A lista de capítulos e chefes segue os títulos da série de vídeos do canal Mirauder's Gaming. As condições de desbloqueio dos visuais seguem guias de truques e estão indicadas como tal no guia. O progresso fica em `retroprofiles-gr-v1` e os checklists em `retroprofiles-gr-guide-v1`.
 
-Os ícones da pasta `gr-trophy-art` e a capa `assets/covers/ghost-rider-cover.svg` são arte original simples, feita para o RetroProfiles. A capa é provisória e pode ser trocada por uma imagem fornecida pelo usuário.
+Os ícones da pasta `assets/gr-trophy-art` são arte original simples, feita para o RetroProfiles. A capa `assets/covers/ghost-rider-cover.webp` foi fornecida pelo usuário.
 
 ## Login e sincronização entre dispositivos
 

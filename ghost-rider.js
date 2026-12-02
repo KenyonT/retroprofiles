@@ -86,7 +86,7 @@ const ghostRider = {
   platformName: 'PlayStation 2',
   route: 'data-page="gr-guide"',
   hash: 'ghost-rider-guide',
-  coverPath: 'assets/covers/ghost-rider-cover.svg',
+  coverPath: 'assets/covers/ghost-rider-cover.webp',
   cover: () => `<div class="cover gr-cover"><img src="${ghostRider.coverPath}" alt=""></div>`,
   difficulty: '4/10',
   playthroughs: 2,
