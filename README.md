@@ -16,7 +16,7 @@ As miniaturas dos 40 troféus usam imagens do jogo. Os itens, memorandos e captu
 
 ## Arte dos troféus de Ocarina of Time
 
-Os chefes e os itens usam os modelos e ícones do Nintendo 64 da galeria de [chefes](https://www.zeldadungeon.net/wiki/Gallery:Ocarina_of_Time_Bosses) e de [itens](https://www.zeldadungeon.net/wiki/Gallery:Ocarina_of_Time_Items) da Zelda Dungeon Wiki. A arte de [Link e Epona](https://www.zeldadungeon.net/wiki/Epona) e o modelo da [Great Fairy](https://www.zeldadungeon.net/wiki/Great_Fairy) vêm da mesma wiki. A Triforce da platina é a imagem que já estava no RetroProfiles. The Legend of Zelda é da Nintendo.
+Os chefes e os itens usam os modelos e ícones do Nintendo 64 da galeria de [chefes](https://www.zeldadungeon.net/wiki/Gallery:Ocarina_of_Time_Bosses) e de [itens](https://www.zeldadungeon.net/wiki/Gallery:Ocarina_of_Time_Items) da Zelda Dungeon Wiki. A arte de [Link e Epona](https://www.zeldadungeon.net/wiki/Epona) e o modelo da [Great Fairy](https://www.zeldadungeon.net/wiki/Great_Fairy) vêm da mesma wiki. A Triforce da platina é a imagem que já estava no RetroProfiles. A capa `ocarina-of-time-cover.webp` foi fornecida para o RetroProfiles e é um recorte quadrado em volta do logo. The Legend of Zelda é da Nintendo.
 
 ## Arte dos troféus de A Link to the Past
 
