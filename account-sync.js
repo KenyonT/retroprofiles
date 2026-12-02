@@ -17,7 +17,7 @@
   let deviceId = store.getItem(DEVICE_KEY);
   if (!deviceId) { deviceId = Math.random().toString(36).slice(2) + Date.now().toString(36); rawSet.call(store, DEVICE_KEY, deviceId); }
 
-  let backend = null, user = null, applying = false, timer = null, status = 'idle', unsubscribe = null;
+  let backend = null, user = null, applying = false, timer = null, status = 'idle', unsubscribe = null, authKnown = false;
 
   // ---------- local snapshot / apply ----------
   function localData() {
@@ -94,6 +94,7 @@
   async function onUser(u) {
     if (unsubscribe) { unsubscribe(); unsubscribe = null; }
     user = u;
+    authKnown = true;
     render();
     if (!u) return;
     setStatus('saving');
@@ -140,6 +141,8 @@
 
   function setStatus(s) { status = s; render(); }
   function render() {
+    btn.style.visibility = authKnown ? '' : 'hidden';
+    if (account) account.style.display = user ? '' : 'none'; // the profile menu only makes sense when signed in
     const label = !user ? 'SIGN IN' : status === 'saving' ? 'SAVING…' : status === 'offline' ? 'OFFLINE' : 'SYNCED';
     btn.innerHTML = '<span class="rp-auth-dot ' + (user ? status : '') + '"></span><span class="rp-auth-label">' + label + '</span>';
     btn.title = user ? 'Signed in as ' + (user.email || 'account') : 'Sign in to sync your progress across devices';
@@ -235,5 +238,5 @@
 
   render();
   try { const t = sessionStorage.getItem('rpsync-toast'); if (t) { sessionStorage.removeItem('rpsync-toast'); const d = document.createElement('div'); d.className = 'rp-auth-toast'; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 4500); } } catch {}
-  ready().then(b => { backend = b; b.onAuth(onUser); }).catch(e => { console.warn('RetroProfiles sign-in unavailable', e); btn.hidden = true; });
+  ready().then(b => { backend = b; b.onAuth(onUser); }).catch(e => { console.warn('RetroProfiles sign-in unavailable', e); btn.hidden = true; if (account) account.style.display = ''; });
 })();
