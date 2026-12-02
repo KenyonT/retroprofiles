@@ -116,7 +116,7 @@ body.sh4-view .hero{background-image:linear-gradient(0deg,#120f16,#392322 70%,#2
 @media(max-width:760px){
   .sh4-view .game-side-cover img{object-fit:cover;object-position:center 65%}
 }
-</style></head><body><div class="hero" id="hero"><div class="art"></div><svg class="crest" viewBox="0 0 300 240"><g fill="#f4d77b" stroke="#fff4c1" stroke-width="2"><path d="M150 12L82 126H218Z"/><path d="M82 126L14 240H150Z"/><path d="M218 126L150 240H286Z"/></g></svg><header><nav class="wrap"><a class="logo" data-page="home"><b>RETRO</b>PROFILES<small>RP · v0.8</small></a><a class="navlink" data-page="home">Home</a><a class="navlink" data-page="forums">Forums</a><a class="navlink" href="#guides" data-page="guide-catalog">Guides</a><a class="navlink" data-page="leaderboard">Leaderboard</a><a class="navlink" data-page="games">Games</a><a class="navlink" data-page="trophies">Trophies</a><a class="navlink account" data-page="profile" id="account"></a></nav></header><div class="feature"><div class="profilecard" id="profilecard"></div><div class="lookup"><form class="searchrow" id="lookup"><input id="name" placeholder="Enter a RetroProfiles Name" required maxlength="32"><button class="btn">Update User</button></form><div class="lookupcols"><div><b>Recently viewed</b><br><a style="color:#d4c5ef" data-page="profile" id="recent"></a></div><div><b>Profile tracking</b><br>Manual · Local storage<br>No online account required</div></div></div></div><div class="stats wrap" id="stats"></div></div><div class="wrap"><main class="main" id="main"></main></div><div class="footer">RetroProfiles • Projeto independente de conquistas retrô</div><script src="silent-hill-4.js?v=44f25f12bc"></script><script>
+</style></head><body><div class="hero" id="hero"><div class="art"></div><svg class="crest" viewBox="0 0 300 240"><g fill="#f4d77b" stroke="#fff4c1" stroke-width="2"><path d="M150 12L82 126H218Z"/><path d="M82 126L14 240H150Z"/><path d="M218 126L150 240H286Z"/></g></svg><header><nav class="wrap"><a class="logo" data-page="home"><b>RETRO</b>PROFILES<small>RP · v0.8</small></a><a class="navlink" data-page="home">Home</a><a class="navlink" data-page="forums">Forums</a><a class="navlink" href="#guides" data-page="guide-catalog">Guides</a><a class="navlink" data-page="leaderboard">Leaderboard</a><a class="navlink" data-page="games">Games</a><a class="navlink" data-page="trophies">Trophies</a><a class="navlink account" data-page="profile" id="account"></a></nav></header><div class="feature"><div class="profilecard" id="profilecard"></div><div class="lookup"><form class="searchrow" id="lookup"><input id="name" placeholder="Enter a RetroProfiles Name" required maxlength="32"><button class="btn">Update User</button></form><div class="lookupcols"><div><b>Recently viewed</b><br><a style="color:#d4c5ef" data-page="profile" id="recent"></a></div><div><b>Profile tracking</b><br>Manual · Local storage<br>No online account required</div></div></div></div><div class="stats wrap" id="stats"></div></div><div class="wrap"><main class="main" id="main"></main></div><div class="footer">RetroProfiles • Projeto independente de conquistas retrô</div><script src="silent-hill-4.js?v=1102d2bc2b"></script><script>
 const T=[
 ['p','The Hero of Time','Obtenha todos os outros troféus.'],
 ['b','The Adventure Begins','Obtenha a Kokiri Sword e o Deku Shield.'],
@@ -337,6 +337,18 @@ const gameSidebarInfo = {
     guideAction:silentHill4.route,metadata:[['Developer','Team Silent'],['Publisher','Konami'],['Genre','Survival horror'],['Platform','PlayStation 2'],['Release','2004'],['Players','Single player']]
   }
 };
+
+function guideVideo({id,title,credit,start=0}){
+  const videoId=encodeURIComponent(id);
+  const label=esc(title);
+  const embedTime=start>0?`?start=${start}`:'';
+  const watchTime=start>0?`&amp;t=${start}`:'';
+  return `<details class="heart-video" lang="pt-BR">
+    <summary>Vídeo · ${label}</summary>
+    <iframe src="https://www.youtube-nocookie.com/embed/${videoId}${embedTime}" title="${label}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    <p>${esc(credit)} · <a href="https://www.youtube.com/watch?v=${videoId}${watchTime}" target="_blank" rel="noopener">Assistir no YouTube</a></p>
+  </details>`;
+}
 
 function gameGuideShortcut(id){
   const game = gameSidebarInfo[id];

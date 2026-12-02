@@ -58,6 +58,30 @@ const sh4TrophyListText = {
   secrets: [3,4,5,6,7,11],
 };
 
+const sh4TrophyVideos = {
+  2: {
+    id:'6dD03FaQ70Q',start:13151,
+    title:'Hospital World — encontre Eileen no PS2',
+    credit:'LongplayArchive · Spazbo4',
+  },
+  3: {
+    id:'4FFOLDrOOTk',
+    title:'Walter Sullivan — cordão umbilical e as oito lanças',
+    credit:'Baldy Pain',
+  },
+  8: {
+    id:'hQXupiLYLVI',
+    title:'Os 52 memorandos na rota de 10 estrelas',
+    credit:'RuminInLove',
+  },
+};
+
+const sh4EndingVideo = {
+  id:'RcUz_700bi4',
+  title:'Os quatro finais (spoilers)',
+  credit:'Tasty Leech',
+};
+
 const sh4TrophyRoute = 'data-page="sh4-trophies"';
 
 function sh4Progress() {
@@ -153,6 +177,7 @@ function sh4GuideContent(earned) {
       <thead><tr><th scope="col">Eileen</th><th scope="col">80% or more</th><th scope="col">Less than 80%</th></tr></thead>
       <tbody><tr><th scope="row">Survives</th><td>Escape</td><td>Mother</td></tr><tr><th scope="row">Dies</th><td>Eileen’s Death</td><td>21 Sacraments</td></tr></tbody>
     </table><p>As porcentagens se referem às assombrações que ocorreram no 302. Exorcize todas na rota limpa para ter margem.</p></div>
+    ${guideVideo(sh4EndingVideo)}
     <div class="guide-intro"><h3 lang="en">Walkthrough &amp; References</h3></div>
     <ul class="sh4-references">
       <li><a href="https://www.silenthillmemories.net/sh4/walkthrough_01_room_302_en.htm" lang="en">Chapter Walkthrough</a></li>
@@ -256,6 +281,7 @@ function renderSilentHill4(main) {
     return `<article id="sh4-trophy-${i}" class="guide-detail sh4-guide-entry" tabindex="-1" data-sh4-earned="${complete}">
       <div class="trophy sh4-guide-trophy ${complete?'earned':''}">${header}</div>
       <p class="sh4-trophy-walkthrough" lang="pt-BR">${walkthrough}</p>
+      ${sh4TrophyVideos[i]?guideVideo(sh4TrophyVideos[i]):''}
     </article>`;
   }).join('');
   main.innerHTML = `<div class="gamebar">
