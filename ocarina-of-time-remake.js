@@ -30,7 +30,7 @@ const ootrTrophyData = [
     tier,title,portugueseTitle,englishDescription,description,art,tag,tip,
   })),
 ];
-ootrTrophyData[0] = {...ootrTrophyData[0],title:'Legend Reborn',portugueseTitle:'Lenda Renascida'};
+ootrTrophyData[0] = {...ootrTrophyData[0],title:'Legend Reborn',portugueseTitle:'Lenda Renascida',art:'remake-platinum.webp'};
 
 const ootrTrophyOrder = [
   0,
