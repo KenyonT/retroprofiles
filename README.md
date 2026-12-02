@@ -13,3 +13,7 @@ Cadastre dificuldade, número de campanhas e horas estimadas no objeto do jogo. 
 ## Arte dos troféus de Silent Hill 4
 
 As miniaturas dos 15 troféus usam imagens do jogo. Os itens, memorandos e capturas dos modos extras vêm de [Silent Hill Memories](https://www.silenthillmemories.net/sh4/items_en.htm), com referências nas páginas de [armas](https://www.silenthillmemories.net/sh4/weapons_en.htm), [suprimentos](https://www.silenthillmemories.net/sh4/supplies_en.htm), [memorandos](https://www.silenthillmemories.net/sh4/memos_en.htm) e [desbloqueáveis](https://www.silenthillmemories.net/sh4/unlockables_secrets_en.htm). A miniatura de Ten Stars vem da [rota de 10,2 estrelas de RuminInLove](https://www.youtube.com/watch?v=hQXupiLYLVI). Silent Hill 4: The Room é da Konami.
+
+## Arte dos troféus de Ocarina of Time
+
+Os chefes e os itens usam os modelos e ícones do Nintendo 64 da galeria de [chefes](https://www.zeldadungeon.net/wiki/Gallery:Ocarina_of_Time_Bosses) e de [itens](https://www.zeldadungeon.net/wiki/Gallery:Ocarina_of_Time_Items) da Zelda Dungeon Wiki. A arte de [Link e Epona](https://www.zeldadungeon.net/wiki/Epona) e o modelo da [Great Fairy](https://www.zeldadungeon.net/wiki/Great_Fairy) vêm da mesma wiki. A Triforce da platina é a imagem que já estava no RetroProfiles. The Legend of Zelda é da Nintendo.
