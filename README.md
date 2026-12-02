@@ -31,3 +31,9 @@ Referências para atividades da versão original de N64: [minigames](https://zel
 ## Guia de 40 troféus de Silent Hill 4
 
 O arquivo `silent-hill-4.js` define a ordem da campanha, os troféus bilíngues, o roadmap e os checklists. A migração preserva os troféus equivalentes e as datas de registro no perfil local. A platina é recalculada sobre a lista nova.
+
+## Guia de 51 troféus de Ocarina of Time (Remake)
+
+O arquivo `ocarina-of-time-remake.js` define o remake de Nintendo Switch 2, lançado em 5 de novembro de 2026. Os IDs 0–44 reaproveitam os troféus e os textos do guia de N64 (`ocarina-of-time-guide.js`), porque o remake mantém a história, as regiões e as dungeons. Os IDs 45–50 cobrem os recursos novos: botão de pulo, ocarina pelo microfone, Threads of Time e Hall of Fallen Foes (revanche e maratona de chefes). O progresso fica em `retroprofiles-ootr-v1` e não se mistura com o de N64. As quantidades de colecionáveis seguem a versão original e devem ser conferidas no jogo.
+
+Os ícones dos troféus reaproveitam a pasta `oot-trophy-art`. A capa `ocarina-of-time-remake-cover.svg` é uma ilustração original provisória; troque o `coverPath` em `ocarina-of-time-remake.js` se quiser usar a arte oficial. O layout usa as classes `sh4-*` do guia de Silent Hill 4, que funcionam como estilos genéricos de guia.
