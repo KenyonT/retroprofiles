@@ -21,3 +21,9 @@ Os chefes e os itens usam os modelos e ícones do Nintendo 64 da galeria de [che
 ## Arte dos troféus de A Link to the Past
 
 Os sprites de personagens, chefes e itens do SNES vêm das galerias de [Zelda](https://www.zeldadungeon.net/wiki/Gallery:Zelda), [chefes](https://www.zeldadungeon.net/wiki/Gallery:A_Link_to_the_Past_Bosses) e [itens](https://www.zeldadungeon.net/wiki/Gallery:A_Link_to_the_Past_Items) da Zelda Dungeon Wiki. A captura do segundo confronto com Agahnim vem do [guia da Ganon’s Tower](https://www.zeldadungeon.net/a-link-to-the-past-walkthrough/ganons-tower/). O ícone de Half Magic usa a [barra de magia de A Link to the Past](https://www.zeldadungeon.net/wiki/Magic_Meter). A platina usa a Triforce já disponível no RetroProfiles.
+
+## Guia de 45 troféus de Ocarina of Time
+
+O arquivo `ocarina-of-time-guide.js` define os troféus bilíngues, as cinco etapas do roadmap, os checklists e a migração dos registros da lista antiga. Ao abrir a versão nova, o RetroProfiles copia os objetivos equivalentes e preserva as datas antigas quando elas existem. A lista antiga fica no armazenamento local anterior. A platina é recalculada sobre os 45 troféus.
+
+Referências para atividades da versão original de N64: [minigames](https://zelda.mtwildwood.net/ocarina-of-time-n64/minigames/), [melhorias](https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Upgrades), [Máscara da Verdade](https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Masks), [Hylian Loach](https://www.zeldadungeon.net/wiki/Hylian_Loach) e [Canção do Espantalho](https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Scarecrow_Song).
