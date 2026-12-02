@@ -97,7 +97,7 @@ const donkeyKongCountry = {
   platformName: 'Super Nintendo',
   route: 'data-page="dkc-guide"',
   hash: 'donkey-kong-country-guide',
-  coverPath: 'donkey-kong-country-cover.webp',
+  coverPath: 'assets/covers/donkey-kong-country-cover.webp',
   cover: () => `<div class="cover dkc-cover"><img src="${donkeyKongCountry.coverPath}" alt=""></div>`,
   difficulty: '5/10',
   playthroughs: 1,
@@ -110,7 +110,7 @@ const dkcTrophyRoute = 'data-page="dkc-trophies"';
 
 function dkcTrophyBadge(i) {
   const {art} = dkcTrophyRecords[i];
-  return `<span class="sh4-trophy-art dkc-trophy-art" data-art="${art}"><img src="dkc-trophy-art/${art}.svg" alt="" loading="lazy"></span>`;
+  return `<span class="sh4-trophy-art dkc-trophy-art" data-art="${art}"><img src="assets/dkc-trophy-art/${art}.svg" alt="" loading="lazy"></span>`;
 }
 
 const dkcTrophyListText = {

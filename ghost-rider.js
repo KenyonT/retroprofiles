@@ -86,7 +86,7 @@ const ghostRider = {
   platformName: 'PlayStation 2',
   route: 'data-page="gr-guide"',
   hash: 'ghost-rider-guide',
-  coverPath: 'ghost-rider-cover.svg',
+  coverPath: 'assets/covers/ghost-rider-cover.svg',
   cover: () => `<div class="cover gr-cover"><img src="${ghostRider.coverPath}" alt=""></div>`,
   difficulty: '4/10',
   playthroughs: 2,
@@ -99,7 +99,7 @@ const grTrophyRoute = 'data-page="gr-trophies"';
 
 function grTrophyBadge(i) {
   const {art} = grTrophyRecords[i];
-  return `<span class="sh4-trophy-art gr-trophy-art" data-art="${art}"><img src="gr-trophy-art/${art}.svg" alt="" loading="lazy"></span>`;
+  return `<span class="sh4-trophy-art gr-trophy-art" data-art="${art}"><img src="assets/gr-trophy-art/${art}.svg" alt="" loading="lazy"></span>`;
 }
 
 const grTrophyListText = {

@@ -48,7 +48,7 @@ const ootRemake = {
   platformName: 'Nintendo Switch 2',
   route: 'data-page="ootr-guide"',
   hash: 'ocarina-of-time-remake-guide',
-  coverPath: 'ocarina-of-time-remake-cover.webp',
+  coverPath: 'assets/covers/ocarina-of-time-remake-cover.webp',
   cover: () => `<div class="cover ootr-cover"><img src="${ootRemake.coverPath}" alt=""></div>`,
   difficulty: '4/10',
   playthroughs: 1,
@@ -59,7 +59,7 @@ const ootRemake = {
 
 function ootrTrophyBadge(i) {
   const {art} = ootrTrophyData[i];
-  return `<span class="sh4-trophy-art ootr-trophy-art" data-art="${art}"><img src="oot-trophy-art/${art}" alt="" loading="lazy"></span>`;
+  return `<span class="sh4-trophy-art ootr-trophy-art" data-art="${art}"><img src="assets/oot-trophy-art/${art}" alt="" loading="lazy"></span>`;
 }
 
 const ootrTrophyListText = {

@@ -401,7 +401,7 @@ const alttp = {
   platformName: 'Super Nintendo',
   route: 'data-page="alttp-guide"',
   hash: 'a-link-to-the-past-guide',
-  coverPath: 'a-link-to-the-past-cover.webp',
+  coverPath: 'assets/covers/a-link-to-the-past-cover.webp',
   cover: () => `<div class="cover alttp-cover"><img src="${alttp.coverPath}" alt=""></div>`,
   difficulty: '4/10',
   playthroughs: 1,
@@ -412,7 +412,7 @@ const alttp = {
 
 function alttpTrophyBadge(i) {
   const {art} = alttpTrophyData[i];
-  const src = art.startsWith('oot:') ? `oot-trophy-art/${art.slice(4)}` : `alttp-trophy-art/${art}.png`;
+  const src = art.startsWith('oot:') ? `assets/oot-trophy-art/${art.slice(4)}` : `assets/alttp-trophy-art/${art}.png`;
   return `<span class="sh4-trophy-art alttp-trophy-art" data-art="${art}"><img src="${src}" alt="" loading="lazy"></span>`;
 }
 

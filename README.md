@@ -16,11 +16,11 @@ As miniaturas dos 40 troféus usam imagens do jogo. Os itens, memorandos e captu
 
 ## Arte dos troféus de Ocarina of Time
 
-Os chefes e os itens usam os modelos e ícones do Nintendo 64 da galeria de [chefes](https://www.zeldadungeon.net/wiki/Gallery:Ocarina_of_Time_Bosses) e de [itens](https://www.zeldadungeon.net/wiki/Gallery:Ocarina_of_Time_Items) da Zelda Dungeon Wiki. A arte de [Link e Epona](https://www.zeldadungeon.net/wiki/Epona) e o modelo da [Great Fairy](https://www.zeldadungeon.net/wiki/Great_Fairy) vêm da mesma wiki. A Triforce da platina é a imagem que já estava no RetroProfiles. A capa `ocarina-of-time-cover.webp` foi fornecida para o RetroProfiles e é um recorte quadrado em volta do logo. The Legend of Zelda é da Nintendo.
+Os chefes e os itens usam os modelos e ícones do Nintendo 64 da galeria de [chefes](https://www.zeldadungeon.net/wiki/Gallery:Ocarina_of_Time_Bosses) e de [itens](https://www.zeldadungeon.net/wiki/Gallery:Ocarina_of_Time_Items) da Zelda Dungeon Wiki. A arte de [Link e Epona](https://www.zeldadungeon.net/wiki/Epona) e o modelo da [Great Fairy](https://www.zeldadungeon.net/wiki/Great_Fairy) vêm da mesma wiki. A Triforce da platina é a imagem que já estava no RetroProfiles. A capa `assets/covers/ocarina-of-time-cover.webp` foi fornecida para o RetroProfiles e é um recorte quadrado em volta do logo. The Legend of Zelda é da Nintendo.
 
 ## Arte dos troféus de A Link to the Past
 
-Os sprites de personagens, chefes e itens do SNES vêm das galerias de [Zelda](https://www.zeldadungeon.net/wiki/Gallery:Zelda), [chefes](https://www.zeldadungeon.net/wiki/Gallery:A_Link_to_the_Past_Bosses) e [itens](https://www.zeldadungeon.net/wiki/Gallery:A_Link_to_the_Past_Items) da Zelda Dungeon Wiki. A captura do segundo confronto com Agahnim vem do [guia da Ganon’s Tower](https://www.zeldadungeon.net/a-link-to-the-past-walkthrough/ganons-tower/). O ícone de Half Magic usa a [barra de magia de A Link to the Past](https://www.zeldadungeon.net/wiki/Magic_Meter). A platina usa a Triforce já disponível no RetroProfiles. A capa `a-link-to-the-past-cover.webp` foi fornecida para o RetroProfiles.
+Os sprites de personagens, chefes e itens do SNES vêm das galerias de [Zelda](https://www.zeldadungeon.net/wiki/Gallery:Zelda), [chefes](https://www.zeldadungeon.net/wiki/Gallery:A_Link_to_the_Past_Bosses) e [itens](https://www.zeldadungeon.net/wiki/Gallery:A_Link_to_the_Past_Items) da Zelda Dungeon Wiki. A captura do segundo confronto com Agahnim vem do [guia da Ganon’s Tower](https://www.zeldadungeon.net/a-link-to-the-past-walkthrough/ganons-tower/). O ícone de Half Magic usa a [barra de magia de A Link to the Past](https://www.zeldadungeon.net/wiki/Magic_Meter). A platina usa a Triforce já disponível no RetroProfiles. A capa `assets/covers/a-link-to-the-past-cover.webp` foi fornecida para o RetroProfiles.
 
 ## Guia de 45 troféus de Ocarina of Time
 
@@ -36,25 +36,25 @@ O arquivo `silent-hill-4.js` define a ordem da campanha, os troféus bilíngues,
 
 O arquivo `ocarina-of-time-remake.js` define o remake de Nintendo Switch 2, lançado em 5 de novembro de 2026. Os IDs 0–44 reaproveitam os troféus e os textos do guia de N64 (`ocarina-of-time-guide.js`), porque o remake mantém a história, as regiões e as dungeons. Os IDs 45–50 cobrem os recursos novos: botão de pulo, ocarina pelo microfone, Threads of Time e Hall of Fallen Foes (revanche e maratona de chefes). O progresso fica em `retroprofiles-ootr-v1` e não se mistura com o de N64. As quantidades de colecionáveis seguem a versão original e devem ser conferidas no jogo.
 
-Os ícones dos troféus reaproveitam a pasta `oot-trophy-art`; a platina (`remake-platinum.webp`) é um recorte da capa do remake. A capa `ocarina-of-time-remake-cover.webp` foi fornecida para o RetroProfiles. O layout usa as classes `sh4-*` do guia de Silent Hill 4, que funcionam como estilos genéricos de guia.
+Os ícones dos troféus reaproveitam a pasta `oot-trophy-art`; a platina (`remake-platinum.webp`) é um recorte da capa do remake. A capa `assets/covers/ocarina-of-time-remake-cover.webp` foi fornecida para o RetroProfiles. O layout usa as classes `sh4-*` do guia de Silent Hill 4, que funcionam como estilos genéricos de guia.
 
 ## Guia de 38 troféus de A Link to the Past
 
 O arquivo `a-link-to-the-past.js` define os troféus bilíngues, as quatro etapas do roadmap, os checklists e os vídeos do SNES. Ele substitui o código antigo que ficava dentro do `index.html`. Na primeira abertura, o RetroProfiles migra os 26 troféus da lista antiga (`retroprofiles-alttp-v1`) para os IDs novos, copia as datas de conquista para o espaço `alttp-38` e leva junto as marcações dos checklists. A platina é recalculada sobre os 38 troféus.
 
-Os doze troféus novos cobrem Ice Rod, Magic Cape, Cane of Byrna, Magical Boomerang, Bug-Catching Net, Zora’s Flippers, a Tempered Sword, o inventário completo e os quatro minigames da Village of Outcasts e de Kakariko. Como a Zelda Dungeon não estava acessível ao montar o guia, esses troféus reaproveitam os sprites da pasta `alttp-trophy-art`. A platina (`alttp-trophy-art/platinum.png`) é o logo da capa reduzido.
+Os doze troféus novos cobrem Ice Rod, Magic Cape, Cane of Byrna, Magical Boomerang, Bug-Catching Net, Zora’s Flippers, a Tempered Sword, o inventário completo e os quatro minigames da Village of Outcasts e de Kakariko. Como a Zelda Dungeon não estava acessível ao montar o guia, esses troféus reaproveitam os sprites da pasta `alttp-trophy-art`. A platina (`assets/alttp-trophy-art/platinum.png`) é o logo da capa reduzido.
 
 ## Guia de 36 troféus de Donkey Kong Country
 
 O arquivo `donkey-kong-country.js` define os troféus bilíngues, o roadmap em três etapas, os checklists e os vídeos do jogo de Super Nintendo (1994). Os troféus cobrem os sete chefes, as salas bônus de cada mundo, o 101%, as letras KONG, os animais (Rambi, Expresso, Enguarde, Winky e Squawks), as fases bônus de fichas, os serviços da família Kong, fases marcantes, King K. Rool sem levar dano e o código BARRAL. O progresso fica em `retroprofiles-dkc-v1` e os checklists em `retroprofiles-dkc-guide-v1`.
 
-Os ícones da pasta `dkc-trophy-art` são arte original simples, feita para o RetroProfiles. A capa (`donkey-kong-country-cover.webp`) foi fornecida pelo usuário. Algumas dicas, como a fase em que Expresso aparece pela primeira vez, foram escritas de forma genérica porque não puderam ser conferidas em fonte confiável.
+Os ícones da pasta `dkc-trophy-art` são arte original simples, feita para o RetroProfiles. A capa (`assets/covers/donkey-kong-country-cover.webp`) foi fornecida pelo usuário. Algumas dicas, como a fase em que Expresso aparece pela primeira vez, foram escritas de forma genérica porque não puderam ser conferidas em fonte confiável.
 
 ## Guia de 30 troféus de Ghost Rider
 
 O arquivo `ghost-rider.js` define os troféus bilíngues, o roadmap em quatro etapas, os checklists e os vídeos do jogo de PlayStation 2 (Climax, 2K Games, 2007). Os troféus cobrem os chefes dos 30 capítulos (Terrorsmith, Vengeance, os Elementais da Terra e da Água, Lilith, Blackout, Scarecrow, Muck Monster e Blackheart), capítulos marcantes, a loja de almas (golpes, vida, espírito, quadrinhos, artes e vídeos), os visuais desbloqueáveis (Blade, Ghost Rider 2099, Ultimate Ghost Rider, Vengeance e Classic Ghost Rider) e a dificuldade Extreme. A lista de capítulos e chefes segue os títulos da série de vídeos do canal Mirauder's Gaming. As condições de desbloqueio dos visuais seguem guias de truques e estão indicadas como tal no guia. O progresso fica em `retroprofiles-gr-v1` e os checklists em `retroprofiles-gr-guide-v1`.
 
-Os ícones da pasta `gr-trophy-art` e a capa `ghost-rider-cover.svg` são arte original simples, feita para o RetroProfiles. A capa é provisória e pode ser trocada por uma imagem fornecida pelo usuário.
+Os ícones da pasta `gr-trophy-art` e a capa `assets/covers/ghost-rider-cover.svg` são arte original simples, feita para o RetroProfiles. A capa é provisória e pode ser trocada por uma imagem fornecida pelo usuário.
 
 ## Login e sincronização entre dispositivos
 

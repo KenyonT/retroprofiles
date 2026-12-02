@@ -99,7 +99,7 @@ const silentHill4 = {
   platformName: 'PlayStation 2',
   route: 'data-page="sh4-guide"',
   hash: 'silent-hill-4-guide',
-  coverPath: 'silent-hill-4-cover.webp',
+  coverPath: 'assets/covers/silent-hill-4-cover.webp',
   cover: () => `<div class="cover sh4-cover"><img src="${silentHill4.coverPath}" alt=""></div>`,
   difficulty: '8/10',
   playthroughs: 4,
@@ -110,7 +110,7 @@ const silentHill4 = {
 
 function sh4TrophyBadge(i) {
   const {art} = sh4TrophyData[i];
-  return `<span class="sh4-trophy-art" data-art="${art}"><img src="sh4-trophy-art/${art}.jpg" alt="" loading="lazy"></span>`;
+  return `<span class="sh4-trophy-art" data-art="${art}"><img src="assets/sh4-trophy-art/${art}.jpg" alt="" loading="lazy"></span>`;
 }
 
 const sh4TrophyListText = {
