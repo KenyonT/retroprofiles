@@ -8,6 +8,7 @@
   const SDK = 'https://www.gstatic.com/firebasejs/10.12.2/';
   const LEGACY = new Set(['retroprofiles-v1', 'retroprofiles-alttp-v1', 'retroprofiles-sh4-v1', 'retroprofiles-alttp-checks']);
   const DATES_KEY = 'rp-unlock-times-v1';
+  const DEFAULT_NAME = 'ZekkaV';
   const LINK_KEY = 'rpsync-uid', DIRTY_KEY = 'rpsync-dirty', DEVICE_KEY = 'rpsync-device';
   const store = window.localStorage;
   const rawSet = Storage.prototype.setItem, rawRemove = Storage.prototype.removeItem;
@@ -95,7 +96,7 @@
     if (unsubscribe) { unsubscribe(); unsubscribe = null; }
     user = u;
     authKnown = true;
-    render();
+    drawButton();
     if (!u) return;
     setStatus('saving');
     let remote;
@@ -107,6 +108,7 @@
       else if (!store.getItem(DIRTY_KEY)) next = remote.data;  // cloud is the source of truth
     }
     rawSet.call(store, LINK_KEY, u.uid);
+    if (!remote) nameNewAccount(u); // brand-new account: don't inherit the default profile name
     const changedHere = !same(local, next);
     if (changedHere) applyData(next);
     if (!remote || !same(remote.data, next)) await push(); else { rawRemove.call(store, DIRTY_KEY); setStatus('synced'); }
@@ -115,6 +117,13 @@
       if (!doc || !doc.data || doc.device === deviceId || store.getItem(DIRTY_KEY)) return;
       if (!same(localData(), doc.data)) { applyData(doc.data); reloadWith('Progress updated from another device.'); }
     });
+  }
+  function nameNewAccount(u) {
+    const name = String(u.displayName || (u.email || '').split('@')[0] || '').trim().slice(0, 32);
+    if (!name || typeof state !== 'object' || !state || state.name !== DEFAULT_NAME) return;
+    state.name = name;
+    try { save(); } catch {}
+    try { window.render(); } catch {}
   }
   async function signOut() {
     if (timer || store.getItem(DIRTY_KEY)) await push();
@@ -139,8 +148,8 @@
   (account ? account.parentNode : document.body).insertBefore(btn, account ? account.nextSibling : null);
   btn.addEventListener('click', () => (user ? openAccount() : openSignIn()));
 
-  function setStatus(s) { status = s; render(); }
-  function render() {
+  function setStatus(s) { status = s; drawButton(); }
+  function drawButton() {
     btn.style.visibility = authKnown ? '' : 'hidden';
     if (account) account.style.display = user ? '' : 'none'; // the profile menu only makes sense when signed in
     const label = !user ? 'SIGN IN' : status === 'saving' ? 'SAVING…' : status === 'offline' ? 'OFFLINE' : 'SYNCED';
@@ -236,7 +245,8 @@
     };
   }
 
-  render();
+  window.rpAccount = { get user() { return user; }, signOut, openSignIn };
+  drawButton();
   try { const t = sessionStorage.getItem('rpsync-toast'); if (t) { sessionStorage.removeItem('rpsync-toast'); const d = document.createElement('div'); d.className = 'rp-auth-toast'; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 4500); } } catch {}
   ready().then(b => { backend = b; b.onAuth(onUser); }).catch(e => { console.warn('RetroProfiles sign-in unavailable', e); btn.hidden = true; if (account) account.style.display = ''; });
 })();
