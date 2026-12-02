@@ -44,6 +44,12 @@ O arquivo `a-link-to-the-past.js` define os troféus bilíngues, as quatro etapa
 
 Os doze troféus novos cobrem Ice Rod, Magic Cape, Cane of Byrna, Magical Boomerang, Bug-Catching Net, Zora’s Flippers, a Tempered Sword, o inventário completo e os quatro minigames da Village of Outcasts e de Kakariko. Como a Zelda Dungeon não estava acessível ao montar o guia, esses troféus reaproveitam os sprites da pasta `alttp-trophy-art`. A platina (`alttp-trophy-art/platinum.png`) é o logo da capa reduzido.
 
+## Guia de 36 troféus de Donkey Kong Country
+
+O arquivo `donkey-kong-country.js` define os troféus bilíngues, o roadmap em três etapas, os checklists e os vídeos do jogo de Super Nintendo (1994). Os troféus cobrem os sete chefes, as salas bônus de cada mundo, o 101%, as letras KONG, os animais (Rambi, Expresso, Enguarde, Winky e Squawks), as fases bônus de fichas, os serviços da família Kong, fases marcantes, King K. Rool sem levar dano e o código BARRAL. O progresso fica em `retroprofiles-dkc-v1` e os checklists em `retroprofiles-dkc-guide-v1`.
+
+Os ícones da pasta `dkc-trophy-art` e a capa `donkey-kong-country-cover.svg` são arte original simples, feita para o RetroProfiles. A capa é provisória e pode ser trocada por uma imagem fornecida pelo usuário. Algumas dicas, como a fase em que Expresso aparece pela primeira vez, foram escritas de forma genérica porque não puderam ser conferidas em fonte confiável.
+
 ## Login e sincronização entre dispositivos
 
 O arquivo `account-sync.js` adiciona login com conta Google ou com e-mail e senha (Firebase Authentication) e guarda o progresso no Firestore, no documento `users/{uid}`. Ele espelha toda chave do `localStorage` que começa com `retroprofiles-` ou `rp-`: troféus, datas de conquista, checklists dos guias e preferências. Cada alteração sobe para a nuvem em menos de um segundo. Os outros dispositivos conectados recebem a mudança na hora e recarregam a página.
