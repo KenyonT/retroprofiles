@@ -13,21 +13,21 @@ const silentHill4 = {
   hours: 25,
   storageKey: 'retroprofiles-sh4-v1',
   trophies: [
-    ['p', 'The 21st Sacrament', 'Conquiste todos os outros troféus.'],
-    ['b', 'A Hole in the Wall', 'Encontre a passagem no banheiro do apartamento 302.'],
-    ['b', 'Room 303', 'Encontre Eileen no Hospital World e comece a escoltá-la.'],
-    ['b', 'The Last Ritual', 'Derrote Walter Sullivan e conclua o jogo pela primeira vez.'],
-    ['s', 'Escape', 'Salve Eileen e elimine pelo menos 80% das assombrações do apartamento.'],
-    ['s', 'Mother', 'Salve Eileen e elimine menos de 80% das assombrações do apartamento.'],
-    ['s', 'Eileen’s Death', 'Elimine pelo menos 80% das assombrações e termine a luta depois que Eileen morrer.'],
-    ['s', '21 Sacraments', 'Elimine menos de 80% das assombrações e termine a luta depois que Eileen morrer.'],
-    ['g', 'The Red Diary', 'Colete os 52 memorandos em uma única campanha.'],
-    ['b', 'Back to the Forest', 'Pegue a Chainsaw no Forest World em A Brand-new Fear após zerar o jogo.'],
-    ['s', 'Nurse Eileen', 'Salve Eileen numa campanha. Na seguinte, pegue o uniforme no apartamento 303 e salve-a outra vez com o uniforme no inventário.'],
-    ['g', 'Four Ways Out', 'Registre os quatro finais no mesmo arquivo de conclusão e desbloqueie o traje de Cynthia com o de Eileen.'],
-    ['g', 'Ten Stars', 'Consiga 10 estrelas na tela de resultados e desbloqueie One Weapon Mode.'],
-    ['g', 'All Weapons', 'Consiga 10 estrelas em One Weapon Mode para desbloquear All Weapons Mode.'],
-    ['s', 'Eileen’s Arsenal', 'Após um ranking de pelo menos nove estrelas, pegue a Submachine Gun no balcão do apartamento 102 em A Brand-new Fear ou All Weapons Mode.'],
+    ['p', 'The 21st Sacrament', 'Conquiste todos os outros troféus.', "Marque os outros 14 troféus conforme cumprir cada objetivo. O RetroProfiles confirma a platina automaticamente ao marcar o último. Você pode conferir o total na seção Progress."],
+    ['b', 'A Hole in the Wall', 'Encontre a passagem no banheiro do apartamento 302.', "No apartamento 302, investigue o barulho que vem do banheiro depois da sequência de abertura. Retire o Steel Pipe que está preso na passagem e atravesse o buraco em direção à luz. Marque ao chegar ao Subway World."],
+    ['b', 'Room 303', 'Encontre Eileen no Hospital World e comece a escoltá-la.', "No segundo andar do hospital, procure a chave na boca da estátua de cobra. Use a própria Hospital Room Key na gaiola que cai sobre Henry, depois localize a porta trancada no mesmo andar e abra-a. Examine Eileen para iniciar a escolta. Antes de descer, chame o elevador para o segundo andar para liberar o acesso ao poço no térreo."],
+    ['b', 'The Last Ritual', 'Derrote Walter Sullivan e conclua o jogo pela primeira vez.', "Na última passagem pelo prédio, pegue o Umbilical Cord no apartamento 105. Deixe quatro espaços livres antes de descer à arena. Use o cordão na criatura presa e finque as oito Spear of the Holy Mother nela, quatro de cada lado. Walter fica vulnerável depois disso. Use golpes carregados, recue após cada acerto e finalize a luta. Salve o arquivo de conclusão quando o jogo oferecer a opção."],
+    ['s', 'Escape', 'Salve Eileen e elimine pelo menos 80% das assombrações do apartamento.', "Na segunda metade, volte ao 302 e ponha Holy Candles junto às manifestações até cessarem. Procure limpar todas para passar do limite de 80% com margem. Proteja Eileen na escolta, chegue à arena com espaço para carregar quatro lanças de cada vez e derrote Walter antes que ela entre na piscina de sangue."],
+    ['s', 'Mother', 'Salve Eileen e elimine menos de 80% das assombrações do apartamento.', "Durante a segunda metade, deixe ativas as manifestações do 302 para ficar abaixo de 80%. Nas revisitas, passe pelas portas com Eileen e volte se ela ficar para trás. Na luta final, priorize as lanças e elimine Walter enquanto ela ainda estiver viva."],
+    ['s', 'Eileen’s Death', 'Elimine pelo menos 80% das assombrações e termine a luta depois que Eileen morrer.', "Siga a rota de exorcismos de Escape, limpando pelo menos 80% das manifestações. Na arena final, espere Eileen morrer antes de desferir o golpe que derrota Walter. Confira a identificação do final na tela de resultados."],
+    ['s', '21 Sacraments', 'Elimine menos de 80% das assombrações e termine a luta depois que Eileen morrer.', "Deixe as assombrações do 302 sem tratamento durante a campanha e deixe Eileen morrer na arena antes de finalizar Walter. Se estiver reunindo os quatro finais para o traje de Cynthia, registre o resultado no mesmo ciclo de A Brand-new Fear."],
+    ['g', 'The Red Diary', 'Colete os 52 memorandos em uma única campanha.', "Use a referência All 52 Memo Locations em Tips & Strategies desde o primeiro retorno ao 302. Confira o Scrapbook antes de avançar de mundo e revise as cartas na porta e os Red Diaries que aparecem no apartamento ao longo da campanha. Verifique 52/52 na tela de resultados; textos ambientais que não entram no Scrapbook não contam."],
+    ['b', 'Back to the Forest', 'Pegue a Chainsaw no Forest World em A Brand-new Fear após zerar o jogo.', "Carregue o arquivo de conclusão e comece A Brand-new Fear no modo padrão. Na primeira visita ao Forest World, explore o caminho nordeste até o carro ligado de Jasper. Procure a motosserra fincada junto ao toco e recolha-a. Em One Weapon Mode, a motosserra aparece como uma das escolhas no Subway."],
+    ['s', 'Nurse Eileen', 'Salve Eileen numa campanha. Na seguinte, pegue o uniforme no apartamento 303 e salve-a outra vez com o uniforme no inventário.', "Depois de terminar uma campanha com Eileen viva, carregue A Brand-new Fear. No trecho final Outside Room 302, entre no apartamento 303 e pegue o Nurse’s Uniform na cadeira da sala. Mantenha o item com Henry e salve Eileen outra vez. Na próxima campanha, confira se Nurse aparece no seletor de traje."],
+    ['g', 'Four Ways Out', 'Registre os quatro finais no mesmo arquivo de conclusão e desbloqueie o traje de Cynthia com o de Eileen.', "Carregue sempre os dados de conclusão da campanha anterior e registre Escape, Mother, Eileen’s Death e 21 Sacraments no mesmo arquivo. Com o uniforme de enfermeira já desbloqueado, selecione Nurse na próxima campanha e confira Cynthia na primeira visita ao Subway World."],
+    ['g', 'Ten Stars', 'Consiga 10 estrelas na tela de resultados e desbloqueie One Weapon Mode.', "Em Hard, use uma rota que inclua os 52 memorandos e grupos fáceis de inimigos, como cogumelos e Tremers, para chegar a 120 abates. Mire em menos de duas horas, nenhum continue e nenhum save; a referência de ranking explica a margem de pontuação. Pule as cenas para economizar tempo. Confirme as dez estrelas nos resultados e salve os dados de conclusão."],
+    ['g', 'All Weapons', 'Consiga 10 estrelas em One Weapon Mode para desbloquear All Weapons Mode.', "Depois de obter dez estrelas, carregue A Brand-new Fear e pressione para a direita na seleção de dificuldade para ativar One Weapon Mode. Escolha sua arma no Subway; a Rusty Axe funciona bem em golpes carregados. Obtenha dez estrelas novamente, salve os dados de conclusão e confira a opção All Weapons Mode no seletor da próxima campanha."],
+    ['s', 'Eileen’s Arsenal', 'Após um ranking de pelo menos nove estrelas, pegue a Submachine Gun no balcão do apartamento 102 em A Brand-new Fear ou All Weapons Mode.', "Conclua uma campanha com nove estrelas ou mais e carregue os dados em A Brand-new Fear padrão ou em All Weapons Mode. Na primeira visita ao Apartment World, entre no apartamento 102 com Apartment Keys e recolha a Submachine Gun no balcão da cozinha. A arma é exclusiva de Eileen."],
   ],
 };
 
@@ -217,13 +217,19 @@ function renderSilentHill4(main) {
   const completion = Math.floor(earned.size / total * 100);
   const stats = [[1,'Game owners (local)'],['—','Recent players'],[Number(earned.has(0)),'Platinum achievers (local)'],[completion+'%','Your completion'],[earned.size,'Trophies earned (local)'],[Number(earned.has(0)),'100% completed (local)']];
   $('stats').innerHTML = stats.map(([value,label]) => `<div class="stat"><b>${value}</b><small>${label}</small></div>`).join('');
-  const rows = game.trophies.map(([tier,name,description],i) => `<div id="sh4-trophy-${i}" class="trophy ${guide?'sh4-guide-trophy':''} ${earned.has(i)?'earned':''}" ${guide?`tabindex="-1" data-sh4-earned="${earned.has(i)}"`:''}>
-    <div class="icon sh4-trophy-icon">${cup(tier)}</div>
-    <div class="entrytext"><b>${name}</b><p lang="pt-BR">${description}</p></div>
-    <button class="tierbutton" data-sh4-i="${i}" ${i===0?'disabled':''} aria-label="${i===0?'Automatic platinum':(earned.has(i)?'Unmark ':'Mark ')+name}">
-      ${cup(tier)}<small>${earned.has(i)?'Earned':i===0?'Auto':'Mark'}</small>
-    </button>
-  </div>`).join('');
+  const rows = game.trophies.map(([tier,name,description,walkthrough],i) => {
+    const complete = earned.has(i);
+    const header = `<div class="icon sh4-trophy-icon">${cup(tier)}</div>
+      <div class="entrytext">${guide?`<h3 lang="en">${name}</h3>`:`<b>${name}</b>`}<p lang="pt-BR">${description}</p></div>
+      <button class="tierbutton" data-sh4-i="${i}" ${i===0?'disabled':''} aria-label="${i===0?'Automatic platinum':(complete?'Unmark ':'Mark ')+name}">
+        ${cup(tier)}<small>${complete?'Earned':i===0?'Auto':'Mark'}</small>
+      </button>`;
+    if (!guide) return `<div id="sh4-trophy-${i}" class="trophy ${complete?'earned':''}">${header}</div>`;
+    return `<article id="sh4-trophy-${i}" class="guide-detail sh4-guide-entry" tabindex="-1" data-sh4-earned="${complete}">
+      <div class="trophy sh4-guide-trophy ${complete?'earned':''}">${header}</div>
+      <p class="sh4-trophy-walkthrough" lang="pt-BR">${walkthrough}</p>
+    </article>`;
+  }).join('');
   main.innerHTML = `<div class="gamebar">
     <div class="crumb"><a href="#guides" data-page="guide-catalog">Guides</a> ❯ ${game.name}${guide?' ❯ Trophy Guide':''}</div>
     <div class="tabs"><button ${sh4TrophyRoute} class="${guide?'':'active'}">Trophies</button><button ${game.route} class="${guide?'active':''}">Trophy Guide</button></div>
@@ -236,7 +242,7 @@ function renderSilentHill4(main) {
         <div id="sh4-list">${rows}</div>
       </section>
     </div>
-    ${sh4Sidebar(game,earned,completion,guide)}
+    ${guide?sh4Sidebar(game,earned,completion,true):gameSidebar('sh4',earned,game.trophies)}
   </div>`;
   if (guide) bindSh4Guide(main);
 }
