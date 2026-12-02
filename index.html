@@ -174,6 +174,14 @@ body.dkc-view .hero{background-image:linear-gradient(0deg,#0a2410,#2f6a2a 70%,#1
 .dkc-trophy-art img{object-fit:contain}
 .dkc-view .game-side-cover img{object-fit:cover;height:auto;aspect-ratio:1/1}
 .game-side-cover:has(img[src="donkey-kong-country-cover.webp"]){background:#14401c}
+.meta-tag{color:#5e4b8b;text-decoration:none;border-bottom:1px dotted #8f7fc0;cursor:pointer}
+.meta-tag:hover,.meta-tag:focus-visible{color:#fff;background:#6a5a9a;border-bottom-color:transparent;border-radius:2px;outline:none}
+.game-side-metadata .meta-tag{padding:0 2px;margin:0 -2px}
+.cover.tag-cover{background:#222;overflow:hidden}
+.tag-cover img{display:block;width:100%;height:100%;object-fit:cover}
+.tag-game-meta{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:5px;font-size:12px}
+.tag-game-meta small{color:#888;text-transform:uppercase;font-size:10px;margin-right:2px}
+.tag-others{padding:12px 10px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;border-top:1px solid #ddd;font-size:13px}
 </style></head><body><div class="hero" id="hero"><div class="art"></div><svg class="crest" viewBox="0 0 300 240"><g fill="#f4d77b" stroke="#fff4c1" stroke-width="2"><path d="M150 12L82 126H218Z"/><path d="M82 126L14 240H150Z"/><path d="M218 126L150 240H286Z"/></g></svg><header><nav class="wrap"><a class="logo" data-page="home"><b>RETRO</b>PROFILES<small>RP · v0.8</small></a><a class="navlink" data-page="home">Home</a><a class="navlink" data-page="forums">Forums</a><a class="navlink" href="#guides" data-page="guide-catalog">Guides</a><a class="navlink" data-page="leaderboard">Leaderboard</a><a class="navlink" data-page="games">Games</a><a class="navlink" data-page="trophies">Trophies</a><a class="navlink account" data-page="profile" id="account"></a></nav></header><div class="feature"><div class="profilecard" id="profilecard"></div><div class="lookup"><form class="searchrow" id="lookup"><input id="name" placeholder="Enter a RetroProfiles Name" required maxlength="32"><button class="btn">Update User</button></form><div class="lookupcols"><div><b>Recently viewed</b><br><a style="color:#d4c5ef" data-page="profile" id="recent"></a></div><div><b>Profile tracking</b><br>Manual · Local storage<br>No online account required</div></div></div></div><div class="stats wrap" id="stats"></div></div><div class="wrap"><main class="main" id="main"></main></div><div class="footer">RetroProfiles • Projeto independente de conquistas retrô</div><script src="silent-hill-4.js?v=90fe26d8b2"></script><script src="ocarina-of-time-guide.js?v=3e1c2026"></script><script src="ocarina-of-time-remake.js?v=5e0c2026"></script><script src="a-link-to-the-past.js?v=3a1c2026"></script><script src="donkey-kong-country.js?v=2"></script><script>
 const T=ootTrophyData.map(({tier,title,description})=>[tier,title,description]);
 // Display order is independent of the IDs used by saves, dates and guide links.
@@ -187,7 +195,9 @@ let state=loadOotProfile();
 let done=new Set((state.done||[]).filter(i=>Number.isInteger(i)&&i>0&&i<T.length));
 // The current page lives in the URL hash so reloads and the back button keep it.
 const routedPages=new Set(['home','games','profile','forums','leaderboard','guide-catalog','trophies','guides','gameleader','gameclub','gameforum','sh4-guide','sh4-trophies','ootr-guide','ootr-trophies','alttp-guide','alttp-trophies','dkc-guide','dkc-trophies']);
-function pageFromHash(){let hash='';try{hash=decodeURIComponent(location.hash.slice(1))}catch{}return routedPages.has(hash)?hash:'home'}
+function isRoutedPage(name){return routedPages.has(name)||/^tag=[^:]+:.+/.test(name)}
+function currentHashPage(){try{return decodeURIComponent(location.hash.slice(1))}catch{return ''}}
+function pageFromHash(){const hash=currentHashPage();return isRoutedPage(hash)?hash:'home'}
 let page=pageFromHash(),filter='all',q='';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -427,6 +437,26 @@ function gameGuideShortcut(id){
   return `<a class="guidebanner" href="#${id}-guide" ${game.guideAction}><strong>${esc(game.title)} Trophy Guide</strong><span aria-hidden="true">View guide ›</span></a>`;
 }
 
+function metaTagPage(label,value){return 'tag='+label+':'+value}
+function metaTagLink(label,value,text=value){const target=metaTagPage(label,value);return `<a class="meta-tag" href="#${encodeURIComponent(target)}" data-page="${esc(target)}" title="All games: ${esc(label)} ${esc(value)}">${esc(text)}</a>`}
+function metaTagValues(label,value){return label==='Release'?(String(value).match(/\d{4}/g)||[]):[String(value)]}
+function metaTagLinks(label,value){
+  if(label==='Release') return esc(value).replace(/\d{4}/g,year=>metaTagLink(label,year));
+  return metaTagLink(label,value);
+}
+function tagGames(){
+  return [['oot',T,'data-page="trophies"'],['alttp',alttp.trophies,alttpTrophyRoute],['ootr',ootRemake.trophies,ootrTrophyRoute],['sh4',silentHill4.trophies,sh4TrophyRoute],['dkc',donkeyKongCountry.trophies,dkcTrophyRoute]]
+    .map(([id,trophies,action])=>({id,trophies,action,info:gameSidebarInfo[id],cover:gameSidebarCovers[id]}));
+}
+function renderTagPage(main){
+  const [,label,value]=page.match(/^tag=([^:]+):(.+)$/)||[];
+  const all=tagGames();
+  const games=all.filter(g=>g.info.metadata.some(([l,v])=>l===label&&metaTagValues(l,v).includes(value)));
+  const others=[...new Set(all.flatMap(g=>g.info.metadata.filter(([l])=>l===label).flatMap(([l,v])=>metaTagValues(l,v))))].filter(v=>v!==value).sort();
+  const rows=games.map(g=>`<div class="entry"><div class="cover tag-cover">${g.cover?`<img src="${g.cover}" alt="">`:''}</div><div class="entrytext"><a ${g.action}>${esc(g.info.title)}</a><br><span class="platform">${esc(g.info.platform)}</span><div class="tag-game-meta">${g.info.metadata.filter(([l])=>l!==label&&l!=='Platform').map(([l,v])=>`<span><small>${esc(l)}</small> ${metaTagLinks(l,v)}</span>`).join('')}</div></div>${guideTrophySummary(g.trophies)}</div>`).join('');
+  main.innerHTML=panel(`${esc(label||'Games')}: ${esc(value||'')}`,
+    `<div class="sub">${games.length} ${games.length===1?'game':'games'} · <a data-page="games" href="#games">All games</a></div>${rows||'<div class="empty">No games found for this tag.</div>'}${others.length?`<div class="tag-others"><b>Other ${esc(label.toLowerCase())} tags</b> ${others.map(v=>metaTagLink(label,v)).join('')}</div>`:''}`);
+}
 function gameSidebar(id, earned, trophies){
   const game = gameSidebarInfo[id];
   const coverSrc = gameSidebarCovers[id];
@@ -440,7 +470,7 @@ function gameSidebar(id, earned, trophies){
         <span class="platform">${game.platform}</span>
         <div>${medals(false,trophies)}<small>${trophies.length} Trophies · ${pointTotal.toLocaleString('en-US')} Points</small></div>
       </div>
-      <dl class="game-side-metadata">${game.metadata.map(([label,value])=>`<div><dt>${label}</dt><dd>${value}</dd></div>`).join('')}</dl>
+      <dl class="game-side-metadata">${game.metadata.map(([label,value])=>`<div><dt>${label}</dt><dd>${metaTagLinks(label,value)}</dd></div>`).join('')}</dl>
       <div class="game-side-guide"><button type="button" class="btn" ${game.guideAction}>Trophy Guide</button></div>
     </section>
     <section class="game-side-box">
@@ -508,7 +538,7 @@ function render(){
   document.body.classList.toggle('gameview', gameView);
   document.body.classList.toggle('guide-catalog-view',page==='guide-catalog');
   renderStats(gameView);
-  document.querySelectorAll('.navlink').forEach(a=>a.classList.toggle('active', a.dataset.page===(page==='guides'||page==='sh4-guide'||page==='ootr-guide'||page==='alttp-guide'||page==='dkc-guide'?'guide-catalog':page==='sh4-trophies'||page==='ootr-trophies'||page==='alttp-trophies'||page==='dkc-trophies'?'trophies':page)));
+  document.querySelectorAll('.navlink').forEach(a=>a.classList.toggle('active', a.dataset.page===(page==='guides'||page==='sh4-guide'||page==='ootr-guide'||page==='alttp-guide'||page==='dkc-guide'?'guide-catalog':page==='sh4-trophies'||page==='ootr-trophies'||page==='alttp-trophies'||page==='dkc-trophies'?'trophies':page.startsWith('tag=')?'games':page)));
   const main=$('main');
   if(page==='home') renderHome(main);
   else if(page==='guide-catalog') renderGuideCatalog(main);
@@ -519,6 +549,7 @@ function render(){
   else if(page==='games') main.innerHTML=panel('Games',gameEntry());
   else if(page==='profile') main.innerHTML=panel(esc(state.name),`<div class="sub">${medals(true)} · ${done.size}/${T.length} trophies · ${points()} points${progress()}</div>${gameEntry()}`);
   else if(page==='forums'||page==='leaderboard') main.innerHTML=panel(page==='forums'?'Forums':'Leaderboard','<div class="empty">Em desenvolvimento. Esta versão funciona localmente e não possui comunidade ou ranking global.</div>');
+  else if(page.startsWith('tag=')) renderTagPage(main);
   else renderGamePage(main);
 }
 document.addEventListener('click',e=>{
@@ -528,7 +559,7 @@ document.addEventListener('click',e=>{
     e.preventDefault();
     page=a.dataset.page;
     render();
-    if(['guide-catalog','guides','sh4-guide','sh4-trophies','ootr-guide','ootr-trophies','alttp-guide','alttp-trophies','dkc-guide','dkc-trophies'].includes(page)) window.scrollTo(0,0);
+    if(['guide-catalog','guides','sh4-guide','sh4-trophies','ootr-guide','ootr-trophies','alttp-guide','alttp-trophies','dkc-guide','dkc-trophies'].includes(page)||page.startsWith('tag=')) window.scrollTo(0,0);
     return;
   }
   if(a.dataset.sh4I!==undefined){toggleSh4Trophy(a);return;}
@@ -610,4 +641,4 @@ const oldRender=render;render=function(){document.body.classList.remove('rp-prof
   const clock = date.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',second:'2-digit',hour12:true});
   return `<time datetime="${date.toISOString()}" lang="en"><span>${day}<sup>${suffix}</sup> ${month} ${date.getFullYear()}</span><small>${clock}</small></time>`;
 }
-(()=>{const main=$('main');let busy=false;function paint(){if(busy)return;busy=true;try{let dates={};try{dates=JSON.parse(localStorage.getItem('rp-unlock-times-v1')||'{}')||{}}catch{}let lang='en';try{lang=localStorage.getItem('rp-trophy-language')==='pt'?'pt':'en'}catch{}updateGameSidebarDates(main,dates,lang);for(const row of main.querySelectorAll('.trophy')){const btn=row.querySelector('[data-i],[data-alttp-i],[data-sh4-i],[data-ootr-i],[data-dkc-i]');if(!btn)continue;const i=Number(btn.dataset.i??btn.dataset.alttpI??btn.dataset.sh4I??btn.dataset.ootrI??btn.dataset.dkcI),g=btn.hasAttribute('data-dkc-i')?donkeyKongCountry.id:btn.hasAttribute('data-ootr-i')?ootRemake.id:btn.hasAttribute('data-sh4-i')?silentHill4.id:btn.hasAttribute('data-alttp-i')?'alttp':'oot';let el=row.querySelector('.rp-unlock-date');if(!row.classList.contains('earned')){el?.remove();continue}const t=Number(dates[trophyDateKey(g,i)]);const markup=formatTrophyUnlockDate(t,lang);if(!el){el=document.createElement('div');el.className='rp-unlock-date';const rarity=row.querySelector('.rarity');row.insertBefore(el,rarity||btn)}if(el.innerHTML!==markup)el.innerHTML=markup;}}finally{busy=false;obs.takeRecords()}}const obs=new MutationObserver(paint);obs.observe(main,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});document.addEventListener('click',e=>{if(e.target.closest('[data-i],[data-alttp-i],[data-sh4-i],[data-ootr-i],[data-dkc-i]'))queueMicrotask(paint)});document.addEventListener('change',e=>{if(e.target.id==='rp-lang')queueMicrotask(paint)});window.addEventListener('storage',paint);paint()})();</script><script>(()=>{const base=render;render=function(){base();const want=page==='home'?'':'#'+page;if(location.hash!==want&&(want||routedPages.has(location.hash.slice(1))))history.pushState(null,'',want||location.pathname+location.search)};window.addEventListener('popstate',()=>{const next=pageFromHash();if(next===page||(next==='home'&&location.hash&&!routedPages.has(location.hash.slice(1))))return;page=next;base();window.scrollTo(0,0)});if(page!=='home')render()})();</script><script src="firebase-config.js?v=2"></script><script src="account-sync.js?v=3"></script></body></html>
+(()=>{const main=$('main');let busy=false;function paint(){if(busy)return;busy=true;try{let dates={};try{dates=JSON.parse(localStorage.getItem('rp-unlock-times-v1')||'{}')||{}}catch{}let lang='en';try{lang=localStorage.getItem('rp-trophy-language')==='pt'?'pt':'en'}catch{}updateGameSidebarDates(main,dates,lang);for(const row of main.querySelectorAll('.trophy')){const btn=row.querySelector('[data-i],[data-alttp-i],[data-sh4-i],[data-ootr-i],[data-dkc-i]');if(!btn)continue;const i=Number(btn.dataset.i??btn.dataset.alttpI??btn.dataset.sh4I??btn.dataset.ootrI??btn.dataset.dkcI),g=btn.hasAttribute('data-dkc-i')?donkeyKongCountry.id:btn.hasAttribute('data-ootr-i')?ootRemake.id:btn.hasAttribute('data-sh4-i')?silentHill4.id:btn.hasAttribute('data-alttp-i')?'alttp':'oot';let el=row.querySelector('.rp-unlock-date');if(!row.classList.contains('earned')){el?.remove();continue}const t=Number(dates[trophyDateKey(g,i)]);const markup=formatTrophyUnlockDate(t,lang);if(!el){el=document.createElement('div');el.className='rp-unlock-date';const rarity=row.querySelector('.rarity');row.insertBefore(el,rarity||btn)}if(el.innerHTML!==markup)el.innerHTML=markup;}}finally{busy=false;obs.takeRecords()}}const obs=new MutationObserver(paint);obs.observe(main,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});document.addEventListener('click',e=>{if(e.target.closest('[data-i],[data-alttp-i],[data-sh4-i],[data-ootr-i],[data-dkc-i]'))queueMicrotask(paint)});document.addEventListener('change',e=>{if(e.target.id==='rp-lang')queueMicrotask(paint)});window.addEventListener('storage',paint);paint()})();</script><script>(()=>{const base=render;render=function(){base();const want=page==='home'?'':'#'+encodeURIComponent(page);if(location.hash!==want&&(want||isRoutedPage(currentHashPage())))history.pushState(null,'',want||location.pathname+location.search)};window.addEventListener('popstate',()=>{const next=pageFromHash();if(next===page||(next==='home'&&location.hash&&!isRoutedPage(currentHashPage())))return;page=next;base();window.scrollTo(0,0)});if(page!=='home')render()})();</script><script src="firebase-config.js?v=2"></script><script src="account-sync.js?v=3"></script></body></html>
