@@ -72,7 +72,7 @@ Os ícones da pasta `assets/sh1-trophy-art` são arte original simples, feita pa
 
 O arquivo `pokemon-firered.js` define os troféus bilíngues, o roadmap em quatro etapas, os checklists e os vídeos do jogo de Game Boy Advance (Game Freak, Nintendo, 2004). Os troféus cobrem as oito insígnias, a Elite Four e o Campeão, a Equipe Rocket (Mt. Moon, esconderijo de Celadon, Pokémon Tower e Silph Co.), os presentes únicos (Lapras, Eevee e o Pokémon do Dojô), os sete HMs, os pássaros lendários e Mewtwo, o pós-jogo nas Sevii Islands (Pokédex Nacional, Lostelle, depósito da Equipe Rocket, Ruby e Sapphire, revanche da Elite Four e Trainer Tower) e a coleção (Diploma de Kanto, 200 espécies e nível 100). O progresso fica em `retroprofiles-pfr-v1` e os checklists em `retroprofiles-pfr-guide-v1`.
 
-Os ícones da pasta `assets/pfr-trophy-art` e a capa `assets/covers/pokemon-firered-cover.svg` são arte original simples, feita para o RetroProfiles. A capa é provisória e pode ser trocada por uma imagem fornecida pelo usuário.
+Os ícones da pasta `assets/pfr-trophy-art` são arte original simples, feita para o RetroProfiles. A capa `assets/covers/pokemon-firered-cover.webp` foi fornecida pelo usuário, com o selo da edição alemã trocado por "FireRed Version".
 
 ## Login e sincronização entre dispositivos
 

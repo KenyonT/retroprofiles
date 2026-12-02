@@ -99,7 +99,7 @@ const pokemonFireRed = {
   platformName: 'Game Boy Advance',
   route: 'data-page="pfr-guide"',
   hash: 'pokemon-firered-guide',
-  coverPath: 'assets/covers/pokemon-firered-cover.svg',
+  coverPath: 'assets/covers/pokemon-firered-cover.webp',
   cover: () => `<div class="cover pfr-cover"><img src="${pokemonFireRed.coverPath}" alt=""></div>`,
   difficulty: '3/10',
   playthroughs: 1,
