@@ -93,7 +93,7 @@ const silentHill1 = {
   platformName: 'PlayStation',
   route: 'data-page="sh1-guide"',
   hash: 'silent-hill-guide',
-  coverPath: 'assets/covers/silent-hill-cover.svg',
+  coverPath: 'assets/covers/silent-hill-cover.webp',
   cover: () => `<div class="cover sh1-cover"><img src="${silentHill1.coverPath}" alt=""></div>`,
   difficulty: '5/10',
   playthroughs: 5,

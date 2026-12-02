@@ -66,7 +66,7 @@ Os ícones da pasta `assets/dbz-trophy-art` são arte original simples, feita pa
 
 O arquivo `silent-hill.js` define os troféus bilíngues, o roadmap em cinco etapas (uma por final), os checklists e os vídeos do jogo original de PlayStation (Team Silent, Konami, 1999). Os troféus cobrem a história e os chefes (Split Head, Twinfeeler, Floatstinger, Cybil e Incubator/Incubus), os cinco finais (Bad, Bad+, Good, Good+ e UFO), as missões perdíveis de Cybil e do Kaufmann, as armas comuns, as armas secretas (Katana, motosserra, Rock Drill e Hyper Blaster), o Next Fear e a dificuldade Hard. As condições de desbloqueio das armas secretas seguem guias da época e estão indicadas como tal no guia. O progresso fica em `retroprofiles-sh1-v1` e os checklists em `retroprofiles-sh1-guide-v1`.
 
-Os ícones da pasta `assets/sh1-trophy-art` e a capa `assets/covers/silent-hill-cover.svg` são arte original simples, feita para o RetroProfiles. A capa é provisória e pode ser trocada por uma imagem fornecida pelo usuário.
+Os ícones da pasta `assets/sh1-trophy-art` são arte original simples, feita para o RetroProfiles. A capa `assets/covers/silent-hill-cover.webp` foi fornecida pelo usuário.
 
 ## Guia de 36 troféus de Pokémon FireRed
 
