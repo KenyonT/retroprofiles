@@ -74,6 +74,12 @@ O arquivo `pokemon-firered.js` define os troféus bilíngues, o roadmap em quatr
 
 Os ícones da pasta `assets/pfr-trophy-art` são arte original simples, feita para o RetroProfiles. A capa `assets/covers/pokemon-firered-cover.webp` foi fornecida pelo usuário e recortada sem as bordas.
 
+## Guia de 24 troféus de Dragon Ball Z: Buu’s Fury
+
+O arquivo `dragon-ball-z-buus-fury.js` define os troféus bilíngues, o roadmap em quatro etapas, o checklist de capítulos e os vídeos do RPG de ação de Game Boy Advance (Webfoot Technologies, Atari, 2004). Os troféus cobrem os 12 capítulos da história, os chefes Dabura, Totenhotep e Kid Buu, a busca pelas Esferas do Dragão (radar da Bulma e esfera da aldeia Nataday) e o pós-jogo: portões de personagem, nível 100, peças dos Guerreiros Z e do Mr. Satan no museu da Capsule Corp, Gogeta, a loja dos Kaioshins e a Armadura das Trevas. O progresso fica em `retroprofiles-dbf-v1` e os checklists em `retroprofiles-dbf-guide-v1`.
+
+Os ícones da pasta `assets/dbf-trophy-art` e a capa provisória `assets/covers/dragon-ball-z-buus-fury-cover.webp` são arte original simples, feita para o RetroProfiles.
+
 ## Login e sincronização entre dispositivos
 
 O arquivo `account-sync.js` adiciona login com conta Google ou com e-mail e senha (Firebase Authentication) e guarda o progresso no Firestore, no documento `users/{uid}`. Ele espelha toda chave do `localStorage` que começa com `retroprofiles-` ou `rp-`: troféus, datas de conquista, checklists dos guias e preferências. Cada alteração sobe para a nuvem em menos de um segundo. Os outros dispositivos conectados recebem a mudança na hora e recarregam a página.
