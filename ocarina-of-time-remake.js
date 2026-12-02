@@ -4,8 +4,8 @@
 
 const ootrTipOverrides = {
   0:'Marque os outros 50 troféus. O RetroProfiles libera a platina automaticamente quando a lista estiver completa.',
-  2:'Explore por região e idade. Nas áreas externas, volte à noite quando necessário. Derrote a aranha e recolha o token com o Boomerang, Hookshot ou Longshot quando estiver fora do alcance. Use o checklist de regiões e confirme o total na Quest Status. As localizações seguem a versão original; confira no jogo se alguma mudou no remake.',
-  3:'Os 36 fragmentos formam nove corações. Some os três iniciais e recolha os oito Heart Containers deixados pelos chefes das dungeons para chegar a 20. Use o checklist de localidades; as posições seguem a versão original.',
+  2:'Explore por região e idade. Nas áreas externas, volte à noite quando necessário. Derrote a aranha e recolha o token com o Boomerang, Hookshot ou Longshot quando estiver fora do alcance. Algumas Skulltulas mudaram de lugar no remake, então use o vídeo do Switch 2 abaixo em vez das rotas do N64 e confirme o total de 100 na Quest Status.',
+  3:'O remake mantém os 36 Pedaços de Coração, mas alguns mudaram de lugar ou foram trocados em relação ao N64. Some os três corações iniciais e os oito Heart Containers dos chefes para chegar a 20. Nenhum fragmento é perdível, mas vários exigem voltar com itens novos ou trocar de idade. Siga o vídeo do Switch 2 abaixo e use o checklist de regiões para acompanhar.',
   5:'Junte os sete Cuccos de Kakariko, ganhe o jogo dos Super Cuccos no Lon Lon Ranch e entregue a carta de Ruto a King Zora para liberar a terceira garrafa. Para a quarta, como adulto, monte Epona, derrube os dez Big Poes de Hyrule Field com flechas e guarde cada espírito em uma garrafa vazia. Entregue-os ao Poe Collector em Castle Town.',
 };
 
@@ -17,11 +17,11 @@ const ootrRemakeTrophies = [
   ['b','Threads of Time','Fios do Tempo','Complete a mission tracked in the Threads of Time log.','Conclua uma missão acompanhada pelo registro Threads of Time.','ocarina-of-time.png','NEW IN REMAKE',
     'Threads of Time é o novo registro de missões e eventos da história. Abra-o no menu, escolha um objetivo ativo e conclua-o. A primeira missão da história, em Kokiri Forest, já conta.'],
   ['b','Hall of Fallen Foes','Salão dos Inimigos Derrotados','Visit the Hall of Fallen Foes.','Visite o Hall of Fallen Foes.','dark-link.png','NEW IN REMAKE',
-    'O Hall of Fallen Foes funciona como museu dos inimigos e chefes já enfrentados. Assim que o salão for liberado na campanha, entre e examine um dos inimigos expostos para marcar o troféu.'],
+    'Os guias do Switch 2 indicam que o salão abre depois do Forest Temple. Volte a ser criança com a Master Sword e durma na cama verde brilhante da casa ao sul de Kakariko Village para entrar. Os guias ainda divergem sobre o gatilho exato; se a cama não brilhar, avance a história e confira de novo. Lá dentro, examine uma das estátuas para marcar o troféu.'],
   ['s','Rematch','Revanche','Win a boss rematch in the Hall of Fallen Foes.','Vença uma revanche contra um chefe no Hall of Fallen Foes.','heart-container.png','NEW IN REMAKE',
     'Escolha um chefe já derrotado no salão. Leve fadas em garrafas e use as mesmas estratégias dos troféus de cada dungeon. Queen Gohma ou King Dodongo são as revanches mais curtas.'],
   ['g','Boss Rush','Maratona de Chefes','Clear a boss rush in the Hall of Fallen Foes.','Conclua uma maratona de chefes no Hall of Fallen Foes.','twinrova.png','NEW IN REMAKE',
-    'Deixe para o fim do jogo, com os 20 corações, a magia dobrada, Nayru’s Love, a Biggoron’s Sword e quatro garrafas com fadas ou Poção Azul. Lute contra os chefes em sequência sem salvar entre eles e reveja as estratégias de cada dungeon antes.'],
+    'As maratonas são iniciadas pelas estátuas de coruja do salão. Os guias citam três provas, e a última, Trial of the Hero of Time, termina em Ganondorf e Ganon. Vá com os 20 corações, a magia dobrada, Nayru’s Love, a Biggoron’s Sword e garrafas com fadas. Os guias divergem sobre a vida passar de uma luta para outra; se cair, volte ao início da prova.'],
 ];
 
 const ootrTrophyData = [
@@ -121,6 +121,13 @@ const ootrChecklists = {
   40:['Fragmento da Song of Storms','Fragmento do jogo das borboletas'],
   44:['Kokiri Tunic','Goron Tunic','Zora Tunic','Kokiri Boots','Iron Boots','Hover Boots'],
   50:['Queen Gohma','King Dodongo','Barinade','Phantom Ganon','Volvagia','Morpha','Bongo Bongo','Twinrova','Ganondorf / Ganon'],
+};
+
+const ootrTrophyVideos = {
+  2:{id:'HAWjxTJVT6A',title:'As 100 Gold Skulltulas do remake, do início ao fim (Switch 2)',credit:''},
+  3:{id:'FEsNEmLUGL8',title:'Os 36 Pedaços de Coração do remake, em ordem (Switch 2)',credit:'HarryNinetyFour'},
+  48:{id:'Vp-PELSrlAU',title:'Como chegar ao Hall of Fallen Foes',credit:''},
+  50:{id:'Y2KjdGsDMO4',title:'Trial of the Hero of Time — maratona final de chefes (spoilers)',credit:''},
 };
 
 const ootrChecklistKey = 'retroprofiles-ootr-guide-v1';
@@ -308,6 +315,7 @@ function renderOcarinaRemake(main) {
     return `<article id="ootr-trophy-${i}" class="guide-detail sh4-guide-entry" tabindex="-1" data-ootr-earned="${complete}">
       <div class="trophy sh4-guide-trophy ${complete?'earned':''}">${header}</div>
       <p class="sh4-trophy-walkthrough" lang="pt-BR">${walkthrough}</p>
+      ${ootrTrophyVideos[i]?guideVideo(ootrTrophyVideos[i]):''}
       ${ootrChecklist(i)}
     </article>`;
   }).join('');
