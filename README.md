@@ -12,7 +12,7 @@ Cadastre dificuldade, número de campanhas e horas estimadas no objeto do jogo. 
 
 ## Arte dos troféus de Silent Hill 4
 
-As miniaturas dos 15 troféus usam imagens do jogo. Os itens, memorandos e capturas dos modos extras vêm de [Silent Hill Memories](https://www.silenthillmemories.net/sh4/items_en.htm), com referências nas páginas de [armas](https://www.silenthillmemories.net/sh4/weapons_en.htm), [suprimentos](https://www.silenthillmemories.net/sh4/supplies_en.htm), [memorandos](https://www.silenthillmemories.net/sh4/memos_en.htm) e [desbloqueáveis](https://www.silenthillmemories.net/sh4/unlockables_secrets_en.htm). A miniatura de Ten Stars vem da [rota de 10,2 estrelas de RuminInLove](https://www.youtube.com/watch?v=hQXupiLYLVI). Silent Hill 4: The Room é da Konami.
+As miniaturas dos 40 troféus usam imagens do jogo. Os itens, memorandos e capturas dos modos extras vêm de [Silent Hill Memories](https://www.silenthillmemories.net/sh4/items_en.htm), com referências nas páginas de [armas](https://www.silenthillmemories.net/sh4/weapons_en.htm), [suprimentos](https://www.silenthillmemories.net/sh4/supplies_en.htm), [memorandos](https://www.silenthillmemories.net/sh4/memos_en.htm) e [desbloqueáveis](https://www.silenthillmemories.net/sh4/unlockables_secrets_en.htm). A miniatura de Ten Stars vem da [rota de 10,2 estrelas de RuminInLove](https://www.youtube.com/watch?v=hQXupiLYLVI). As capturas da campanha seguem o [detonado](https://www.silenthillmemories.net/sh4/walkthrough_01_room_302_en.htm). Silent Hill 4: The Room é da Konami.
 
 ## Arte dos troféus de Ocarina of Time
 
@@ -27,3 +27,7 @@ Os sprites de personagens, chefes e itens do SNES vêm das galerias de [Zelda](h
 O arquivo `ocarina-of-time-guide.js` define os troféus bilíngues, as cinco etapas do roadmap, os checklists e a migração dos registros da lista antiga. Ao abrir a versão nova, o RetroProfiles copia os objetivos equivalentes e preserva as datas antigas quando elas existem. A lista antiga fica no armazenamento local anterior. A platina é recalculada sobre os 45 troféus.
 
 Referências para atividades da versão original de N64: [minigames](https://zelda.mtwildwood.net/ocarina-of-time-n64/minigames/), [melhorias](https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Upgrades), [Máscara da Verdade](https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Masks), [Hylian Loach](https://www.zeldadungeon.net/wiki/Hylian_Loach) e [Canção do Espantalho](https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Scarecrow_Song).
+
+## Guia de 40 troféus de Silent Hill 4
+
+O arquivo `silent-hill-4.js` define a ordem da campanha, os troféus bilíngues, o roadmap e os checklists. A migração preserva os troféus equivalentes e as datas de registro no perfil local. A platina é recalculada sobre a lista nova.
