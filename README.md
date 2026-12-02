@@ -43,3 +43,31 @@ Os ícones dos troféus reaproveitam a pasta `oot-trophy-art`; a platina (`remak
 O arquivo `a-link-to-the-past.js` define os troféus bilíngues, as quatro etapas do roadmap, os checklists e os vídeos do SNES. Ele substitui o código antigo que ficava dentro do `index.html`. Na primeira abertura, o RetroProfiles migra os 26 troféus da lista antiga (`retroprofiles-alttp-v1`) para os IDs novos, copia as datas de conquista para o espaço `alttp-38` e leva junto as marcações dos checklists. A platina é recalculada sobre os 38 troféus.
 
 Os doze troféus novos cobrem Ice Rod, Magic Cape, Cane of Byrna, Magical Boomerang, Bug-Catching Net, Zora’s Flippers, a Tempered Sword, o inventário completo e os quatro minigames da Village of Outcasts e de Kakariko. Como a Zelda Dungeon não estava acessível ao montar o guia, esses troféus reaproveitam os sprites da pasta `alttp-trophy-art`. A platina (`alttp-trophy-art/platinum.png`) é o logo da capa reduzido.
+
+## Login e sincronização entre dispositivos
+
+O arquivo `account-sync.js` adiciona login com conta Google ou com e-mail e senha (Firebase Authentication) e guarda o progresso no Firestore, no documento `users/{uid}`. Ele espelha toda chave do `localStorage` que começa com `retroprofiles-` ou `rp-`: troféus, datas de conquista, checklists dos guias e preferências. Cada alteração sobe para a nuvem em menos de um segundo. Os outros dispositivos conectados recebem a mudança na hora e recarregam a página.
+
+No primeiro login em um dispositivo, o progresso local é mesclado com o da conta. Os troféus são unidos e cada data fica com o valor mais antigo, então nada se perde. Ao sair da conta, o progresso é apagado só daquele dispositivo e continua salvo na conta.
+
+Enquanto `firebase-config.js` tiver `null`, o botão de login fica escondido e o site funciona só com o progresso local.
+
+### Configuração do Firebase
+
+1. Em https://console.firebase.google.com, crie um projeto. O Google Analytics pode ficar desativado.
+2. Em **Authentication → Sign-in method**, ative **Google** e **Email/Password**.
+3. Em **Authentication → Settings → Authorized domains**, adicione o domínio onde o site está publicado (por exemplo, `kenyont.github.io`).
+4. Em **Firestore Database**, crie o banco em modo de produção e publique estas regras:
+
+```
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{uid} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+  }
+}
+```
+
+5. Em **Project settings → Your apps**, registre um app Web (`</>`) e copie o objeto `firebaseConfig` para `firebase-config.js`, no lugar de `null`. Esses valores identificam o projeto e não são segredos. Quem protege os dados são as regras acima.
