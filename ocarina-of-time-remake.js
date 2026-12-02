@@ -10,27 +10,39 @@ const ootrTipOverrides = {
 };
 
 const ootrRemakeTrophies = [
-  ['b','Leap of Faith','Salto de Fé','Jump using the new jump button.','Pule usando o novo botão de pulo.','cucco.png','NEW IN REMAKE',
+  ['b','Leap of Faith','Salto de Fé','Jump using the new jump button.','Pule usando o novo botão de pulo.','leap-of-faith.webp','NEW IN REMAKE',
     'O remake adiciona um botão de pulo, além da câmera livre e da corrida ao segurar o rolamento. Confira o mapeamento em Opções e pule em qualquer área aberta, como Kokiri Forest, logo no começo.'],
-  ['b','Humming Hero','Melodia Cantarolada','Play a song on the ocarina through the Switch 2 microphone.','Toque uma música da ocarina pelo microfone do Switch 2.','fairy-ocarina.png','NEW IN REMAKE',
+  ['b','Humming Hero','Melodia Cantarolada','Play a song on the ocarina through the Switch 2 microphone.','Toque uma música da ocarina pelo microfone do Switch 2.','humming-hero.webp','NEW IN REMAKE',
     'Ative a entrada por microfone e cantarole ou toque a melodia em uma ocarina real perto do console. Zelda’s Lullaby ou Saria’s Song são boas primeiras tentativas. Se o reconhecimento falhar, use um lugar silencioso e notas mais longas.'],
-  ['b','Threads of Time','Fios do Tempo','Complete a mission tracked in the Threads of Time log.','Conclua uma missão acompanhada pelo registro Threads of Time.','ocarina-of-time.png','NEW IN REMAKE',
+  ['b','Threads of Time','Fios do Tempo','Complete a mission tracked in the Threads of Time log.','Conclua uma missão acompanhada pelo registro Threads of Time.','threads-of-time.webp','NEW IN REMAKE',
     'Threads of Time é o novo registro de missões e eventos da história. Abra-o no menu, escolha um objetivo ativo e conclua-o. A primeira missão da história, em Kokiri Forest, já conta.'],
-  ['b','Hall of Fallen Foes','Salão dos Inimigos Derrotados','Visit the Hall of Fallen Foes.','Visite o Hall of Fallen Foes.','dark-link.png','NEW IN REMAKE',
+  ['b','Hall of Fallen Foes','Salão dos Inimigos Derrotados','Visit the Hall of Fallen Foes.','Visite o Hall of Fallen Foes.','hall-of-fallen-foes.webp','NEW IN REMAKE',
     'Os guias do Switch 2 indicam que o salão abre depois do Forest Temple. Volte a ser criança com a Master Sword e durma na cama verde brilhante da casa ao sul de Kakariko Village para entrar. Os guias ainda divergem sobre o gatilho exato; se a cama não brilhar, avance a história e confira de novo. Lá dentro, examine uma das estátuas para marcar o troféu.'],
-  ['s','Rematch','Revanche','Win a boss rematch in the Hall of Fallen Foes.','Vença uma revanche contra um chefe no Hall of Fallen Foes.','heart-container.png','NEW IN REMAKE',
+  ['s','Rematch','Revanche','Win a boss rematch in the Hall of Fallen Foes.','Vença uma revanche contra um chefe no Hall of Fallen Foes.','rematch.webp','NEW IN REMAKE',
     'Escolha um chefe já derrotado no salão. Leve fadas em garrafas e use as mesmas estratégias dos troféus de cada dungeon. Queen Gohma ou King Dodongo são as revanches mais curtas.'],
-  ['g','Boss Rush','Maratona de Chefes','Clear a boss rush in the Hall of Fallen Foes.','Conclua uma maratona de chefes no Hall of Fallen Foes.','twinrova.png','NEW IN REMAKE',
+  ['g','Boss Rush','Maratona de Chefes','Clear a boss rush in the Hall of Fallen Foes.','Conclua uma maratona de chefes no Hall of Fallen Foes.','boss-rush.webp','NEW IN REMAKE',
     'As maratonas são iniciadas pelas estátuas de coruja do salão. Os guias citam três provas, e a última, Trial of the Hero of Time, termina em Ganondorf e Ganon. Vá com os 20 corações, a magia dobrada, Nayru’s Love, a Biggoron’s Sword e garrafas com fadas. Os guias divergem sobre a vida passar de uma luta para outra; se cair, volte ao início da prova.'],
 ];
 
+const ootrClassicGoalArtwork = [
+  'legend-reborn.webp','ganon.webp','skulltula-token.webp','heart-container.webp','biggoron-sword.webp',
+  'bottles.webp','ocarina-maestro.webp','great-fairy.webp','mask-of-truth.webp','six-sages.webp',
+  'fully-equipped.webp','ice-arrow.webp','horseback-archery.webp','bombchu-bowling.webp','golden-scale.webp',
+  'hylian-loach.webp','epona.webp','kokiri-sword.webp','gohma.webp','king-dodongo.webp',
+  'barinade.webp','royal-ocarina.webp','master-sword.webp','phantom-ganon.webp','volvagia.webp',
+  'morpha.webp','dark-link.webp','bongo-bongo.webp','twinrova.webp','ganondorf.webp',
+  'lens-of-truth.webp','iron-boots.webp','gerudo-pass.webp','hookshot-race.webp','light-arrow.webp',
+  'quick-runner.webp','shooting-gallery.webp','treasure-chest.webp','young-angler.webp','silver-scale.webp',
+  'frog-chorus.webp','cuccos.webp','richard.webp','scarecrow-song.webp','tunics.webp',
+];
+
 const ootrTrophyData = [
-  ...ootTrophyData.map((t,i)=>({...t,tip:ootrTipOverrides[i]||t.tip})),
+  ...ootTrophyData.map((t,i)=>({...t,art:ootrClassicGoalArtwork[i],tip:ootrTipOverrides[i]||t.tip})),
   ...ootrRemakeTrophies.map(([tier,title,portugueseTitle,englishDescription,description,art,tag,tip])=>({
     tier,title,portugueseTitle,englishDescription,description,art,tag,tip,
   })),
 ];
-ootrTrophyData[0] = {...ootrTrophyData[0],title:'Legend Reborn',portugueseTitle:'Lenda Renascida',art:'remake-platinum.webp'};
+ootrTrophyData[0] = {...ootrTrophyData[0],title:'Legend Reborn',portugueseTitle:'Lenda Renascida'};
 
 const ootrTrophyOrder = [
   0,
@@ -59,7 +71,7 @@ const ootRemake = {
 
 function ootrTrophyBadge(i) {
   const {art} = ootrTrophyData[i];
-  return `<span class="sh4-trophy-art ootr-trophy-art" data-art="${art}"><img src="assets/oot-trophy-art/${art}" alt="" loading="lazy"></span>`;
+  return `<span class="sh4-trophy-art ootr-trophy-art" data-art="${art}"><img src="assets/ootr-trophy-art/${art}" alt="" loading="lazy"></span>`;
 }
 
 const ootrTrophyListText = {

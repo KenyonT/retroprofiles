@@ -36,13 +36,13 @@ O arquivo `silent-hill-4.js` define a ordem da campanha, os troféus bilíngues,
 
 O arquivo `ocarina-of-time-remake.js` define o remake de Nintendo Switch 2, lançado em 5 de novembro de 2026. Os IDs 0–44 reaproveitam os troféus e os textos do guia de N64 (`ocarina-of-time-guide.js`), porque o remake mantém a história, as regiões e as dungeons. Os IDs 45–50 cobrem os recursos novos: botão de pulo, ocarina pelo microfone, Threads of Time e Hall of Fallen Foes (revanche e maratona de chefes). O progresso fica em `retroprofiles-ootr-v1` e não se mistura com o de N64. As quantidades de colecionáveis seguem a versão original e devem ser conferidas no jogo.
 
-Os ícones dos troféus reaproveitam a pasta `oot-trophy-art`; a platina (`remake-platinum.webp`) é um recorte da capa do remake. A capa `assets/covers/ocarina-of-time-remake-cover.webp` foi fornecida para o RetroProfiles. O layout usa as classes `sh4-*` do guia de Silent Hill 4, que funcionam como estilos genéricos de guia.
+Os 51 ícones em `assets/ootr-trophy-art` usam renders, ícones de inventário e capturas do remake de Switch 2. As imagens são da Nintendo, catalogadas na [Zelda Wiki](https://zeldawiki.wiki/wiki/Gallery:Ocarina_of_Time_(Nintendo_Switch_2)), com capturas adicionais de [Nintendo Life](https://www.nintendolife.com/guides/zelda-ocarina-of-time-hylian-loach-switch-2), [Nintendo Everything](https://nintendoeverything.com/zelda-ocarina-of-time-trial-hero-time-master-medal-guide/), [Z64Central](https://z64central.com/walkthrough/lake-hylia/) e [VGC](https://www.videogameschronicle.com/guide/zelda-oot-remake-find-richard-the-dog-in-castle-town-market-at-night/). A capa `assets/covers/ocarina-of-time-remake-cover.webp` foi fornecida para o RetroProfiles. O layout usa as classes `sh4-*` do guia de Silent Hill 4, que funcionam como estilos genéricos de guia.
 
 ## Guia de 38 troféus de A Link to the Past
 
 O arquivo `a-link-to-the-past.js` define os troféus bilíngues, as quatro etapas do roadmap, os checklists e os vídeos do SNES. Ele substitui o código antigo que ficava dentro do `index.html`. Na primeira abertura, o RetroProfiles migra os 26 troféus da lista antiga (`retroprofiles-alttp-v1`) para os IDs novos, copia as datas de conquista para o espaço `alttp-38` e leva junto as marcações dos checklists. A platina é recalculada sobre os 38 troféus.
 
-Os doze troféus novos cobrem Ice Rod, Magic Cape, Cane of Byrna, Magical Boomerang, Bug-Catching Net, Zora’s Flippers, a Tempered Sword, o inventário completo e os quatro minigames da Village of Outcasts e de Kakariko. Como a Zelda Dungeon não estava acessível ao montar o guia, esses troféus reaproveitam os sprites da pasta `alttp-trophy-art`. A platina (`assets/alttp-trophy-art/platinum.png`) é o logo da capa reduzido.
+Os doze troféus novos cobrem Ice Rod, Magic Cape, Cane of Byrna, Magical Boomerang, Bug-Catching Net, Zora’s Flippers, a Tempered Sword, o inventário completo e os quatro minigames da Village of Outcasts e de Kakariko. Como a Zelda Dungeon não estava acessível ao montar o guia, esses troféus reaproveitam os sprites da pasta `alttp-trophy-art`. A platina (`assets/alttp-trophy-art/platinum-v2.png`) usa uma Triforce em pixel art criada para o RetroProfiles.
 
 ## Guia de 36 troféus de Donkey Kong Country
 
@@ -78,7 +78,7 @@ Os ícones da pasta `assets/pfr-trophy-art` são arte original simples, feita pa
 
 O arquivo `dragon-ball-z-buus-fury.js` define os troféus bilíngues, o roadmap em quatro etapas, os checklists e os vídeos do RPG de ação de Game Boy Advance (Webfoot Technologies, Atari, 2004). Os checklists cobrem os capítulos, as sete Esferas do Dragão, as 15 peças dos Guerreiros Z, as 25 do Mr. Satan e o nível 50 da equipe. Os troféus cobrem os 12 capítulos da história e os chefes Pikkon, Warlord, Dabura, Totenhotep, Broly e Kid Buu. Também cobrem as transformações e fusões (Super Saiyajin, Super Saiyajin 3 do Goku, forma Ultimate do Gohan e Gotenks), a busca pelas esferas e o pós-jogo: portões de personagem, níveis, os vilões antigos do HFIL, os museus (Capsule Corp e Hercule Cafe), Gogeta, a loja dos Kaioshins, a Crystal O-Yoroi do Dabura no Céu e a Armadura das Trevas. Os fatos foram conferidos na StrategyWiki e na Dragon Ball Wiki; o que só aparece em guias de jogadores está marcado como tal no texto. O progresso fica em `retroprofiles-dbf-v1` e os checklists em `retroprofiles-dbf-guide-v1`.
 
-Os ícones da pasta `assets/dbf-trophy-art` são arte original simples, feita para o RetroProfiles. A capa `assets/covers/dragon-ball-z-buus-fury-cover.webp` foi fornecida pelo usuário.
+Os ícones WebP da pasta `assets/dbf-trophy-art` combinam retratos do jogo, extraídos por Omega e disponíveis no [Sprite Database](https://spritedatabase.net/file/21488), e desenhos pixel art de itens e locais feitos para o RetroProfiles. A capa `assets/covers/dragon-ball-z-buus-fury-cover.webp` foi fornecida pelo usuário.
 
 ## Login e sincronização entre dispositivos
 
