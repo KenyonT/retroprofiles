@@ -4,13 +4,19 @@ const dbfChapters = [
   'Majin Buu','Janemba','Super Buu','Fusion','Kid Buu','A New Beginning',
 ];
 
+const dbfDragonBalls = ['Thieves Den','Diablo Desert','Pilaf’s Castle','Nataday Village (4 estrelas)','Fukurou Forest','Kyodai Pyramid (7 estrelas)','Mega-Fortress XJ-5 (fortaleza voadora)'];
+
+const dbfZExhibits = ['Goku’s Power Pole','Yamcha’s Bat','Gohan’s Training Sword','Bansho Fan','Ox-King’s Helmet','King Kai’s Hammer','Ginyu’s Ship','Baba’s Crystal Ball','Mr. Popo’s Turban','Broly’s Crown','Android #20’s Hat','Yajirobe’s Sword','Korin’s Cane','Grand Kai’s Boombox','King Yenma’s Mug'];
+
+const dbfHerculeExhibits = ['Punching Bag','Championship Belt','Weight Set','Moustache Wax','Sandwich','Cape','Autobiography','Hercule Comic Book Issue #1','Hercule Action Figure','Piiza Action Figure','Pirozhki Action Figure','Caroni Action Figure','Hercule: The Movie','Key To West City','Boxing Gloves','Collector’s Plate','Video Game','Hit Pop Single','Air Hercule Shoes','Diploma','Hair Care Products','Smoke And Mirrors','Warlord’s Sword','Hercule Cereal','Hercule Collectible Card Game'];
+
 const dbfChapterTip = (n, extra = '') => `É o capítulo ${n} (${dbfChapters[n-1]}). Fale com todos os personagens, siga os objetivos do menu e treine nos mapas antes das lutas principais: subir de nível e distribuir os pontos de atributo faz muita diferença.${extra ? ' ' + extra : ''}`;
 
 const dbfTrophyData = [
   ['p','Saviour of the Universe','Salvador do Universo','Earn every other trophy.','Obtenha todos os outros troféus.','dragon-ball',[],
-    'Marque os outros 31 troféus conforme cumprir cada objetivo. A platina é liberada automaticamente pelo RetroProfiles.'],
+    'Marque os outros 34 troféus conforme cumprir cada objetivo. A platina é liberada automaticamente pelo RetroProfiles.'],
   ['b','The Other World','O Outro Mundo','Complete Chapter 1: The Other World.','Conclua o Capítulo 1: The Other World.','halo',['STORY'],
-    dbfChapterTip(1,'O jogo começa com Goku no Outro Mundo; aproveite para aprender os comandos de combate e de ki.')],
+    dbfChapterTip(1,'O jogo começa com Goku treinando no planeta do Grande Kaioh e termina no Torneio do Outro Mundo contra Pikkon. Aproveite para aprender os comandos de combate e de ki.')],
   ['b','Great Saiyaman','Grande Saiyaman','Complete Chapter 2: Great Saiyaman.','Conclua o Capítulo 2: Great Saiyaman.','saiyaman',['STORY'],dbfChapterTip(2)],
   ['b','World Tournament','Torneio Mundial','Complete Chapter 3: World Tournament.','Conclua o Capítulo 3: World Tournament.','tournament',['STORY'],dbfChapterTip(3)],
   ['b','Babidi','Babidi','Complete Chapter 4: Babidi.','Conclua o Capítulo 4: Babidi.','babidi',['STORY'],
@@ -18,17 +24,18 @@ const dbfTrophyData = [
   ['s','Prince of Destruction','Príncipe da Destruição','Complete Chapter 5: Majin Vegeta.','Conclua o Capítulo 5: Majin Vegeta.','majin-vegeta',['STORY'],
     dbfChapterTip(5,'O capítulo termina na luta entre Goku e Majin Vegeta. Chegue com o nível alto e itens de cura.')],
   ['b','Dragon Ball','Esferas do Dragão','Complete Chapter 6: Dragon Ball.','Conclua o Capítulo 6: Dragon Ball.','dragon-radar',['STORY'],
-    dbfChapterTip(6,'É o capítulo da busca pelas sete Esferas do Dragão pelo mundo. O radar aparece no mapa-múndi e mostra onde cada uma está.')],
+    dbfChapterTip(6,'Você joga com Trunks e Goten: pegue o radar com a Bulma, junte as sete Esferas do Dragão pelo mundo e enfrente Broly. Use o checklist para marcar as esferas.')],
   ['b','Majin Buu','Majin Buu','Complete Chapter 7: Majin Buu.','Conclua o Capítulo 7: Majin Buu.','fat-buu',['STORY'],
-    dbfChapterTip(7,'Buu pode transformar o personagem em chocolate e deixá-lo sem se mover; mantenha distância e ataque nas aberturas.')],
-  ['s','Janemba','Janemba','Complete Chapter 8: Janemba.','Conclua o Capítulo 8: Janemba.','janemba',['STORY'],dbfChapterTip(8)],
+    dbfChapterTip(7,'Você joga com Goku e Gotenks contra Majin Buu. Mantenha distância, ataque nas aberturas e use a fusão de Goten e Trunks quando o jogo liberar.')],
+  ['s','Janemba','Janemba','Complete Chapter 8: Janemba.','Conclua o Capítulo 8: Janemba.','janemba',['STORY'],
+    dbfChapterTip(8,'Goku e Vegeta atravessam o Inferno (HFIL) até Janemba e Super Janemba. Neste capítulo você também controla Gogeta na luta final.')],
   ['b','Super Buu','Super Buu','Complete Chapter 9: Super Buu.','Conclua o Capítulo 9: Super Buu.','super-buu',['STORY'],dbfChapterTip(9)],
   ['s','Fusion','Fusão','Complete Chapter 10: Fusion.','Conclua o Capítulo 10: Fusion.','vegito',['STORY'],
     dbfChapterTip(10,'Neste capítulo você controla Vegito contra Super Buu.')],
   ['g','Spirit Bomb Triumphant','Triunfo da Genki Dama','Defeat Kid Buu.','Derrote Kid Buu.','kid-buu',['STORY'],
     'Kid Buu é o chefe final, no capítulo 11. Ele é rápido e regenera: suba de nível bastante antes, leve muitos itens de cura e use os ataques de ki mais fortes. A luta termina com a Genki Dama.'],
   ['b','A New Beginning','Um Novo Começo','Watch the finale, Chapter 12: A New Beginning.','Assista ao final, Capítulo 12: A New Beginning.','sunrise',['STORY'],
-    'Depois de Kid Buu, o capítulo 12 fecha a história. Salve o jogo no fim: o arquivo concluído libera o conteúdo pós-jogo.'],
+    'Depois de Kid Buu, todos os personagens ficam disponíveis até você iniciar o final na Capsule Corp. Termine tudo o que quiser antes: o capítulo 12 é só a sequência final, os créditos e o Dragon Ranking.'],
   ['b','Pharaoh’s Curse','Maldição do Faraó','Defeat Totenhotep in the Kyodai Pyramid.','Derrote Totenhotep na pirâmide Kyodai.','pyramid',['STORY'],
     'Na busca pelas Esferas, a pirâmide Kyodai guarda o faraó Totenhotep, uma múmia de faixas douradas. Depois da luta, pegue o adorno de cabeça dele, resgate os homens do Dr. Challenger e fale com ele para receber a esfera de 7 estrelas.'],
   ['s','Dabura','Dabura','Defeat Dabura.','Derrote Dabura.','dabura',['STORY'],
@@ -36,44 +43,50 @@ const dbfTrophyData = [
   ['b','Village Hero','Herói da Aldeia','Get the 4-Star Ball from the priest of Nataday Village.','Pegue a esfera de 4 estrelas com o sacerdote de Nataday.','four-star',['SIDE QUEST'],
     'O sacerdote de Nataday guarda a esfera de 4 estrelas no colar e só a entrega depois que você derrota o monstro que ameaça a aldeia.'],
   ['b','Radar Online','Radar Ligado','Get the Dragon Radar from Bulma.','Receba o Radar do Dragão da Bulma.','radar',['STORY'],
-    'Bulma entrega o Radar do Dragão durante a busca pelas esferas. Ele aparece sozinho no mapa-múndi e aponta a próxima esfera.'],
-  ['s','Z Fighter Curator','Curador dos Guerreiros Z','Return every Z Fighter Exhibit to the Capsule Corp. Museum.','Devolva todas as peças dos Guerreiros Z ao museu da Capsule Corp.','museum',['COLLECTABLE'],
-    'As peças dos Guerreiros Z estão espalhadas pelo mundo, algumas atrás de portões de personagem ou só no pós-jogo. Leve cada uma ao museu da Capsule Corp. O vídeo mostra todas.'],
-  ['s','Hercule Fan Club','Fã-Clube do Mr. Satan','Return every Hercule Exhibit.','Devolva todas as peças do Mr. Satan.','hercule',['COLLECTABLE'],
-    'As peças do Mr. Satan também ficam espalhadas pelo mapa. Algumas só aparecem depois de vencer Kid Buu, como as do Ox King e do Grande Kaioh. O vídeo mostra todas.'],
+    'No capítulo 6, Goku pede que Trunks e Goten busquem o Radar do Dragão com a Bulma. É nesse momento que Goten entra na equipe.'],
+  ['s','Z Fighter Curator','Curador dos Guerreiros Z','Submit all 15 Z-Fighter Exhibits to Capsule Corp.','Entregue as 15 peças dos Guerreiros Z na Capsule Corp.','museum',['COLLECTABLE'],
+    'São 15 peças espalhadas pelo mundo, algumas atrás de portões de personagem. Cada uma vai para a sala de exposição da Capsule Corp. Use o checklist e o vídeo para encontrar todas.'],
+  ['s','Hercule Fan Club','Fã-Clube do Mr. Satan','Submit all 25 Hercule Exhibits to the Hercule Cafe.','Entregue as 25 peças do Mr. Satan no Hercule Cafe.','hercule',['COLLECTABLE'],
+    'São 25 peças, e elas ficam expostas no Hercule Cafe, em Hercule City. Uma delas é a espada do Warlord. Use o checklist e o vídeo para encontrar todas.'],
   ['g','Fusion Dance','Dança da Fusão','Unlock Gogeta.','Desbloqueie Gogeta.','gogeta',['UNLOCKABLE'],
-    'Com todas as peças dos Guerreiros Z e do Mr. Satan nos lugares certos, Goku e Vegeta aprendem a Dança da Fusão e Gogeta fica disponível.'],
+    'Com as 15 peças dos Guerreiros Z e as 25 do Mr. Satan entregues nos museus, Goku e Vegeta ganham a habilidade Fusion. Selecione o ícone, aperte B e acerte a sequência de 5 botões na tela. Gogeta dura 5 minutos e já aparece no capítulo 8, mas o troféu exige liberar a fusão para uso livre.'],
   ['b','Kai Shopper','Freguês dos Kaioshins','Visit the Kai Store.','Visite a loja dos Kaioshins.','kai-store',['UNLOCKABLE'],
-    'No pós-jogo, vá ao planeta dos Kaioshins, siga até o mapa mais à direita e quebre a rachadura na parede para chegar à loja.'],
+    'Depois de vencer Buu, vá ao planeta dos Kaioshins, siga até o mapa mais à direita e quebre a rachadura na parede. A loja vende alguns dos melhores itens do jogo, como as Kiloton Armbands e Boots, que dobram a experiência ganha.'],
   ['s','Armor of Darkness','Armadura das Trevas','Open the level 120 Vegeta gate and claim the Armor of Darkness.','Abra o portão de Vegeta nível 120 e pegue a Armadura das Trevas.','armor',['UNLOCKABLE','GRIND'],
-    'Segundo os guias, depois do final há um portão de Vegeta nível 120 na floresta do sudoeste, com a Armadura das Trevas e o Z Suit. Treine Vegeta até o nível 120.'],
+    'A Armadura das Trevas recupera HP quando você ataca corpo a corpo e exige nível 86 para equipar. Segundo guias de jogadores, ela fica atrás de um portão de Vegeta de nível 120 na Southwest Forest. Treine Vegeta até lá.'],
   ['b','Gatekeeper','Guardião do Portão','Break open a character gate.','Abra um portão de personagem.','gate',['COLLECTABLE'],
     'Os portões de personagem mostram o rosto e o nível exigido. Volte com o personagem certo no nível pedido e quebre o portão para pegar o que está atrás.'],
   ['s','Century Mark','Marca do Século','Raise a character to level 100.','Leve um personagem ao nível 100.','level-100',['GRIND'],
     'Inimigos mais fortes no pós-jogo dão muita experiência. Use o tempo no mapa para treinar o personagem que precisa abrir os portões mais altos.'],
   ['b','Golden Warrior','Guerreiro Dourado','Transform into a Super Saiyan.','Transforme-se em Super Saiyajin.','ssj',['STORY'],
     'A transformação em Super Saiyajin aparece logo no começo da história. Ela gasta ki enquanto está ativa, mas aumenta muito o dano: use nas lutas mais difíceis.'],
-  ['b','Sky Pirate','Pirata dos Céus','Defeat the Airship Warlord.','Derrote o Airship Warlord.','airship',['STORY'],
-    'O Airship Warlord é um dos primeiros chefes da história, segundo os guias. Ataque nas aberturas e use rajadas de ki à distância. O vídeo de todos os chefes mostra a luta.'],
+  ['b','Warlord','Senhor da Guerra','Defeat the Warlord.','Derrote o Warlord.','airship',['STORY'],
+    'O Warlord é um vilão que você enfrenta várias vezes ao longo da história (no jogo anterior, ele só era mencionado). Ataque nas aberturas e use rajadas de ki à distância. Marque o troféu na primeira vitória. O vídeo de todos os chefes mostra as lutas.'],
   ['s','Super Saiyan 3','Super Saiyajin 3','Unlock Goku’s Super Saiyan 3.','Libere o Super Saiyajin 3 do Goku.','ssj3',['STORY'],
     'Segundo os guias, o Super Saiyajin 3 só fica disponível depois de derrotar Majin Buu, e Goku precisa estar transformado em Super Saiyajin antes de subir para o nível 3. Ative a transformação uma vez para marcar o troféu.'],
   ['s','Ultimate Potential','Potencial Máximo','Unlock Gohan’s Ultimate form.','Libere a forma Ultimate do Gohan.','gohan-ultimate',['STORY'],
-    'Pela história, Gohan desperta o potencial com o Velho Kaioshin e a forma Ultimate substitui o Super Saiyajin dele. Segundo guias de fãs, isso acontece durante a saga Majin Buu. Use a forma uma vez para marcar.'],
+    'Gohan desperta o potencial com o Velho Kaioshin, e a forma Ultimate passa a substituir o Super Saiyajin dele. Ative a forma uma vez para marcar.'],
   ['b','Little Brother','Irmãozinho','Open a level 100 Goten gate.','Abra um portão do Goten de nível 100.','goten-gate',['COLLECTABLE','GRIND'],
     'Os portões do Goten exigem que ele esteja no nível 100. Treine Goten no pós-jogo, onde os inimigos dão mais experiência, e volte aos portões com o rosto dele.'],
   ['s','Return from HFIL','De Volta do Inferno','Defeat the past enemies waiting in HFIL.','Derrote os inimigos antigos no Inferno (HFIL).','hfil',['UNLOCKABLE'],
-    'No pós-jogo, o Inferno (HFIL) do Outro Mundo tem lutas contra vilões antigos da série. Vença todas as lutas. O vídeo mostra os confrontos.'],
-  ['b','Z Suit','Traje Z','Claim the Z Suit.','Pegue o Traje Z.','z-suit',['UNLOCKABLE','GRIND'],
-    'Segundo os guias, o Traje Z fica atrás do mesmo portão de Vegeta nível 120, na floresta do sudoeste, que guarda a Armadura das Trevas.'],
+    'O Inferno (HFIL) aparece no capítulo 8, e o vídeo mostra lutas contra vilões antigos da série nessa área. A wiki não detalha quando essas lutas ficam disponíveis, então procure por elas no pós-jogo e vença todas.'],
+  ['b','Heavenly Gift','Presente do Céu','Talk to Dabura in Heaven to get the Crystal O-Yoroi.','Fale com Dabura no Céu para ganhar a Crystal O-Yoroi.','crystal-armor',['SIDE QUEST'],
+    'Depois de derrotado, Dabura vai para o Céu. Encontre-o lá e converse com ele para receber a Crystal O-Yoroi, uma armadura que fortalece os ataques de energia (exige nível 155 para equipar).'],
   ['b','Full Squad','Equipe Completa','Raise Goku, Gohan, Goten, Trunks and Vegeta to level 50.','Leve Goku, Gohan, Goten, Trunks e Vegeta ao nível 50.','squad',['GRIND'],
     'Cada personagem sobe de nível separadamente. Alterne entre eles nos mapas mais fortes do pós-jogo até os cinco chegarem ao nível 50. Use o checklist para acompanhar.'],
+  ['s','Legendary Super Saiyan','Super Saiyajin Lendário','Defeat Broly.','Derrote Broly.','broly',['STORY'],
+    'No capítulo 6, Goten enfrenta Broly durante a busca pelas esferas. Broly bate muito forte: mantenha distância, use rajadas de ki e cure-se entre os ataques. A coroa dele é uma das peças dos Guerreiros Z.'],
+  ['b','Other World Champion','Campeão do Outro Mundo','Defeat Pikkon in the Other World Tournament.','Derrote Pikkon no Torneio do Outro Mundo.','pikkon',['STORY'],
+    'É a luta final do capítulo 1. Pikkon é rápido: bloqueie os golpes, rebata as rajadas de ki com ataques corpo a corpo no momento certo e puna nas aberturas.'],
+  ['b','Fusion Ha!','Fusão, Ha!','Fuse Goten and Trunks into Gotenks.','Funda Goten e Trunks em Gotenks.','gotenks',['STORY'],
+    'Gotenks aparece no capítulo 7 contra Majin Buu. Selecione o ícone Fusion com Goten ou Trunks, aperte B e acerte a sequência de 5 botões. A fusão dura 5 minutos, e Gotenks chega até o Super Saiyajin 3.'],
 ];
 
 const dbfTrophyRecords = dbfTrophyData.map(([tier,title,portuguese,english,description,art,tags,walkthrough])=>({tier,title,portuguese,english,description,art,tags,walkthrough}));
 
 const dbfTrophyOrder = [
   0,
-  1,24,2,25,3,14,4,5,16,15,13,6,7,26,27,8,9,10,11,12,
+  33,1,24,2,25,3,14,4,5,16,15,13,32,6,34,7,26,8,27,9,10,11,12,
   22,28,23,31,29,17,18,19,20,21,30,
 ];
 
@@ -125,6 +138,9 @@ const dbfTrophyVideos = {
   17: {id:'-ohvR-FF-I4',title:'Todas as peças dos Guerreiros Z',credit:'Mr Cyrus'},
   18: {id:'k0gVxOjweTE',title:'Todas as peças do Mr. Satan',credit:'Mr Cyrus'},
   19: {id:'T9MQ61vU9oE',title:'Como desbloquear Gogeta',credit:'Habib Jackson'},
+  32: {id:'mI8chU3oN-o',title:'Goten contra Broly',credit:'RetroHaven'},
+  33: {id:'TKsWCFpmr8E',title:'Goku contra Pikkon',credit:'Shadowlinkex'},
+  34: {id:'i4iqAtxdkHY',title:'Gotenks contra Majin Buu',credit:'RetroHaven'},
   25: {id:'YkGY_-8Orjw',title:'Todos os chefes',credit:'Crazy Ghost'},
   29: {id:'I-NdtzNK0S4',title:'Lutas contra inimigos antigos no HFIL',credit:'Supersaiyajjin'},
 };
@@ -150,22 +166,25 @@ const dbfTrophyGroups = ['STORY','SIDE QUEST','COLLECTABLE','UNLOCKABLE','GRIND'
 
 const dbfRoadmap = [
   ['From the Other World to Majin Vegeta',
-    'Siga a história do Outro Mundo até a luta de Goku contra Majin Vegeta. Fale com todo mundo, faça as missões que aparecerem e treine nos mapas antes dos chefes. Dabura aparece na nave de Babidi. Transforme-se em Super Saiyajin assim que puder.',
-    [1,24,2,25,3,14,4,5]],
+    'Vença Pikkon no Torneio do Outro Mundo e siga a história até a luta de Goku contra Majin Vegeta. Fale com todo mundo, faça as missões que aparecerem e treine nos mapas antes dos chefes. Dabura aparece na nave de Babidi. Transforme-se em Super Saiyajin assim que puder.',
+    [33,1,24,2,25,3,14,4,5]],
   ['Dragon Balls, Majin Buu & Janemba',
-    'Receba o radar da Bulma e junte as sete esferas pelo mundo, incluindo a da aldeia Nataday e a da pirâmide Kyodai. Depois vêm Majin Buu, o Super Saiyajin 3 do Goku, a forma Ultimate do Gohan e o desvio no Outro Mundo contra Janemba.',
-    [16,15,13,6,7,26,27,8]],
+    'Receba o radar da Bulma e junte as sete esferas pelo mundo, incluindo a da aldeia Nataday e a da pirâmide Kyodai, e derrote Broly com Goten. Depois vêm Gotenks contra Majin Buu, o Super Saiyajin 3 do Goku e o desvio pelo Inferno contra Janemba, com Gogeta na luta final.',
+    [16,15,13,32,6,34,7,26,8]],
   ['Super Buu to Kid Buu',
-    'Enfrente Super Buu, controle Vegito na fusão e derrote Kid Buu no chefe final. Salve depois do capítulo 12 para liberar o pós-jogo.',
-    [9,10,11,12]],
+    'Gohan volta com a forma Ultimate. Enfrente Super Buu, controle Vegito na fusão e derrote Kid Buu no chefe final. Depois de Kid Buu o mundo fica aberto com todos os personagens até você iniciar o final na Capsule Corp, então faça o pós-jogo antes disso.',
+    [27,9,10,11,12]],
   ['Postgame: Gates, Exhibits & Gogeta',
-    'Treine os personagens para abrir os portões de nível, vença os vilões antigos no HFIL, complete as peças dos Guerreiros Z e do Mr. Satan no museu da Capsule Corp para liberar Gogeta, visite a loja dos Kaioshins e pegue a Armadura das Trevas e o Traje Z.',
+    'Treine os personagens para abrir os portões de nível, vença os vilões antigos no HFIL, entregue as 15 peças dos Guerreiros Z na Capsule Corp e as 25 do Mr. Satan no Hercule Cafe para liberar Gogeta, visite a loja dos Kaioshins, fale com Dabura no Céu e pegue a Armadura das Trevas.',
     [22,28,23,31,29,17,18,19,20,21,30,0]],
 ];
 
 const dbfChecklists = {
   12: ['Capítulos', dbfChapters.map((name,i) => `Capítulo ${i+1}: ${name}`)],
   31: ['Nível 50', ['Goku','Gohan','Goten','Trunks','Vegeta']],
+  6: ['Esferas do Dragão', dbfDragonBalls],
+  17: ['Peças dos Guerreiros Z (Capsule Corp)', dbfZExhibits],
+  18: ['Peças do Mr. Satan (Hercule Cafe)', dbfHerculeExhibits],
 };
 
 const dbfChecklistKey = 'retroprofiles-dbf-guide-v1';
@@ -222,7 +241,7 @@ function dbfGuideContent(earned) {
     <div class="guide-tags" lang="en">${dbfTrophyGroups.map(([label,ids]) =>
       `<div class="guide-tagrow">${guideTagBadge(label)}<div>${ids.map(i => dbfTrophyLink(i,earned)).join('')}</div></div>`
     ).join('')}</div>
-    <div class="guide-intro"><p>Platina personalizada para o RPG de ação de Game Boy Advance que cobre a saga Majin Buu. Uma única partida basta: a história tem 12 capítulos e o resto é pós-jogo (portões de nível, HFIL, peças do museu, Gogeta e a loja dos Kaioshins). Nada é perdível, porque o mundo continua aberto depois do final.</p></div>
+    <div class="guide-intro"><p>Platina personalizada para o RPG de ação de Game Boy Advance que cobre a saga Majin Buu. Uma única partida basta: a história tem 12 capítulos e o resto é pós-jogo (portões de nível, HFIL, peças do museu, Gogeta e a loja dos Kaioshins). Nada é perdível: depois de Kid Buu o mundo fica aberto com todos os personagens até você iniciar o final na Capsule Corp.</p></div>
   </section>
   <section id="dbf-roadmap" tabindex="-1" class="guidebox" lang="pt-BR">
     <h2 class="heading" lang="en">Roadmap</h2>
@@ -239,7 +258,7 @@ function dbfGuideContent(earned) {
       <thead><tr><th scope="col">#</th><th scope="col">Chapter</th></tr></thead>
       <tbody>${dbfChapters.map((name,i) => `<tr><th scope="row">${i+1}</th><td>${esc(name)}</td></tr>`).join('')}</tbody>
     </table></div>
-    <div class="guide-intro"><p>Cada nível dá pontos para distribuir entre força, resistência, ki e vida: priorize vida e o atributo do seu ataque principal. Os portões de personagem mostram o nível exigido, então anote onde estão e volte depois. As peças dos dois museus contam juntas para liberar Gogeta, e algumas só aparecem no pós-jogo.</p></div>
+    <div class="guide-intro"><p>Cada nível dá pontos para distribuir entre força, resistência, ki e vida: priorize vida e o atributo do seu ataque principal. Os portões de personagem mostram o nível exigido, então anote onde estão e volte depois. As 15 peças dos Guerreiros Z (Capsule Corp) e as 25 do Mr. Satan (Hercule Cafe) liberam juntas a fusão de Gogeta. As Kiloton Armbands e Boots da loja dos Kaioshins dobram a experiência ganha e são o melhor jeito de treinar.</p></div>
   </section>`;
 }
 
