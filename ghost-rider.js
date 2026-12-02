@@ -99,7 +99,7 @@ const grTrophyRoute = 'data-page="gr-trophies"';
 
 function grTrophyBadge(i) {
   const {art} = grTrophyRecords[i];
-  return `<span class="sh4-trophy-art gr-trophy-art" data-art="${art}"><img src="assets/gr-trophy-art/${art}.svg" alt="" loading="lazy"></span>`;
+  return `<span class="sh4-trophy-art gr-trophy-art" data-art="${art}"><img src="assets/gr-trophy-art/${art}.webp" alt="" loading="lazy"></span>`;
 }
 
 const grTrophyListText = {

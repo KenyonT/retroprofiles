@@ -54,7 +54,7 @@ Os ícones da pasta `dkc-trophy-art` são arte original simples, feita para o Re
 
 O arquivo `ghost-rider.js` define os troféus bilíngues, o roadmap em quatro etapas, os checklists e os vídeos do jogo de PlayStation 2 (Climax, 2K Games, 2007). Os troféus cobrem os chefes dos 30 capítulos (Terrorsmith, Vengeance, os Elementais da Terra e da Água, Lilith, Blackout, Scarecrow, Muck Monster e Blackheart), capítulos marcantes, a loja de almas (golpes, vida, espírito, quadrinhos, artes e vídeos), os visuais desbloqueáveis (Blade, Ghost Rider 2099, Ultimate Ghost Rider, Vengeance e Classic Ghost Rider) e a dificuldade Extreme. A lista de capítulos e chefes segue os títulos da série de vídeos do canal Mirauder's Gaming. As condições de desbloqueio dos visuais seguem guias de truques e estão indicadas como tal no guia. O progresso fica em `retroprofiles-gr-v1` e os checklists em `retroprofiles-gr-guide-v1`.
 
-Os ícones da pasta `assets/gr-trophy-art` são arte original simples, feita para o RetroProfiles. A capa `assets/covers/ghost-rider-cover.webp` foi fornecida pelo usuário.
+Os 30 ícones WebP em `assets/gr-trophy-art` usam a arte da capa, recortes da edição de PS2 e composições próprias para os troféus da loja. As imagens do jogo vêm dos vídeos de [Riptide Longplays](https://www.youtube.com/watch?v=5KQhDJmTvSk), [LongplayArchive](https://www.youtube.com/watch?v=pPYxVtqKMgc), [AcidGlow](https://www.youtube.com/watch?v=HR-iLcKBKpE), [Aubue](https://www.youtube.com/watch?v=mKQatTzRhHI) e [Mirauder’s Gaming](https://www.youtube.com/watch?v=Ju0UYpp4Zsg). A capa `assets/covers/ghost-rider-cover.webp` foi fornecida pelo usuário.
 
 ## Guia de 28 troféus de Dragon Ball Z: Sagas
 
