@@ -97,7 +97,7 @@ const donkeyKongCountry = {
   platformName: 'Super Nintendo',
   route: 'data-page="dkc-guide"',
   hash: 'donkey-kong-country-guide',
-  coverPath: 'donkey-kong-country-cover.svg',
+  coverPath: 'donkey-kong-country-cover.webp',
   cover: () => `<div class="cover dkc-cover"><img src="${donkeyKongCountry.coverPath}" alt=""></div>`,
   difficulty: '5/10',
   playthroughs: 1,

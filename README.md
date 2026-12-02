@@ -48,7 +48,7 @@ Os doze troféus novos cobrem Ice Rod, Magic Cape, Cane of Byrna, Magical Boomer
 
 O arquivo `donkey-kong-country.js` define os troféus bilíngues, o roadmap em três etapas, os checklists e os vídeos do jogo de Super Nintendo (1994). Os troféus cobrem os sete chefes, as salas bônus de cada mundo, o 101%, as letras KONG, os animais (Rambi, Expresso, Enguarde, Winky e Squawks), as fases bônus de fichas, os serviços da família Kong, fases marcantes, King K. Rool sem levar dano e o código BARRAL. O progresso fica em `retroprofiles-dkc-v1` e os checklists em `retroprofiles-dkc-guide-v1`.
 
-Os ícones da pasta `dkc-trophy-art` e a capa `donkey-kong-country-cover.svg` são arte original simples, feita para o RetroProfiles. A capa é provisória e pode ser trocada por uma imagem fornecida pelo usuário. Algumas dicas, como a fase em que Expresso aparece pela primeira vez, foram escritas de forma genérica porque não puderam ser conferidas em fonte confiável.
+Os ícones da pasta `dkc-trophy-art` são arte original simples, feita para o RetroProfiles. A capa (`donkey-kong-country-cover.webp`) foi fornecida pelo usuário. Algumas dicas, como a fase em que Expresso aparece pela primeira vez, foram escritas de forma genérica porque não puderam ser conferidas em fonte confiável.
 
 ## Login e sincronização entre dispositivos
 
