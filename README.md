@@ -17,3 +17,7 @@ As miniaturas dos 15 troféus usam imagens do jogo. Os itens, memorandos e captu
 ## Arte dos troféus de Ocarina of Time
 
 Os chefes e os itens usam os modelos e ícones do Nintendo 64 da galeria de [chefes](https://www.zeldadungeon.net/wiki/Gallery:Ocarina_of_Time_Bosses) e de [itens](https://www.zeldadungeon.net/wiki/Gallery:Ocarina_of_Time_Items) da Zelda Dungeon Wiki. A arte de [Link e Epona](https://www.zeldadungeon.net/wiki/Epona) e o modelo da [Great Fairy](https://www.zeldadungeon.net/wiki/Great_Fairy) vêm da mesma wiki. A Triforce da platina é a imagem que já estava no RetroProfiles. The Legend of Zelda é da Nintendo.
+
+## Arte dos troféus de A Link to the Past
+
+Os sprites de personagens, chefes e itens do SNES vêm das galerias de [Zelda](https://www.zeldadungeon.net/wiki/Gallery:Zelda), [chefes](https://www.zeldadungeon.net/wiki/Gallery:A_Link_to_the_Past_Bosses) e [itens](https://www.zeldadungeon.net/wiki/Gallery:A_Link_to_the_Past_Items) da Zelda Dungeon Wiki. A captura do segundo confronto com Agahnim vem do [guia da Ganon’s Tower](https://www.zeldadungeon.net/a-link-to-the-past-walkthrough/ganons-tower/). O ícone de Half Magic usa a [barra de magia de A Link to the Past](https://www.zeldadungeon.net/wiki/Magic_Meter). A platina usa a Triforce já disponível no RetroProfiles.
