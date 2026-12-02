@@ -137,11 +137,7 @@ function sh4StageCards(ids, earned) {
 function sh4GuideContent(earned) {
   return `<section id="sh4-overview" tabindex="-1" class="guidebox" lang="pt-BR">
     <h2 class="heading" lang="en">Overview</h2>
-    <div class="guide-metrics">
-      <div><b>${silentHill4.difficulty}</b><small lang="en">DIFFICULTY</small></div>
-      <div><b>${silentHill4.playthroughs}</b><small lang="en">PLAYTHROUGHS</small></div>
-      <div><b>${silentHill4.hours}</b><small lang="en">HOURS</small></div>
-    </div>
+    ${guideOverviewMetrics(silentHill4)}
     <div class="guide-tags" lang="en">${sh4TrophyGroups.map(([label,ids]) =>
       `<div class="guide-tagrow">${guideTagBadge(label)}<div>${ids.map(i => sh4TrophyLink(i,earned)).join('')}</div></div>`
     ).join('')}</div>
