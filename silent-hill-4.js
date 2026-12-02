@@ -236,7 +236,7 @@ function renderSilentHill4(main) {
   </div>
   <div class="gamegrid ${guide?'guide-layout sh4-guide-layout':''}">
     <div class="sh4-main">
-      ${guide?sh4GuideContent(earned):''}
+      ${guide?sh4GuideContent(earned):gameGuideShortcut('sh4')}
       <section class="guidebox">
         <h2 class="heading">${guide?'Trophy Guide':game.name+' · Trophies'}</h2>
         <div id="sh4-list">${rows}</div>
