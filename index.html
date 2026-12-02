@@ -193,9 +193,14 @@ function medals(earned,trophies=T){return '<span class="medals">'+['p','g','s','
 function progress(){return `<div class="progress"><div class="fill" style="width:${pct()}%"></div></div>`}
 function panel(name,body,target){return `<section class="panel"><div class="heading">${name}${target?`<button class="more" data-page="${target}">MORE</button>`:''}</div>${body}</section>`}
 function gameEntry(){return `<div class="entry">${cover()}<div class="entrytext"><a data-page="trophies">The Legend of Zelda: Ocarina of Time</a><br><span class="platform">N64</span></div><div class="right">${medals(false)}<br>${T.length} Trophies</div></div>`}
+const cupCache={};
 function cup(k,small=false){
- const c={p:'#607fa8',g:'#bd923b',s:'#808080',b:'#b97148'}[k]||'#808080';
- return `<svg width="${small?14:34}" height="${small?14:34}" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="${c}" fill-rule="evenodd" d="M8 3h16v3h6v5c0 6-4 9-10 10-.7 1-1.6 1.6-2.5 2v3h4v3h-11v-3h4v-3c-1-.4-1.9-1-2.5-2C6 20 2 17 2 11V6h6V3Zm0 6H5v2c0 3.7 2 5.7 5.4 6.6C9 15 8.2 12.2 8 9Zm16 0c-.2 3.2-1 6-2.4 8.6C25 16.7 27 14.7 27 11V9h-3Z"/></svg>`;
+ const ck=k+(small?1:0);if(cupCache[ck])return cupCache[ck];
+ const base=["................","...XXXXXXXXXX...",".XXXHHLLLLLMXXX.","X..XHLLLLLLMX..X","X..XHLLLLLLMX..X","X..XHLLLLLLMX..X",".X.XHLLLLLLMX.X.","..XXXHLLLLMXXX..","....XXHLLMXX....","......XLMX......","......XLMX......",".....XHLLMX.....","....XXXXXXXX....","....XHLLLLMX....","....XXXXXXXX....","................"];
+ const plat=["..............S.","...XXXXXXXXXX...",".XXXHHLLLLLMXXX.","X..XHLLWGLLMX..X","X..XHLWGGGLMX..X","X..XHLLGGLLMX..X",".X.XHLLLLLLMX.X.","..XXXHLLLLMXXX..","....XXHLLMXX....","......XLMX......","......XLMX......",".S...XHLLMX.....","SSS.XXXXXXXX....",".S..XHLLLLMX..S.","....XXXXXXXX.SSS","..............S."];
+ const pal={p:{X:'#2a2160',H:'#ffffff',L:'#9fe3ff',M:'#8b72f0',G:'#e046c8',W:'#ffd2f4',S:'#45b8ec'},g:{X:'#6b4708',H:'#fff2b8',L:'#f0c14b',M:'#b07d17'},s:{X:'#4b4f57',H:'#ffffff',L:'#cfd3da',M:'#8b9099'},b:{X:'#55270f',H:'#ffd9bd',L:'#d98a55',M:'#8f4a22'}}[k]||{X:'#4b4f57',H:'#fff',L:'#cfd3da',M:'#8b9099'};
+ const n=small?16:34;let r='';(k==='p'?plat:base).forEach((row,y)=>{let x=0;while(x<16){const c=row[x];if(pal[c]){let w=1;while(row[x+w]===c)w++;r+=`<rect x="${x}" y="${y}" width="${w}" height="1" fill="${pal[c]}"/>`;x+=w}else x++}});
+ return cupCache[ck]=`<svg xmlns="http://www.w3.org/2000/svg" width="${n}" height="${n}" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" style="vertical-align:middle;flex:none">${r}</svg>`;
 }
 function trophyList(){
   const rows=ootTrophyOrder.map(i=>({t:T[i],i})).filter(({t,i})=>(filter==='all'||filter===t[0]||(filter==='earned'&&done.has(i))||(filter==='locked'&&!done.has(i))) && [ootTrophyData[i].title,ootTrophyData[i].portugueseTitle,ootTrophyData[i].description,ootTrophyData[i].englishDescription].some(text=>text.toLowerCase().includes(q.trim().toLowerCase())));
