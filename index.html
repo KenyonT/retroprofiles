@@ -40,8 +40,8 @@ body.guide-catalog-view .main{margin-top:-46px}
 .profile-flag{display:inline-block;flex:none;width:22px;height:22px;border-radius:50%;background:url('data:image/webp;base64,UklGRiwFAABXRUJQVlA4WAoAAAAgAAAALwAAKQAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDggPgMAADAVAJ0BKjAAKgA+MRaIQ6IhIROcBbQgAwS2AFv1ezJPDn79+BvwzzBLib+9fkB/K/dLzFv9u+wD4M/4B7APMB+uX+Z/qvsgfyv2AegB/Vf8B1gHoAfrd6WP+79yj9hP18///u80w2YwvAKkCVBDN/+l9s3ss+n/YC/WPqgehWwD/PNppb2y/T//xlkPw13XUx7CGcGzamiJ7otlyRui5QbvphDRkcVzbunkSIZ/ZT7KAAAA/v/+hXGMv68PBIUS1/O/AeSwH/e1OmpS/MqY3KHEnSrUVcXn+nwcK1PFeYODM3fKefv/LgSQTEeAAwrv/g60G0zJrTMoMWRyDJuZ8Jz9+dkYwlOpq9aLD+Ye/d8VkJeRR0pJ3qOVV1fZc8EF3DqSH26Rn/P75Pu+aeHgpHo6KwtETqXnjYL/0lLH3OqIOV68SfRcJgUK0+SG0kWjq64LUQDfsyIyYd0Xa0vbmYTFkwVVs5MnQh8L3OSHUmlAkwORxpIPMqke9p4egW6I/pfITN/368dAZo/e14MTBQWHA45nkfyddVCMigJXsKKrsQs8F9h76u29gGeQanLCELE9UUE1G+gnNsih5J2FWQgqUU97Ah9wtBxvZboiT5Bmfc8IR6dub29AibMFiyBjBU3SgFTaOQJG8U8ySLnEDxdgpQ1CsgUUnv2U2Xp0VH9ad2jRgN8s6+B4LCFiuODXUxR5599uOuoBUHiRMmz07z3Arjkblwp6g2izUzaVJDpr44yF6dlCegvVVZmLmmqGF/QAipr9gjg2vSX7EuKV2IxV2DiSKZyDTzqsMwCAehLL2YZQ24Fy82DxzuEU8+riY4F2w01cC2iOIj/k+PVxuketF5d1NKqurXCn+bPw0GlVC5O1pcqFc8sU0UMYlOmVr98Z8XxxUiFB0N9ya3ULdke3lFRuoqcRH3F8VtXvPMHnwGTGtRAiDBu7iKlNHkShaY+8CUQmVgUOAjpByaSwrInRjzz9a6R4ya7BcfbivR26HKNN6IJMvi58XdRYD6bGtzDSmM+EYH8EL/mujsPfz5ocCsQ5ihmVdlMlBrDZ4Ko8CrGbcAoywn2hxXpP2jPM7oWxKtEYKnB/FwnhgAAA') center -2.75px/33px auto no-repeat}
 .profiletop strong{display:inline-flex;align-items:center;gap:6px;min-width:0;overflow-wrap:anywhere}
 
-.sh4-cover{overflow:hidden;background:#211313}
-.sh4-cover img{display:block;width:100%;height:100%;object-fit:fill}
+.cover.sh4-cover{display:block;overflow:hidden;background:#211313}
+.sh4-cover img{display:block;width:100%;height:100%}
 body.sh4-view .hero{background-image:linear-gradient(0deg,#120f16,#392322 70%,#221c27)}
 .sh4-progress>img{display:block;width:100%;height:auto}
 .sh4-progress .catalog-trophies{text-align:left}
@@ -109,7 +109,8 @@ body.sh4-view .hero{background-image:linear-gradient(0deg,#120f16,#392322 70%,#2
 .sh4-guide-entry .sh4-trophy-walkthrough{margin:9px 0 2px}
 .sh4-guide-entry .sh4-guide-trophy.earned .entrytext h3{color:#426033}
 
-.sh4-view .game-side-cover img,.rp-profile-game-cover[src="silent-hill-4-cover.webp"]{object-fit:fill}
+.sh4-view .game-side-cover img{object-fit:fill}
+.sh4-cover img,.rp-profile-game-cover[src="silent-hill-4-cover.webp"]{object-fit:cover;object-position:center 32%}
 @media(min-width:761px){
   .sh4-view .game-side-cover img{height:auto;aspect-ratio:267/400}
 }
