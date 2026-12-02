@@ -102,7 +102,7 @@ const dbzTrophyRoute = 'data-page="dbz-trophies"';
 
 function dbzTrophyBadge(i) {
   const {art} = dbzTrophyRecords[i];
-  return `<span class="sh4-trophy-art dbz-trophy-art" data-art="${art}"><img src="assets/dbz-trophy-art/${art}.svg" alt="" loading="lazy"></span>`;
+  return `<span class="sh4-trophy-art dbz-trophy-art" data-art="${art}"><img src="assets/dbz-trophy-art/${art}.webp" alt="" loading="lazy"></span>`;
 }
 
 const dbzTrophyListText = {
