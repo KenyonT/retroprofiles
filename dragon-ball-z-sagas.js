@@ -89,7 +89,7 @@ const dbzSagas = {
   platformName: 'PlayStation 2',
   route: 'data-page="dbz-guide"',
   hash: 'dragon-ball-z-sagas-guide',
-  coverPath: 'assets/covers/dragon-ball-z-sagas-cover.svg',
+  coverPath: 'assets/covers/dragon-ball-z-sagas-cover.webp',
   cover: () => `<div class="cover dbz-cover"><img src="${dbzSagas.coverPath}" alt=""></div>`,
   difficulty: '3/10',
   playthroughs: 1,

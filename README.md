@@ -60,7 +60,7 @@ Os ícones da pasta `assets/gr-trophy-art` são arte original simples, feita par
 
 O arquivo `dragon-ball-z-sagas.js` define os troféus bilíngues, o roadmap em três etapas, os checklists e os vídeos do jogo de PlayStation 2 (Avalanche Software, Atari, 2005). Os troféus cobrem as 19 fases da história, da chegada de Raditz até o Cell Perfeito, a Sala do Pêndulo, os personagens secretos (Broly, Bardock, Kuririn, Tenshinhan e Yamcha), o cooperativo, as Esferas do Dragão, as cápsulas e as melhorias. A lista de fases segue os títulos da série de vídeos do canal PlayGamesLK, que também fornece os vídeos de cada fase. As condições de desbloqueio seguem guias e prévias da época e estão indicadas como tal no guia. O progresso fica em `retroprofiles-dbz-v1` e os checklists em `retroprofiles-dbz-guide-v1`.
 
-Os ícones da pasta `assets/dbz-trophy-art` e a capa `assets/covers/dragon-ball-z-sagas-cover.svg` são arte original simples, feita para o RetroProfiles. A capa é provisória e pode ser trocada por uma imagem fornecida pelo usuário.
+Os ícones da pasta `assets/dbz-trophy-art` são arte original simples, feita para o RetroProfiles. A capa `assets/covers/dragon-ball-z-sagas-cover.webp` foi fornecida pelo usuário e recortada no formato quadrado.
 
 ## Login e sincronização entre dispositivos
 
