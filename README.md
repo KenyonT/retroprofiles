@@ -42,7 +42,7 @@ Os ícones dos troféus reaproveitam a pasta `oot-trophy-art`; a platina (`remak
 
 O arquivo `a-link-to-the-past.js` define os troféus bilíngues, as quatro etapas do roadmap, os checklists e os vídeos do SNES. Ele substitui o código antigo que ficava dentro do `index.html`. Na primeira abertura, o RetroProfiles migra os 26 troféus da lista antiga (`retroprofiles-alttp-v1`) para os IDs novos, copia as datas de conquista para o espaço `alttp-38` e leva junto as marcações dos checklists. A platina é recalculada sobre os 38 troféus.
 
-Os doze troféus novos cobrem Ice Rod, Magic Cape, Cane of Byrna, Magical Boomerang, Bug-Catching Net, Zora’s Flippers, a Tempered Sword, o inventário completo e os quatro minigames da Village of Outcasts e de Kakariko. Como a Zelda Dungeon não estava acessível ao montar o guia, esses troféus reaproveitam os sprites da pasta `alttp-trophy-art`. A platina (`assets/alttp-trophy-art/platinum.png`) é o logo da capa reduzido.
+Os doze troféus novos cobrem Ice Rod, Magic Cape, Cane of Byrna, Magical Boomerang, Bug-Catching Net, Zora’s Flippers, a Tempered Sword, o inventário completo e os quatro minigames da Village of Outcasts e de Kakariko. Como a Zelda Dungeon não estava acessível ao montar o guia, esses troféus reaproveitam os sprites da pasta `alttp-trophy-art`. A platina (`assets/alttp-trophy-art/platinum-v2.png`) usa uma Triforce em pixel art criada para o RetroProfiles.
 
 ## Guia de 36 troféus de Donkey Kong Country
 
@@ -78,7 +78,7 @@ Os ícones da pasta `assets/pfr-trophy-art` são arte original simples, feita pa
 
 O arquivo `dragon-ball-z-buus-fury.js` define os troféus bilíngues, o roadmap em quatro etapas, os checklists e os vídeos do RPG de ação de Game Boy Advance (Webfoot Technologies, Atari, 2004). Os checklists cobrem os capítulos, as sete Esferas do Dragão, as 15 peças dos Guerreiros Z, as 25 do Mr. Satan e o nível 50 da equipe. Os troféus cobrem os 12 capítulos da história e os chefes Pikkon, Warlord, Dabura, Totenhotep, Broly e Kid Buu. Também cobrem as transformações e fusões (Super Saiyajin, Super Saiyajin 3 do Goku, forma Ultimate do Gohan e Gotenks), a busca pelas esferas e o pós-jogo: portões de personagem, níveis, os vilões antigos do HFIL, os museus (Capsule Corp e Hercule Cafe), Gogeta, a loja dos Kaioshins, a Crystal O-Yoroi do Dabura no Céu e a Armadura das Trevas. Os fatos foram conferidos na StrategyWiki e na Dragon Ball Wiki; o que só aparece em guias de jogadores está marcado como tal no texto. O progresso fica em `retroprofiles-dbf-v1` e os checklists em `retroprofiles-dbf-guide-v1`.
 
-Os ícones da pasta `assets/dbf-trophy-art` são arte original simples, feita para o RetroProfiles. A capa `assets/covers/dragon-ball-z-buus-fury-cover.webp` foi fornecida pelo usuário.
+Os ícones WebP da pasta `assets/dbf-trophy-art` combinam retratos do jogo, extraídos por Omega e disponíveis no [Sprite Database](https://spritedatabase.net/file/21488), e desenhos pixel art de itens e locais feitos para o RetroProfiles. A capa `assets/covers/dragon-ball-z-buus-fury-cover.webp` foi fornecida pelo usuário.
 
 ## Login e sincronização entre dispositivos
 

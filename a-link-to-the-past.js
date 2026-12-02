@@ -7,7 +7,7 @@ const alttpTrophyData = [
 "Um Elo com a Lenda",
 "Obtain all other trophies.",
 "Obtenha todos os outros troféus.",
-"platinum",
+"platinum-v2",
 "",
 "Marque os outros 37 troféus. O RetroProfiles libera a platina automaticamente quando a lista estiver completa."
 ],

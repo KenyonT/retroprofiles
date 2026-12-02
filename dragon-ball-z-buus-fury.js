@@ -111,7 +111,7 @@ const dbfTrophyRoute = 'data-page="dbf-trophies"';
 
 function dbfTrophyBadge(i) {
   const {art} = dbfTrophyRecords[i];
-  return `<span class="sh4-trophy-art dbf-trophy-art" data-art="${art}"><img src="assets/dbf-trophy-art/${art}.svg" alt="" loading="lazy"></span>`;
+  return `<span class="sh4-trophy-art dbf-trophy-art" data-art="${art}"><img src="assets/dbf-trophy-art/${art}.webp" alt="" loading="lazy"></span>`;
 }
 
 const dbfTrophyListText = {
