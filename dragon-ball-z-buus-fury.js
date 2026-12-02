@@ -161,8 +161,8 @@ function dbfListEntry() {
   return `<div class="entry">${game.cover()}<div class="entrytext"><a ${dbfTrophyRoute}>${game.name}</a><br><span class="platform">${game.platform}</span></div>${guideTrophySummary(game.trophies)}</div>`;
 }
 
-const dbfTrophyGroups = ['STORY','SIDE QUEST','COLLECTABLE','UNLOCKABLE','GRIND']
-  .map(label => [label,dbfTrophyOrder.filter(i => dbfTrophyRecords[i].tags.includes(label))]);
+const dbfTrophyGroups = ['STORY','UNMISSABLE','SIDE QUEST','COLLECTABLE','UNLOCKABLE','GRIND']
+  .map(label => [label,dbfTrophyOrder.filter(i => label === 'UNMISSABLE' ? dbfTrophyRecords[i].tier !== 'p' : dbfTrophyRecords[i].tags.includes(label))]);
 
 const dbfRoadmap = [
   ['From the Other World to Majin Vegeta',

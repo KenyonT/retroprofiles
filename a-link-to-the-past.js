@@ -487,8 +487,8 @@ function alttpListEntry() {
   return `<div class="entry">${alttp.cover()}<div class="entrytext"><a ${alttpTrophyRoute}>${alttp.name}</a><br><span class="platform">${alttp.platform}</span></div>${guideTrophySummary(alttp.trophies)}</div>`;
 }
 
-const alttpTrophyGroups = ['STORY','COLLECTABLE','SIDE QUEST','MINIGAME']
-  .map(label => [label,alttpTrophyOrder.filter(i => alttpTrophyData[i].tag === label)]);
+const alttpTrophyGroups = ['STORY','UNMISSABLE','COLLECTABLE','SIDE QUEST','MINIGAME']
+  .map(label => [label,alttpTrophyOrder.filter(i => label === 'UNMISSABLE' ? alttpTrophyData[i].tier !== 'p' : alttpTrophyData[i].tag === label)]);
 
 const alttpRoadmap = [
   ['Light World & the Three Pendants',

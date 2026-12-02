@@ -109,8 +109,8 @@ const ootRoadmap = [
 ];
 
 const ootGuideTags = [
-  ['STORY','STORY'],['COLLECTABLE','COLLECTABLE'],['SIDE QUEST','SIDE QUEST'],['MINIGAME','MINIGAME'],
-].map(([label,tag])=>[label,ootTrophyData.flatMap((t,i)=>t.tag===tag?[i]:[])]);
+  ['STORY','STORY'],['UNMISSABLE','UNMISSABLE'],['COLLECTABLE','COLLECTABLE'],['SIDE QUEST','SIDE QUEST'],['MINIGAME','MINIGAME'],
+].map(([label,tag])=>[label,ootTrophyData.flatMap((t,i)=>(tag==='UNMISSABLE'?t.tier!=='p':t.tag===tag)?[i]:[])]);
 
 const ootGuideChecklists = {
   2:['Kokiri Forest / Lost Woods / Sacred Forest Meadow','Hyrule Field / Market / Castle','Kakariko / Graveyard','Death Mountain / Goron City','Zora’s River / Domain / Fountain','Lake Hylia / Lon Lon Ranch','Gerudo Valley / Fortress / Desert','Todas as dungeons'],

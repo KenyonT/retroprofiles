@@ -140,8 +140,8 @@ function grListEntry() {
   return `<div class="entry">${game.cover()}<div class="entrytext"><a ${grTrophyRoute}>${game.name}</a><br><span class="platform">${game.platform}</span></div>${guideTrophySummary(game.trophies)}</div>`;
 }
 
-const grTrophyGroups = ['STORY','UNLOCKABLE','DIFFICULTY SPECIFIC','GRIND']
-  .map(label => [label,grTrophyOrder.filter(i => grTrophyRecords[i].tags.includes(label))]);
+const grTrophyGroups = ['STORY','UNMISSABLE','UNLOCKABLE','DIFFICULTY SPECIFIC','GRIND']
+  .map(label => [label,grTrophyOrder.filter(i => label === 'UNMISSABLE' ? grTrophyRecords[i].tier !== 'p' : grTrophyRecords[i].tags.includes(label))]);
 
 const grRoadmap = [
   ['First Playthrough: Story on Easy or Normal',

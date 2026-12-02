@@ -150,8 +150,8 @@ function dbzListEntry() {
   return `<div class="entry">${game.cover()}<div class="entrytext"><a ${dbzTrophyRoute}>${game.name}</a><br><span class="platform">${game.platform}</span></div>${guideTrophySummary(game.trophies)}</div>`;
 }
 
-const dbzTrophyGroups = ['STORY','UNLOCKABLE','COLLECTABLE','MULTIPLAYER ONLY','GRIND']
-  .map(label => [label,dbzTrophyOrder.filter(i => dbzTrophyRecords[i].tags.includes(label))]);
+const dbzTrophyGroups = ['STORY','UNMISSABLE','UNLOCKABLE','COLLECTABLE','MULTIPLAYER ONLY','GRIND']
+  .map(label => [label,dbzTrophyOrder.filter(i => label === 'UNMISSABLE' ? dbzTrophyRecords[i].tier !== 'p' : dbzTrophyRecords[i].tags.includes(label))]);
 
 const dbzRoadmap = [
   ['Story Mode: All 19 Levels',
