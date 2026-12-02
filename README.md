@@ -9,3 +9,7 @@ Use o componente recolhível `guideVideo` do `index.html` para incorporar vídeo
 ## Métricas dos guias
 
 Cadastre dificuldade, número de campanhas e horas estimadas no objeto do jogo. Use `guideOverviewMetrics` no Overview e `guideMetricBadges` nas listas para que as cores sigam as faixas compartilhadas do RetroProfiles.
+
+## Arte dos troféus de Silent Hill 4
+
+As miniaturas dos 15 troféus usam imagens do jogo. Os itens, memorandos e capturas dos modos extras vêm de [Silent Hill Memories](https://www.silenthillmemories.net/sh4/items_en.htm), com referências nas páginas de [armas](https://www.silenthillmemories.net/sh4/weapons_en.htm), [suprimentos](https://www.silenthillmemories.net/sh4/supplies_en.htm), [memorandos](https://www.silenthillmemories.net/sh4/memos_en.htm) e [desbloqueáveis](https://www.silenthillmemories.net/sh4/unlockables_secrets_en.htm). A miniatura de Ten Stars vem da [rota de 10,2 estrelas de RuminInLove](https://www.youtube.com/watch?v=hQXupiLYLVI). Silent Hill 4: The Room é da Konami.

@@ -31,6 +31,29 @@ const silentHill4 = {
   ],
 };
 
+const sh4TrophyArtwork = [
+  'keys-of-liberation',
+  'steel-pipe',
+  'hospital-room-key',
+  'holy-mother-spear',
+  'holy-candle',
+  'mother-drawing',
+  'eileens-bag',
+  'crimson-tome',
+  'red-diary',
+  'chainsaw',
+  'nurses-uniform',
+  'cynthias-ticket',
+  'ten-star-result',
+  'all-weapons-mode',
+  'submachine-gun',
+];
+
+function sh4TrophyBadge(i) {
+  const art = sh4TrophyArtwork[i];
+  return `<span class="sh4-trophy-art" data-art="${art}"><img src="sh4-trophy-art/${art}.jpg" alt="" loading="lazy"></span>`;
+}
+
 const sh4TrophyListText = {
   en: [
     'Earn all other trophies.',
@@ -128,7 +151,7 @@ function sh4StageCards(ids, earned) {
   return `<div class="guide-cards">${ids.map(i => {
     const [tier,name,description] = silentHill4.trophies[i];
     return `<div class="guide-card ${earned.has(i)?'earned':''}" data-sh4-earned="${earned.has(i)}">
-      ${cup(tier)}
+      ${sh4TrophyBadge(i)}
       <a href="#sh4-trophy-${i}"><span class="${tier}" lang="en">${name}</span><small>${description}</small></a>
     </div>`;
   }).join('')}</div>`;
@@ -267,7 +290,7 @@ function renderSilentHill4(main) {
   $('stats').innerHTML = stats.map(([value,label]) => `<div class="stat"><b>${value}</b><small>${label}</small></div>`).join('');
   const rows = game.trophies.map(([tier,name,description,walkthrough],i) => {
     const complete = earned.has(i);
-    const header = `<div class="icon sh4-trophy-icon">${cup(tier)}</div>
+    const header = `<div class="icon sh4-trophy-icon">${sh4TrophyBadge(i)}</div>
       <div class="entrytext">${guide?`<h3 lang="en">${name}</h3>`:`<b>${name}</b>`}<p lang="pt-BR">${description}</p></div>
       ${guide?'':'<div class="rarity">—<small>No rarity data</small></div>'}
       <button class="tierbutton" data-sh4-i="${i}" ${i===0?'disabled':''} aria-label="${i===0?'Automatic platinum':(complete?'Unmark ':'Mark ')+name}">
