@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><defs><linearGradient id="f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8dade"/><stop offset=".6" stop-color="#8a8e94"/><stop offset="1" stop-color="#2a2c30"/></linearGradient></defs>
+<rect width="400" height="400" fill="url(#f)"/>
+<path d="M40 340V270h40v-30h30v100M130 340V220h60v120M210 340V280h30v-40h40v100M300 340V250h60v90" fill="#2a2d33" opacity=".85"/>
+<path d="M0 290c60-20 120 10 200-10s140-10 200 0v120H0Z" fill="#fff" opacity=".45"/><path d="M0 330c80-15 140 5 220-8s120-6 180 2v76H0Z" fill="#fff" opacity=".5"/>
+<g font-family="Georgia,Times,serif" font-weight="700" text-anchor="middle" fill="#1a1a1a"><text x="200" y="110" font-size="64" letter-spacing="6">SILENT</text><text x="200" y="175" font-size="64" letter-spacing="6">HILL</text></g>
+</svg>

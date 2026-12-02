@@ -62,6 +62,12 @@ O arquivo `dragon-ball-z-sagas.js` define os troféus bilíngues, o roadmap em t
 
 Os ícones da pasta `assets/dbz-trophy-art` são arte original simples, feita para o RetroProfiles. A capa `assets/covers/dragon-ball-z-sagas-cover.webp` foi fornecida pelo usuário e recortada no formato quadrado.
 
+## Guia de 29 troféus de Silent Hill
+
+O arquivo `silent-hill.js` define os troféus bilíngues, o roadmap em cinco etapas (uma por final), os checklists e os vídeos do jogo original de PlayStation (Team Silent, Konami, 1999). Os troféus cobrem a história e os chefes (Split Head, Twinfeeler, Floatstinger, Cybil e Incubator/Incubus), os cinco finais (Bad, Bad+, Good, Good+ e UFO), as missões perdíveis de Cybil e do Kaufmann, as armas comuns, as armas secretas (Katana, motosserra, Rock Drill e Hyper Blaster), o Next Fear e a dificuldade Hard. As condições de desbloqueio das armas secretas seguem guias da época e estão indicadas como tal no guia. O progresso fica em `retroprofiles-sh1-v1` e os checklists em `retroprofiles-sh1-guide-v1`.
+
+Os ícones da pasta `assets/sh1-trophy-art` e a capa `assets/covers/silent-hill-cover.svg` são arte original simples, feita para o RetroProfiles. A capa é provisória e pode ser trocada por uma imagem fornecida pelo usuário.
+
 ## Login e sincronização entre dispositivos
 
 O arquivo `account-sync.js` adiciona login com conta Google ou com e-mail e senha (Firebase Authentication) e guarda o progresso no Firestore, no documento `users/{uid}`. Ele espelha toda chave do `localStorage` que começa com `retroprofiles-` ou `rp-`: troféus, datas de conquista, checklists dos guias e preferências. Cada alteração sobe para a nuvem em menos de um segundo. Os outros dispositivos conectados recebem a mudança na hora e recarregam a página.
