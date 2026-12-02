@@ -31,6 +31,33 @@ const silentHill4 = {
   ],
 };
 
+const sh4TrophyListText = {
+  en: [
+    'Earn all other trophies.',
+    'Find the passage in the bathroom of Room 302.',
+    'Find Eileen in the Hospital World and start escorting her.',
+    'Defeat Walter Sullivan and complete the game for the first time.',
+    'Save Eileen and clear at least 80% of the hauntings in Room 302.',
+    'Save Eileen and clear less than 80% of the hauntings in Room 302.',
+    'Clear at least 80% of the hauntings and finish the fight after Eileen dies.',
+    'Clear less than 80% of the hauntings and finish the fight after Eileen dies.',
+    'Collect all 52 memos in a single playthrough.',
+    'Pick up the Chainsaw in the Forest World in A Brand-new Fear.',
+    'Save Eileen once. On the next run, pick up the uniform in Room 303 and save her again with it in your inventory.',
+    'Record all four endings in the same clear data and unlock Cynthia’s costume with Eileen’s.',
+    'Get a 10-star rank to unlock One Weapon Mode.',
+    'Get a 10-star rank in One Weapon Mode to unlock All Weapons Mode.',
+    'After getting at least nine stars, pick up the Submachine Gun in Room 102 in A Brand-new Fear or All Weapons Mode.',
+  ],
+  pt: [
+    'O 21º Sacramento', 'Um Buraco na Parede', 'Apartamento 303', 'O Último Ritual',
+    'Fuga', 'Mãe', 'A Morte de Eileen', '21 Sacramentos', 'O Diário Vermelho',
+    'De Volta à Floresta', 'Enfermeira Eileen', 'Quatro Saídas', 'Dez Estrelas',
+    'Todas as Armas', 'O Arsenal de Eileen',
+  ],
+  secrets: [3,4,5,6,7,11],
+};
+
 const sh4TrophyRoute = 'data-page="sh4-trophies"';
 
 function sh4Progress() {
@@ -221,10 +248,11 @@ function renderSilentHill4(main) {
     const complete = earned.has(i);
     const header = `<div class="icon sh4-trophy-icon">${cup(tier)}</div>
       <div class="entrytext">${guide?`<h3 lang="en">${name}</h3>`:`<b>${name}</b>`}<p lang="pt-BR">${description}</p></div>
+      ${guide?'':'<div class="rarity">—<small>No rarity data</small></div>'}
       <button class="tierbutton" data-sh4-i="${i}" ${i===0?'disabled':''} aria-label="${i===0?'Automatic platinum':(complete?'Unmark ':'Mark ')+name}">
         ${cup(tier)}<small>${complete?'Earned':i===0?'Auto':'Mark'}</small>
       </button>`;
-    if (!guide) return `<div id="sh4-trophy-${i}" class="trophy ${complete?'earned':''}">${header}</div>`;
+    if (!guide) return `<div id="sh4-trophy-${i}" class="trophy ${complete?'earned':''}" data-trophy-tier="${tier}">${header}</div>`;
     return `<article id="sh4-trophy-${i}" class="guide-detail sh4-guide-entry" tabindex="-1" data-sh4-earned="${complete}">
       <div class="trophy sh4-guide-trophy ${complete?'earned':''}">${header}</div>
       <p class="sh4-trophy-walkthrough" lang="pt-BR">${walkthrough}</p>
@@ -239,7 +267,14 @@ function renderSilentHill4(main) {
       ${guide?sh4GuideContent(earned):gameGuideShortcut('sh4')}
       <section class="guidebox">
         <h2 class="heading">${guide?'Trophy Guide':game.name+' · Trophies'}</h2>
-        <div id="sh4-list">${rows}</div>
+        ${guide?'':`<div class="tools">
+          <input id="sh4-search" type="search" aria-label="Search trophies" placeholder="Search trophies">
+          <select id="sh4-filter" aria-label="Filter trophies">${[
+            ['all','All trophies'],['earned','Earned'],['locked','Unearned'],['p','Platinum'],['g','Gold'],['s','Silver'],['b','Bronze'],
+          ].map(([value,label])=>`<option value="${value}">${label}</option>`).join('')}</select>
+        </div>`}
+        <div id="${guide?'sh4-guide-list':'sh4-list'}">${rows}</div>
+        ${guide?'':'<div id="sh4-trophy-empty" class="empty" role="status" hidden>No trophies found.</div>'}
       </section>
     </div>
     ${guide?sh4Sidebar(game,earned,completion,true):gameSidebar('sh4',earned,game.trophies)}
