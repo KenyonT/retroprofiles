@@ -65,7 +65,7 @@ function sh4GuideContent() {
     </section>
     <section class="guide-stage">
       <h2>2. Mother e o uniforme</h2>
-      <p>Na revisita ao Forest World, pegue a Chainsaw no caminho nordeste perto do carro de Jasper. Na última passagem pelo prédio, pegue o Nurse’s Uniform no 303 e mantenha-o no inventário até os créditos. Deixe a maior parte das assombrações ativa e salve Eileen para obter Mother. Salve o resultado no mesmo ciclo de A Brand-new Fear.</p>
+      <p>Na primeira visita ao Forest World dessa campanha, pegue a Chainsaw no caminho nordeste perto do carro de Jasper. Na última passagem pelo prédio, pegue o Nurse’s Uniform no 303 e mantenha-o no inventário até os créditos. Deixe a maior parte das assombrações ativa e salve Eileen para obter Mother. Salve o resultado no mesmo ciclo de A Brand-new Fear.</p>
     </section>
     <section class="guide-stage">
       <h2>3. Eileen’s Death e 10 estrelas</h2>
