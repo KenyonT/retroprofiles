@@ -98,8 +98,8 @@ function ootrListEntry() {
   return `<div class="entry">${game.cover()}<div class="entrytext"><a ${ootrTrophyRoute}>${game.name}</a><br><span class="platform">${game.platform}</span></div>${guideTrophySummary(game.trophies)}</div>`;
 }
 
-const ootrTrophyGroups = ['STORY','UNMISSABLE','NEW IN REMAKE','COLLECTABLE','SIDE QUEST','MINIGAME']
-  .map(label => [label,ootrTrophyOrder.filter(i => label === 'UNMISSABLE' ? ootrTrophyData[i].tier !== 'p' : ootrTrophyData[i].tag === label)]);
+const ootrTrophyGroups = ['STORY','NEW IN REMAKE','COLLECTABLE','SIDE QUEST','MINIGAME']
+  .map(label => [label,ootrTrophyOrder.filter(i => ootrTrophyData[i].tag === label)]);
 
 const ootrRoadmap = [
   ['New Controls & the Three Spiritual Stones',

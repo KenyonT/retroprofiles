@@ -143,8 +143,8 @@ function dkcListEntry() {
   return `<div class="entry">${game.cover()}<div class="entrytext"><a ${dkcTrophyRoute}>${game.name}</a><br><span class="platform">${game.platform}</span></div>${guideTrophySummary(game.trophies)}</div>`;
 }
 
-const dkcTrophyGroups = ['STORY','UNMISSABLE','COLLECTABLE','SIDE QUEST','MINIGAME','DIFFICULTY SPECIFIC','SECRET']
-  .map(label => [label,dkcTrophyOrder.filter(i => label === 'UNMISSABLE' ? dkcTrophyRecords[i].tier !== 'p' : dkcTrophyRecords[i].tags.includes(label))]);
+const dkcTrophyGroups = ['STORY','COLLECTABLE','SIDE QUEST','MINIGAME','DIFFICULTY SPECIFIC','SECRET']
+  .map(label => [label,dkcTrophyOrder.filter(i => dkcTrophyRecords[i].tags.includes(label))]);
 
 const dkcRoadmap = [
   ['Campaign: All Seven Worlds',
