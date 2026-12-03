@@ -28,11 +28,11 @@ const grTrophyData = [
     'Na instalação, o elemental sai de um tanque. Role lateralmente contra o jato e use combos curtos entre os ataques. Quando aparecer ○, finalize e recolha a Water Soul. Use o console na área seguinte para abrir caminho de volta.'],
   ['b','Outrun the Blackout','Fuga do Apagão','Defeat Blackout in the second Hell Cycle duel.','Derrote Blackout no segundo duelo de Hell Cycle.','boss-blackout',['STORY'],
     'Dê uma chicotada quando começar lado a lado. Depois, mantenha os Hellshots a distância e salte as ondas de água. Na sequência das comportas, pegue a abertura da esquerda, depois a da direita e passe por baixo da barreira seguinte.'],
-  ['s','Harvest of Fear','Colheita do Medo','Defeat Scarecrow and rescue Roxanne.','Derrote Scarecrow e resgate Roxanne.','boss-scarecrow',['STORY','SECRET'],
+  ['s','Harvest of Fear','Colheita do Medo','Defeat Scarecrow and rescue Roxanne.','Derrote Scarecrow e resgate Roxanne.','boss-scarecrow',['STORY'],
     'Em Psycho Storm, elimine os Demon Crows para forçar o chefe a descer. Role para fora do círculo quando ele mirar do alto. Veja em qual pilar ele se instalou e acerte o pilar para derrubá-lo. Aproveite o atordoamento para atacar e volte a eliminar os corvos quando reaparecerem.'],
   ['b','Something in the Swamp','Algo no Pântano','Defeat the Muck Monster in Demon Bayou.','Derrote o Muck Monster em Demon Bayou.','boss-muck',['STORY'],
     'Saia do alcance dos quatro braços e salte para trás quando ele golpear o chão. Use a escopeta para abrir uma janela de ataque, finalize com ○ e pegue a Dark Soul. Ainda há encontros no caminho de volta, então use a cura entre as lutas se precisar.'],
-  ['g','Hell on Earth','Inferno na Terra','Defeat Blackheart and finish the story.','Derrote Blackheart e termine a história.','boss-blackheart',['STORY','SECRET'],
+  ['g','Hell on Earth','Inferno na Terra','Defeat Blackheart and finish the story.','Derrote Blackheart e termine a história.','boss-blackheart',['STORY'],
     'Espere Blackheart bater com a mão no chão e ataque a joia no dorso. A corrente derruba a cabeça quando a joia quebra. Aproveite para encaixar combos na cabeça e repita. Salte a onda do golpe com as duas mãos e fique atento quando a arena encolher. Salve depois do resultado final.'],
   ['b','Breaking the Surface','De Volta à Superfície','Clear Back to the Surface.','Conclua Back to the Surface.','chapter-surface',['STORY'],
     'A Earth Soul dá à moto o salto duplo. No primeiro vão largo, faça o segundo salto depois de deixar a borda. Continue alternando entre saltar as aberturas e deslizar sob as barreiras baixas.'],
@@ -48,29 +48,29 @@ const grTrophyData = [
     'Use R1 para acelerar e ✕ para saltar. Use ○ para disparar Hellshot e □ ou △ para a corrente à esquerda ou à direita. Observe a pista à frente antes de acelerar em direção às rampas.'],
   ['b','Through the Underpass','Pelo Túnel','Clear Ride Like the Wind.','Conclua Ride Like the Wind.','bike-fast',['STORY'],
     'No trecho pelo túnel, guarde o salto para os vãos e use Power Down para deslizar sob obstáculos baixos. Contra alvos à distância, continue atirando enquanto prepara a linha para o próximo obstáculo.'],
-  ['b','Tools of Vengeance','Ferramentas da Vingança','Buy a new combat move with Demon Souls.','Compre um novo golpe de combate com Demon Souls.','soul',['UNLOCKABLE'],
+  ['b','Tools of Vengeance','Ferramentas da Vingança','Buy a new combat move with Demon Souls.','Compre um novo golpe de combate com Demon Souls.','soul',[],
     'Abra Upgrades pelo menu de pausa em uma fase a pé. Compre um movimento de combate como Plasma Shotgun assim que aparecer. Uma melhoria de barra de vida tem seu próprio troféu.'],
-  ['b','From the Longbox','Direto dos Quadrinhos','Purchase any comic in Upgrades.','Compre qualquer quadrinho em Upgrades.','comic',['UNLOCKABLE'],
+  ['b','From the Longbox','Direto dos Quadrinhos','Purchase any comic in Upgrades.','Compre qualquer quadrinho em Upgrades.','comic',[],
     'Reserve Demon Souls para pelo menos um quadrinho. A compra é feita em Upgrades. Você pode conferir o quadrinho em Extras no menu principal depois de salvar.'],
-  ['s','Beyond the Credits','Além dos Créditos','Purchase an artwork gallery or a movie in Upgrades.','Compre uma galeria de arte ou um vídeo em Upgrades.','film',['UNLOCKABLE'],
+  ['s','Beyond the Credits','Além dos Créditos','Purchase an artwork gallery or a movie in Upgrades.','Compre uma galeria de arte ou um vídeo em Upgrades.','film',[],
     'Compre um item de Artwork ou de Movies. Um único item basta. Salve para conservar a compra e confira o conteúdo pelo menu Extras.'],
-  ['s','Daywalker','Caminhante Diurno','Play a level as Blade.','Jogue uma fase como Blade.','skin-blade',['UNLOCKABLE'],
+  ['s','Daywalker','Caminhante Diurno','Play a level as Blade.','Jogue uma fase como Blade.','skin-blade',[],
     'Blade fica disponível após o primeiro final no Easy ou Normal. Selecione-o entre os personagens liberados e entre na primeira fase a pé para testar os ataques de espada. Você pode voltar ao menu depois.'],
-  ['b','Rider of Tomorrow','Motoqueiro do Amanhã','Play a level as Ghost Rider 2099.','Jogue uma fase como Ghost Rider 2099.','skin-2099',['UNLOCKABLE'],
+  ['b','Rider of Tomorrow','Motoqueiro do Amanhã','Play a level as Ghost Rider 2099.','Jogue uma fase como Ghost Rider 2099.','skin-2099',[],
     'Salve a campanha concluída e escolha Ghost Rider 2099 ao iniciar uma nova partida. Use um slot separado caso queira manter o save anterior para as compras.'],
-  ['b','Ultimate Inferno','Inferno Supremo','Play a level with Ultimate Ghost Rider active.','Jogue uma fase com Ultimate Ghost Rider ativo.','skin-ultimate',['UNLOCKABLE','SECRET'],
+  ['b','Ultimate Inferno','Inferno Supremo','Play a level with Ultimate Ghost Rider active.','Jogue uma fase com Ultimate Ghost Rider ativo.','skin-ultimate',[],
     'Após o primeiro final, procure Ultimate Ghost Rider nas opções de Cheats em Extras. Ative-o e entre em uma fase. Desative a opção ao terminar o teste se quiser jogar a campanha no Extreme com as configurações normais.'],
-  ['b','Ride for Revenge','Pilotando por Vingança','Play a level as Vengeance.','Jogue uma fase como Vengeance.','skin-vengeance',['UNLOCKABLE'],
+  ['b','Ride for Revenge','Pilotando por Vingança','Play a level as Vengeance.','Jogue uma fase como Vengeance.','skin-vengeance',[],
     'O rival da fase 4 fica jogável depois do primeiro final no PS2. Inicie uma partida com ele e registre o teste no checklist de personagens.'],
-  ['s','Old School','Velha Guarda','Play a level as Classic Ghost Rider.','Jogue uma fase como Classic Ghost Rider.','skin-classic',['UNLOCKABLE','DIFFICULTY SPECIFIC','SECRET'],
+  ['s','Old School','Velha Guarda','Play a level as Classic Ghost Rider.','Jogue uma fase como Classic Ghost Rider.','skin-classic',['DIFFICULTY SPECIFIC'],
     'Termine Extreme e salve o resultado. Volte ao menu, selecione Classic Ghost Rider entre os personagens disponíveis e entre na primeira fase. Esse teste pode ser feito em uma dificuldade mais baixa.'],
   ['g','Extreme Judgment','Julgamento Extremo','Finish the story on Extreme.','Termine a história na dificuldade Extreme.','extreme',['DIFFICULTY SPECIFIC'],
     'Depois de fechar Easy ou Normal, inicie Extreme em um slot separado. Use bloqueio nos golpes comuns e esquiva ou salto nas ondas de choque. Compre vida e bons golpes de área conforme o novo save permitir. Nas arenas com escudos, preserve inimigos comuns suficientes para elevar o medidor de estilo.'],
-  ['b','A Longer Fuse','Fôlego Infernal','Buy a Health upgrade.','Compre uma melhoria de Health.','health',['UNLOCKABLE'],
+  ['b','A Longer Fuse','Fôlego Infernal','Buy a Health upgrade.','Compre uma melhoria de Health.','health',[],
     'Em Upgrades, procure Health e compre um nível. Essa compra aumenta a capacidade da barra. Use-a cedo para ter margem nas lutas contra Terrorsmith e nas arenas com várias ondas.'],
-  ['s','Fully Charged','Carga Completa','Max out Health and Spirit upgrades.','Compre todos os níveis de Health e Spirit.','spirit',['UNLOCKABLE'],
+  ['s','Fully Charged','Carga Completa','Max out Health and Spirit upgrades.','Compre todos os níveis de Health e Spirit.','spirit',[],
     'Concentre as compras de Health e Spirit em um único save. Confira as duas linhas em Upgrades e marque o troféu somente quando ambas estiverem no máximo. Use os bônus de fim de fase para cobrir o que faltar.'],
-  ['g','Master of Hellfire','Mestre do Fogo Infernal','Buy all combat moves and offensive upgrades in a single save.','Compre todos os golpes e melhorias ofensivas num mesmo save.','chain',['UNLOCKABLE'],
+  ['g','Master of Hellfire','Mestre do Fogo Infernal','Buy all combat moves and offensive upgrades in a single save.','Compre todos os golpes e melhorias ofensivas num mesmo save.','chain',[],
     'Compre os combos a pé e os aprimoramentos ofensivos de Shotgun, Link Charge e Bike Hellshot que aparecerem em Upgrades. Confira o menu antes de Blackheart. Vida, Spirit e itens da galeria têm troféus próprios.'],
 ];
 
@@ -141,7 +141,7 @@ function grListEntry() {
   return `<div class="entry">${game.cover()}<div class="entrytext"><a ${grTrophyRoute}>${game.name}</a><br><span class="platform">${game.platform}</span></div>${guideTrophySummary(game.trophies)}</div>`;
 }
 
-const grTrophyGroups = ['STORY','UNLOCKABLE','DIFFICULTY SPECIFIC','SECRET']
+const grTrophyGroups = ['STORY','DIFFICULTY SPECIFIC']
   .map(label => [label,grTrophyOrder.filter(i => grTrophyRecords[i].tags.includes(label))]);
 
 const grRoadmap = [
