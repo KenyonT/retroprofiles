@@ -206,7 +206,7 @@ function playChime(ctx, tier, t0, out = ctx.destination) {
     g.gain.exponentialRampToValueAtTime(peak, s0 + .005); g.gain.exponentialRampToValueAtTime(.0001, s0 + len);
     o.connect(g).connect(mix); o.start(s0); o.stop(s0 + len + .05);
   };
-  [[0, 1046.5, .1], [.16, 1318.5, .1], [.32, 1567.98, .1], [.48, 2093, .08], [1.0, 1567.98, .04], [1.2, 2093, .03]]
+  [[0, 1046.5, .1], [.16, 1318.5, .1], [.32, 1567.98, .1], [.48, 2093, .08]]
     .forEach(([at, f, peak]) => ping(f, at, .42, peak));
   const kick = (at, peak) => { // soft square-wave pitch drop
     const o = ctx.createOscillator(), g = ctx.createGain(), s0 = start + at;
