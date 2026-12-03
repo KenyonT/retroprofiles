@@ -268,9 +268,23 @@ async function ocr(src) {
 // ---------- loop ----------
 const video = document.getElementById('video');
 let stream = null, timer = null, busy = false, onScreen = false, lastHandled = 0, hits = 0, cooldown = 0;
+// A tab behind the game is "hidden" to Chrome: its timers slow to once a minute and the <video>
+// may stop painting. So ticks come from a Web Worker (not throttled like page timers) and frames
+// are grabbed from the camera track itself.
+let grabber = null;
+async function frame() {
+  if (grabber) { try { return await grabber.grabFrame(); } catch {} }
+  return video.videoWidth ? video : null;
+}
 async function tick() {
-  if (busy || !video.videoWidth) return;
-  const s = screenInfo(video);
+  if (busy) return;
+  busy = true;
+  try { await tickFrame(await frame()); } finally { busy = false; }
+}
+async function tickFrame(f) {
+  if (!f) return;
+  try {
+  const s = screenInfo(f);
   const meter = document.getElementById('meter');
   meter.style.width = (s.panel ? 100 : Math.min(90, s.green * 100)) + '%';
   meter.style.background = s.panel ? 'var(--ok)' : 'var(--muted)';
@@ -279,9 +293,9 @@ async function tick() {
     return;
   }
   if (onScreen || Date.now() < cooldown) return; // already read, or a failed read just now
-  if (++hits < 3) return;         // must hold for ~0.75 s (skips fades and flashes)
-  busy = true;
-  try { await read(video, true); } finally { busy = false; }
+  if (++hits < 2) return;         // must hold for two ticks (skips fades and flashes)
+  await read(f, true);
+  } finally { if (f && f.close) f.close(); }
 }
 async function read(src, live) {
   setState('Reading screen…', 'busy');
@@ -290,7 +304,9 @@ async function read(src, live) {
   if (r.ok) { onScreen = true; lastHandled = Date.now(); log(`Results: ${r.level} · ${r.players.join(' + ') || 'character not read'}`); }
   else {
     r.menu = applyMenu(text);
-    cooldown = Date.now() + (r.menu ? 1500 : 4000); // menus are re-read as the selection moves
+    // Menus are re-read as the selection moves; a results panel that could not be read yet (still
+    // animating in) is retried almost at once, so a quick ✕ press does not skip it.
+    cooldown = Date.now() + (r.results ? 300 : r.menu ? 1500 : 4000);
     if (!r.menu) log(r.results ? 'Results screen seen, but the level name could not be read' + (live ? ' (will retry)' : '') + ': ' + r.lines.slice(0, 3).join(' | ') : 'Menu screen not used for trophies: ' + (r.lines.slice(0, 3).join(' | ') || 'no text'), r.results ? 'err' : '');
   }
   setState(live ? 'Watching' : 'Stopped', live ? 'on' : '');
@@ -336,14 +352,16 @@ async function start() {
   if (devId) localStorage.setItem('detector-cam', devId);
   localStorage.setItem('detector-running', '1');
   await listCams(); if (devId) document.getElementById('cam').value = devId;
-  timer = setInterval(tick, 250);
+  grabber = window.ImageCapture ? new ImageCapture(track) : null;
+  timer = new Worker(URL.createObjectURL(new Blob(['setInterval(() => postMessage(0), 250)'], { type: 'text/javascript' })));
+  timer.onmessage = tick;
   document.getElementById('start').disabled = true; document.getElementById('stop').disabled = false;
   setState('Watching ' + (track.label || 'camera'), 'on');
   if (!window.rpAccount || !rpAccount.user) log('Not signed in: trophies will only be saved in this browser and the OBS overlay will not see them. Sign in with the button at the top.', 'err');
   Tesseract && !worker && Tesseract.createWorker('eng').then(w => { worker = worker || w; }).catch(() => {});
 }
 function stop() {
-  clearInterval(timer); timer = null;
+  if (timer) timer.terminate(); timer = null; grabber = null;
   stream && stream.getTracks().forEach(t => t.stop()); stream = null; video.srcObject = null;
   localStorage.removeItem('detector-running');
   document.getElementById('start').disabled = false; document.getElementById('stop').disabled = true;
