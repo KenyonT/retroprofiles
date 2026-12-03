@@ -34,7 +34,7 @@ Define a ordem da campanha, os troféus bilíngues, o roadmap e os checklists. A
 
 ### Ghost Rider (30 troféus)
 
-Roadmap em quatro etapas para o jogo de PlayStation 2 (Climax, 2K Games, 2007). Os troféus cobrem os chefes dos 30 capítulos (Terrorsmith, Vengeance, os Elementais da Terra e da Água, Lilith, Blackout, Scarecrow, Muck Monster e Blackheart), capítulos marcantes, a loja de almas (golpes, vida, espírito, quadrinhos, artes e vídeos), os visuais desbloqueáveis (Blade, Ghost Rider 2099, Ultimate Ghost Rider, Vengeance e Classic Ghost Rider) e a dificuldade Extreme. A lista de capítulos e chefes segue os títulos da série de vídeos do canal Mirauder's Gaming. As condições de desbloqueio dos visuais seguem guias de truques e estão indicadas como tal no guia. Progresso em `retroprofiles-gr-v1`, checklists em `retroprofiles-gr-guide-v1`.
+Roadmap em quatro etapas para Ghost Rider de PlayStation 2 (Climax, 2K Games, 2007), com estratégia individual para chefes, compras na primeira campanha e rota para Extreme e os personagens desbloqueáveis. As 30 fases têm links para o minuto correspondente no longplay de [Riptide Longplays](https://www.youtube.com/watch?v=5KQhDJmTvSk). As instruções usam o [manual do PS2](https://www.videogamemanual.com/PS2/Ghost%20Rider%20%28USA%29.pdf) e o [guia de Violet_Shadow](https://gamefaqs.gamespot.com/ps2/929131-ghost-rider/faqs/47403). A lista preserva os 30 IDs de troféus em `retroprofiles-gr-v1` e mantém os checklists em `retroprofiles-gr-guide-v1`.
 
 ### Dragon Ball Z: Sagas (28 troféus)
 

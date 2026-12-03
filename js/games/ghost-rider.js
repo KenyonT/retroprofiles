@@ -1,6 +1,6 @@
 // Ghost Rider (PS2, 2007) — custom trophy list and guide.
 const grChapters = [
-  ['Arrival in Hell','Terrorsmith'],['Hell’s Highway',''],['Meet the Devil',''],['Hell Scrapper Duel','Vengeance'],
+  ['Arrival in Hell','Terrorsmith'],['Hell’s Highway',''],['Meet the Devil',''],['Hell Scraper Duel','Vengeance'],
   ['A New Face in Town',''],['The Valley of Death',''],['The Mine’s Dark Heart','Earth Elemental'],['Back to the Surface',''],
   ['Desert Rain',''],['Lightning Strikes','Lilith'],['Perimeter Breach',''],['Flooded Depths',''],
   ['The Lower Levels','Water Elemental'],['Swimming with Sharks',''],['Back on Top',''],['In Blackout’s Wake','Blackout'],
@@ -10,71 +10,75 @@ const grChapters = [
   ['The Summit',''],['Hell on Earth','Blackheart'],
 ];
 
-const grBossTip = (chapter, boss) => `O chefe ${boss} fica no capítulo ${chapter} (${grChapters[chapter-1][0]}). Entre com a barra de vida cheia e compre melhorias de vida e espírito na loja antes. Mantenha distância nos ataques fortes, quebre a defesa com combos de corrente e guarde o espírito para o Hellfire quando ele abrir a guarda. O vídeo mostra a luta inteira.`;
-
+// IDs follow the original list so saved trophies, dates and overlay links still resolve.
 const grTrophyData = [
-  ['p','Spirit of Vengeance','Espírito da Vingança','Earn every other trophy.','Obtenha todos os outros troféus.','flame-skull',[],
-    'Marque os outros 29 troféus conforme cumprir cada objetivo. A platina é liberada automaticamente pelo RetroProfiles.'],
-  ['b','Welcome to Hell','Bem-vindo ao Inferno','Defeat the Terrorsmith in Arrival in Hell.','Derrote o Terrorsmith em Arrival in Hell.','boss-terrorsmith',['STORY'],grBossTip(1,'Terrorsmith')],
-  ['b','Meet the Devil','Encontro com o Diabo','Complete Meet the Devil.','Conclua Meet the Devil.','chapter-devil',['STORY'],
-    'É o capítulo 3. Siga até o fim enfrentando as ondas de inimigos. Use o tempo entre os capítulos para gastar almas na loja: golpes novos deixam o resto da campanha bem mais fácil.'],
-  ['b','Scrapper Duel','Duelo na Estrada','Defeat Vengeance in Hell Scrapper Duel.','Derrote Vengeance em Hell Scrapper Duel.','boss-vengeance',['STORY'],grBossTip(4,'Vengeance')],
-  ['b','Rock Bottom','No Fundo da Mina','Defeat the Earth Elemental.','Derrote o Elemental da Terra.','boss-earth',['STORY'],grBossTip(7,'Earth Elemental')],
-  ['b','Lightning Strikes','Raio Certeiro','Defeat Lilith in Lightning Strikes.','Derrote Lilith em Lightning Strikes.','boss-lilith',['STORY'],grBossTip(10,'Lilith')],
-  ['b','Tidal Breaker','Quebra-Ondas','Defeat the Water Elemental.','Derrote o Elemental da Água.','boss-water',['STORY'],grBossTip(13,'Water Elemental')],
-  ['b','Blackout','Apagão','Defeat Blackout in In Blackout’s Wake.','Derrote Blackout em In Blackout’s Wake.','boss-blackout',['STORY'],grBossTip(16,'Blackout')],
-  ['s','Harvest of Fear','Colheita do Medo','Defeat Scarecrow and rescue Roxanne.','Derrote Scarecrow e resgate Roxanne.','boss-scarecrow',['STORY'],
-    grBossTip(24,'Scarecrow') + ' Roxanne fica presa na igreja no capítulo anterior, The Church Awaits.'],
-  ['b','Bayou Cleanup','Limpeza no Pântano','Defeat the Muck Monster in Demon Bayou.','Derrote o Muck Monster em Demon Bayou.','boss-muck',['STORY'],grBossTip(27,'Muck Monster')],
-  ['g','Hell on Earth','Inferno na Terra','Defeat Blackheart and finish the story.','Derrote Blackheart e termine a história.','boss-blackheart',['STORY'],
-    'No capítulo 30, Blackheart vira um monstro do tamanho de um prédio e a luta acontece nos telhados. Corra pelo telhado desviando dos golpes, ataque quando ele expuser o ponto fraco e guarde o Hellfire para as fases finais da luta. Use o checklist para acompanhar os 30 capítulos.'],
-  ['b','Back to the Surface','De Volta à Superfície','Complete Back to the Surface.','Conclua Back to the Surface.','chapter-surface',['STORY'],
-    'É o capítulo 8, logo depois do Elemental da Terra. Nada pode ser perdido: siga até o fim e aproveite para juntar almas.'],
-  ['b','Bar Fight','Briga de Bar','Complete Bar Fight.','Conclua Bar Fight.','chapter-bar',['STORY'],
-    'É o capítulo 17. A luta acontece em espaço fechado: use golpes de área da corrente para não ser cercado.'],
-  ['b','All the Fun of the Fair','Diversão no Parque','Complete All the Fun of the Fair.','Conclua All the Fun of the Fair.','chapter-fair',['STORY'],
-    'É o capítulo 25, no parque de diversões, logo depois de Scarecrow. Mantenha o espírito cheio para as ondas maiores de inimigos.'],
-  ['b','Route 666','Rota 666','Complete Route 666.','Conclua Route 666.','chapter-route',['STORY'],
-    'É o capítulo 26. Siga em frente até o fim; se morrer, o jogo recomeça no último checkpoint.'],
-  ['b','The Summit','O Cume','Complete The Summit.','Conclua The Summit.','chapter-summit',['STORY'],
-    'É o capítulo 29, o último antes do confronto com Blackheart. Antes de seguir para o capítulo final, gaste as almas em vida e espírito.'],
-  ['b','Hell’s Highway','Rodovia do Inferno','Complete Hell’s Highway.','Conclua Hell’s Highway.','bike',['STORY'],
-    'É o capítulo 2. Acelere, desvie dos obstáculos e use a corrente nos inimigos que se aproximarem.'],
-  ['b','Ride Like the Wind','Como o Vento','Complete Ride Like the Wind.','Conclua Ride Like the Wind.','bike-fast',['STORY'],
-    'É o capítulo 22. Mantenha a velocidade e ataque os inimigos que chegarem pelos lados.'],
-  ['b','Soul Trader','Mercador de Almas','Spend souls on a new combat move.','Gaste almas num golpe novo.','soul',['UNLOCKABLE'],
-    'Os inimigos derrotados soltam almas. Entre na loja de melhorias entre os capítulos e compre qualquer golpe novo.'],
-  ['b','Comic Collector','Colecionador de HQs','Unlock a comic book with souls.','Desbloqueie um quadrinho com almas.','comic',['UNLOCKABLE'],
-    'Na loja, além de golpes, vida e espírito, há extras: quadrinhos clássicos, artes e vídeos. Compre qualquer quadrinho e abra pelo menu de extras.'],
-  ['s','Behind the Scenes','Bastidores','Unlock an artwork gallery or a movie with souls.','Desbloqueie uma galeria de arte ou um vídeo com almas.','film',['UNLOCKABLE'],
-    'Junte almas suficientes e compre uma galeria de arte ou um vídeo de bastidores na loja. Priorize golpes e vida na primeira campanha e deixe os extras para depois.'],
-  ['s','Daywalker','Caminhante Diurno','Play a chapter as Blade.','Jogue um capítulo como Blade.','skin-blade',['UNLOCKABLE'],
-    'Segundo guias de truques, Blade é liberado ao terminar a história no Easy ou no Normal. Selecione o visual dele antes de começar um capítulo.'],
-  ['b','Rider of the Future','Motoqueiro do Futuro','Play a chapter as Ghost Rider 2099.','Jogue um capítulo como Ghost Rider 2099.','skin-2099',['UNLOCKABLE'],
-    'Liberado ao terminar a história no Easy ou no Normal, segundo guias de truques. Escolha o visual antes de iniciar um capítulo.'],
-  ['b','Ultimate Rider','Motoqueiro Supremo','Play a chapter as Ultimate Ghost Rider.','Jogue um capítulo como Ultimate Ghost Rider.','skin-ultimate',['UNLOCKABLE'],
-    'Também é liberado ao terminar a história no Easy ou no Normal, segundo guias de truques. Escolha o visual antes de iniciar um capítulo.'],
-  ['b','Vengeance Unleashed','Vingança Liberta','Play a chapter as Vengeance.','Jogue um capítulo como Vengeance.','skin-vengeance',['UNLOCKABLE'],
-    'O rival da história vira visual jogável depois do primeiro final, segundo guias de truques. Escolha-o antes de iniciar um capítulo.'],
-  ['s','Old School','Velha Guarda','Play a chapter as Classic Ghost Rider.','Jogue um capítulo como o Classic Ghost Rider.','skin-classic',['UNLOCKABLE','DIFFICULTY SPECIFIC'],
-    'Segundo guias de truques, o visual clássico só é liberado ao terminar a história na dificuldade Extreme. Use o checklist para registrar os visuais que já testou.'],
-  ['g','Extreme Rider','Motoqueiro Extremo','Finish the story on Extreme difficulty.','Termine a história na dificuldade Extreme.','extreme',['DIFFICULTY SPECIFIC'],
-    'A dificuldade Extreme aparece depois do primeiro final. Comece com os golpes e melhorias já comprados, se o jogo permitir carregá-los, e foque em vida e espírito. Desvie mais do que bloqueia e use o Hellfire nas ondas grandes.'],
-  ['b','Tough Skin','Couro Duro','Buy a health upgrade.','Compre uma melhoria de vida.','health',['UNLOCKABLE'],
-    'Na loja entre os capítulos, gaste almas numa melhoria de vida. É a compra mais útil no começo do jogo.'],
-  ['s','Fully Charged','Carga Completa','Buy every health and spirit upgrade.','Compre todas as melhorias de vida e de espírito.','spirit',['GRIND'],
-    'Continue juntando almas ao longo da campanha e compre cada melhoria de vida e de espírito. Se faltar alma, repita capítulos curtos com muitos inimigos.'],
-  ['g','Master of Hellfire','Mestre do Fogo Infernal','Buy every combat move in the shop.','Compre todos os golpes da loja.','chain',['GRIND'],
-    'Gaste almas nos golpes de corrente, de motocicleta e de espírito até a loja não ter mais nada a comprar. Repetir capítulos já concluídos é a forma mais rápida de juntar as almas que faltarem.'],
+  ['p','Spirit of Vengeance','Espírito da Vingança','Earn all 29 other trophies.','Obtenha os outros 29 troféus.','flame-skull',[],
+    'A platina é automática. Confira se os 29 troféus aparecem como Earned na lista. As caixas dos checklists organizam a rota e são salvas separadamente.'],
+  ['b','Forged in Hell','Forjado no Inferno','Defeat the Terrorsmith in Arrival in Hell.','Derrote o Terrorsmith em Arrival in Hell.','boss-terrorsmith',['STORY'],
+    'Na primeira fase, espere o Terrorsmith preparar a pisada e salte por cima da onda no chão. Bloqueie ou esquive da sequência curta de golpes, ataque na recuperação e aperte ○ quando o ícone de finalização surgir.'],
+  ['b','A Deal with the Devil','Um Pacto com o Diabo','Clear Meet the Devil.','Conclua Meet the Devil.','chapter-devil',['STORY'],
+    'Na terceira fase, derrube o pilar com ○ para improvisar uma ponte. Na arena final, use os demônios comuns para elevar o medidor de estilo a Brutal antes de atacar os inimigos com escudo. Elimine os Fire Spitters primeiro nas ondas que incluem um Terrorsmith.'],
+  ['b','Hell Cycle Showdown','Duelo de Hell Cycle','Defeat Vengeance in the Hell Cycle duel.','Derrote Vengeance no duelo de Hell Cycle.','boss-vengeance',['STORY'],
+    'Na fase 4, mantenha R1 pressionado para acelerar e use os Hellshots enquanto ele estiver à frente. Desvie das zonas onde os foguetes vão cair, salte a faixa de fogo e passe entre os dois mísseis quando vierem em par. Quando emparelhar, use a corrente e volte a atirar quando ele se afastar.'],
+  ['b','Heart of the Mine','Coração da Mina','Defeat the Earth Elemental in The Mine’s Dark Heart.','Derrote o Elemental da Terra em The Mine’s Dark Heart.','boss-earth',['STORY'],
+    'Suba pelo elevador e limpe as ondas até chegar à arena. Bloqueie a sequência de três golpes e salte quando o elemental bater no chão. Alterne ataques entre as aberturas, finalize com ○ e recolha a Earth Soul antes de voltar pelo elevador.'],
+  ['b','After the Storm','Depois da Tempestade','Defeat Lilith in Lightning Strikes.','Derrote Lilith em Lightning Strikes.','boss-lilith',['STORY'],
+    'Em cima do trem, lute contra os Lilins enquanto Lilith estiver cercada pela barreira elétrica. Role para fora das marcas dos raios. Entre quando a barreira cair, encaixe um ou dois combos e recue assim que ela voltar a levitar. Repita a sequência até vencer.'],
+  ['b','Dead in the Water','Águas Mortas','Defeat the Water Elemental in The Lower Levels.','Derrote o Elemental da Água em The Lower Levels.','boss-water',['STORY'],
+    'Na instalação, o elemental sai de um tanque. Role lateralmente contra o jato e use combos curtos entre os ataques. Quando aparecer ○, finalize e recolha a Water Soul. Use o console na área seguinte para abrir caminho de volta.'],
+  ['b','Outrun the Blackout','Fuga do Apagão','Defeat Blackout in the second Hell Cycle duel.','Derrote Blackout no segundo duelo de Hell Cycle.','boss-blackout',['STORY'],
+    'Dê uma chicotada quando começar lado a lado. Depois, mantenha os Hellshots a distância e salte as ondas de água. Na sequência das comportas, pegue a abertura da esquerda, depois a da direita e passe por baixo da barreira seguinte.'],
+  ['s','Harvest of Fear','Colheita do Medo','Defeat Scarecrow and rescue Roxanne.','Derrote Scarecrow e resgate Roxanne.','boss-scarecrow',['STORY','SECRET'],
+    'Em Psycho Storm, elimine os Demon Crows para forçar o chefe a descer. Role para fora do círculo quando ele mirar do alto. Veja em qual pilar ele se instalou e acerte o pilar para derrubá-lo. Aproveite o atordoamento para atacar e volte a eliminar os corvos quando reaparecerem.'],
+  ['b','Something in the Swamp','Algo no Pântano','Defeat the Muck Monster in Demon Bayou.','Derrote o Muck Monster em Demon Bayou.','boss-muck',['STORY'],
+    'Saia do alcance dos quatro braços e salte para trás quando ele golpear o chão. Use a escopeta para abrir uma janela de ataque, finalize com ○ e pegue a Dark Soul. Ainda há encontros no caminho de volta, então use a cura entre as lutas se precisar.'],
+  ['g','Hell on Earth','Inferno na Terra','Defeat Blackheart and finish the story.','Derrote Blackheart e termine a história.','boss-blackheart',['STORY','SECRET'],
+    'Espere Blackheart bater com a mão no chão e ataque a joia no dorso. A corrente derruba a cabeça quando a joia quebra. Aproveite para encaixar combos na cabeça e repita. Salte a onda do golpe com as duas mãos e fique atento quando a arena encolher. Salve depois do resultado final.'],
+  ['b','Breaking the Surface','De Volta à Superfície','Clear Back to the Surface.','Conclua Back to the Surface.','chapter-surface',['STORY'],
+    'A Earth Soul dá à moto o salto duplo. No primeiro vão largo, faça o segundo salto depois de deixar a borda. Continue alternando entre saltar as aberturas e deslizar sob as barreiras baixas.'],
+  ['b','Last Call','Última Rodada','Clear Bar Fight.','Conclua Bar Fight.','chapter-bar',['STORY'],
+    'Quando um Demon Biker levantar a guarda, espere o contra-ataque e bloqueie antes de devolver o golpe. Na área seguinte, priorize os Fire Spitters e use Link Charge se ficar cercado pelo Earth Elemental e pelos inimigos menores.'],
+  ['b','Carnival of Souls','Parque das Almas','Clear All the Fun of the Fair.','Conclua All the Fun of the Fair.','chapter-fair',['STORY'],
+    'O parque começa após a luta contra Scarecrow. Atravesse as atrações e avance após limpar as arenas que fecharem com Soul Barriers. Se a câmera esconder o caminho, pause e abra Map para localizar a saída.'],
+  ['b','Highway 666','Rodovia 666','Clear Route 666.','Conclua Route 666.','chapter-route',['STORY'],
+    'Use tiros para limpar a frente da moto e reserve a corrente para quem emparelhar. Nas sequências de obstáculos, alinhe a moto para a próxima abertura logo depois de cada salto ou deslize. O vídeo começa na entrada da fase.'],
+  ['b','The Last Ascent','A Última Subida','Clear The Summit.','Conclua The Summit.','chapter-summit',['STORY'],
+    'É a última fase a pé antes de Blackheart. Alterne golpes para manter o medidor alto nas arenas e guarde Link Charge para quando vierem vários inimigos de uma vez. Confirme suas compras e salve no resultado antes de avançar para Hell on Earth.'],
+  ['b','Baptism by Fire','Batismo pelo Fogo','Clear the first Hell Cycle stage, Hell’s Highway.','Conclua Hell’s Highway, a primeira fase de Hell Cycle.','bike',['STORY'],
+    'Use R1 para acelerar e ✕ para saltar. Use ○ para disparar Hellshot e □ ou △ para a corrente à esquerda ou à direita. Observe a pista à frente antes de acelerar em direção às rampas.'],
+  ['b','Through the Underpass','Pelo Túnel','Clear Ride Like the Wind.','Conclua Ride Like the Wind.','bike-fast',['STORY'],
+    'No trecho pelo túnel, guarde o salto para os vãos e use Power Down para deslizar sob obstáculos baixos. Contra alvos à distância, continue atirando enquanto prepara a linha para o próximo obstáculo.'],
+  ['b','Tools of Vengeance','Ferramentas da Vingança','Buy a new combat move with Demon Souls.','Compre um novo golpe de combate com Demon Souls.','soul',['UNLOCKABLE'],
+    'Abra Upgrades pelo menu de pausa em uma fase a pé. Compre um movimento de combate como Plasma Shotgun assim que aparecer. Uma melhoria de barra de vida tem seu próprio troféu.'],
+  ['b','From the Longbox','Direto dos Quadrinhos','Purchase any comic in Upgrades.','Compre qualquer quadrinho em Upgrades.','comic',['UNLOCKABLE'],
+    'Reserve Demon Souls para pelo menos um quadrinho. A compra é feita em Upgrades. Você pode conferir o quadrinho em Extras no menu principal depois de salvar.'],
+  ['s','Beyond the Credits','Além dos Créditos','Purchase an artwork gallery or a movie in Upgrades.','Compre uma galeria de arte ou um vídeo em Upgrades.','film',['UNLOCKABLE'],
+    'Compre um item de Artwork ou de Movies. Um único item basta. Salve para conservar a compra e confira o conteúdo pelo menu Extras.'],
+  ['s','Daywalker','Caminhante Diurno','Play a level as Blade.','Jogue uma fase como Blade.','skin-blade',['UNLOCKABLE'],
+    'Blade fica disponível após o primeiro final no Easy ou Normal. Selecione-o entre os personagens liberados e entre na primeira fase a pé para testar os ataques de espada. Você pode voltar ao menu depois.'],
+  ['b','Rider of Tomorrow','Motoqueiro do Amanhã','Play a level as Ghost Rider 2099.','Jogue uma fase como Ghost Rider 2099.','skin-2099',['UNLOCKABLE'],
+    'Salve a campanha concluída e escolha Ghost Rider 2099 ao iniciar uma nova partida. Use um slot separado caso queira manter o save anterior para as compras.'],
+  ['b','Ultimate Inferno','Inferno Supremo','Play a level with Ultimate Ghost Rider active.','Jogue uma fase com Ultimate Ghost Rider ativo.','skin-ultimate',['UNLOCKABLE','SECRET'],
+    'Após o primeiro final, procure Ultimate Ghost Rider nas opções de Cheats em Extras. Ative-o e entre em uma fase. Desative a opção ao terminar o teste se quiser jogar a campanha no Extreme com as configurações normais.'],
+  ['b','Ride for Revenge','Pilotando por Vingança','Play a level as Vengeance.','Jogue uma fase como Vengeance.','skin-vengeance',['UNLOCKABLE'],
+    'O rival da fase 4 fica jogável depois do primeiro final no PS2. Inicie uma partida com ele e registre o teste no checklist de personagens.'],
+  ['s','Old School','Velha Guarda','Play a level as Classic Ghost Rider.','Jogue uma fase como Classic Ghost Rider.','skin-classic',['UNLOCKABLE','DIFFICULTY SPECIFIC','SECRET'],
+    'Termine Extreme e salve o resultado. Volte ao menu, selecione Classic Ghost Rider entre os personagens disponíveis e entre na primeira fase. Esse teste pode ser feito em uma dificuldade mais baixa.'],
+  ['g','Extreme Judgment','Julgamento Extremo','Finish the story on Extreme.','Termine a história na dificuldade Extreme.','extreme',['DIFFICULTY SPECIFIC'],
+    'Depois de fechar Easy ou Normal, inicie Extreme em um slot separado. Use bloqueio nos golpes comuns e esquiva ou salto nas ondas de choque. Compre vida e bons golpes de área conforme o novo save permitir. Nas arenas com escudos, preserve inimigos comuns suficientes para elevar o medidor de estilo.'],
+  ['b','A Longer Fuse','Fôlego Infernal','Buy a Health upgrade.','Compre uma melhoria de Health.','health',['UNLOCKABLE'],
+    'Em Upgrades, procure Health e compre um nível. Essa compra aumenta a capacidade da barra. Use-a cedo para ter margem nas lutas contra Terrorsmith e nas arenas com várias ondas.'],
+  ['s','Fully Charged','Carga Completa','Max out Health and Spirit upgrades.','Compre todos os níveis de Health e Spirit.','spirit',['UNLOCKABLE'],
+    'Concentre as compras de Health e Spirit em um único save. Confira as duas linhas em Upgrades e marque o troféu somente quando ambas estiverem no máximo. Use os bônus de fim de fase para cobrir o que faltar.'],
+  ['g','Master of Hellfire','Mestre do Fogo Infernal','Buy all combat moves and offensive upgrades in a single save.','Compre todos os golpes e melhorias ofensivas num mesmo save.','chain',['UNLOCKABLE'],
+    'Compre os combos a pé e os aprimoramentos ofensivos de Shotgun, Link Charge e Bike Hellshot que aparecerem em Upgrades. Confira o menu antes de Blackheart. Vida, Spirit e itens da galeria têm troféus próprios.'],
 ];
 
 const grTrophyRecords = grTrophyData.map(([tier,title,portuguese,english,description,art,tags,walkthrough])=>({tier,title,portuguese,english,description,art,tags,walkthrough}));
 
 const grTrophyOrder = [
-  1,18,16,27,2,19,3,4,11,5,6,7,12,17,8,13,14,9,15,10,
-  22,23,24,21,20,
-  26,25,
-  28,29,0,
+  0,1,18,16,27,2,3,4,11,5,6,7,12,17,8,13,14,9,15,10,
+  19,20,28,29,21,22,24,23,26,25,
 ];
 
 const ghostRider = {
@@ -104,24 +108,22 @@ function grTrophyBadge(i) {
 const grTrophyListText = {
   en: grTrophyRecords.map(({english}) => english),
   pt: grTrophyRecords.map(({portuguese}) => portuguese),
-  secrets: [10,25,26],
+  secrets: [8,10,23,25],
 };
 
-const grTrophyVideos = {
-  1: {id:'b8IpMXzmDFY',title:'Capítulo 1 — Arrival in Hell e Terrorsmith',credit:'Mirauder’s Gaming'},
-  3: {id:'TiKumXc_3A0',title:'Capítulo 4 — Hell Scrapper Duel e Vengeance',credit:'Mirauder’s Gaming'},
-  4: {id:'aLOX8HzdmKA',title:'Capítulo 7 — Elemental da Terra',credit:'Mirauder’s Gaming'},
-  5: {id:'lygM6eRaTqM',title:'Capítulo 10 — Lightning Strikes e Lilith',credit:'Mirauder’s Gaming'},
-  6: {id:'20TxSVgWMHg',title:'Capítulo 13 — Elemental da Água',credit:'Mirauder’s Gaming'},
-  7: {id:'3fj2c6IjtNk',title:'Capítulo 16 — Blackout',credit:'Mirauder’s Gaming'},
-  8: {id:'RBe21eIhMM0',title:'Capítulo 24 — Psycho Storm e Scarecrow',credit:'Mirauder’s Gaming'},
-  9: {id:'fDrTFS94e4I',title:'Capítulo 27 — Demon Bayou e Muck Monster',credit:'Mirauder’s Gaming'},
-  10: {id:'_1C4uHvi70o',title:'Capítulo 30 — Blackheart e final (spoilers)',credit:'Mirauder’s Gaming'},
-  16: {id:'_dx6hmdsR3k',title:'Capítulo 2 — Hell’s Highway',credit:'Mirauder’s Gaming'},
-  17: {id:'FyGi_trRHgQ',title:'Capítulo 22 — Ride Like the Wind',credit:'Mirauder’s Gaming'},
-  21: {id:'NWYEM_sNuTs',title:'Todos os personagens secretos',credit:'AcidGlow'},
-  25: {id:'Ju0UYpp4Zsg',title:'Classic Ghost Rider em ação',credit:'Mirauder’s Gaming'},
-};
+const grLongplay = '5KQhDJmTvSk';
+const grChapterTimes = [
+  192,798,1013,1505,1746,2406,2668,3189,3450,3910,4319,4927,5134,5660,5787,
+  6221,6436,6658,6757,7507,7614,7997,8104,8649,8900,9838,10099,10678,10899,11149,
+];
+const grChapterVideo = chapter => `https://www.youtube.com/watch?v=${grLongplay}&amp;t=${grChapterTimes[chapter-1]}s`;
+const grTrophyVideos = Object.fromEntries([
+  [1,1],[3,4],[4,7],[5,10],[6,13],[7,16],[8,24],[9,27],[10,30],[14,26],[16,2],[17,22],
+].map(([id,chapter]) => [id,{
+  id:grLongplay,start:grChapterTimes[chapter-1],title:grChapters[chapter-1][0],credit:'Riptide Longplays (PS2)',
+}]));
+grTrophyVideos[21] = {id:grLongplay,start:13446,title:'Blade em ação',credit:'Riptide Longplays (PS2)'};
+grTrophyVideos[25] = {id:'NWYEM_sNuTs',title:'Personagens desbloqueáveis do PS2',credit:'AcidGlow'};
 
 function grProgress() {
   let saved = [];
@@ -139,27 +141,30 @@ function grListEntry() {
   return `<div class="entry">${game.cover()}<div class="entrytext"><a ${grTrophyRoute}>${game.name}</a><br><span class="platform">${game.platform}</span></div>${guideTrophySummary(game.trophies)}</div>`;
 }
 
-const grTrophyGroups = ['STORY','UNLOCKABLE','DIFFICULTY SPECIFIC','GRIND']
+const grTrophyGroups = ['STORY','UNLOCKABLE','DIFFICULTY SPECIFIC','SECRET']
   .map(label => [label,grTrophyOrder.filter(i => grTrophyRecords[i].tags.includes(label))]);
 
 const grRoadmap = [
-  ['First Playthrough: Story on Easy or Normal',
-    'Jogue os 30 capítulos em ordem numa dificuldade confortável. Gaste as almas entre os capítulos: primeiro vida e golpes, depois quadrinhos e extras. Todos os chefes e capítulos da lista entram nesta campanha.',
-    [1,18,16,27,2,19,3,4,11,5,6,7,12,17,8,13,14,9,15,10]],
-  ['Unlockable Costumes',
-    'Depois do primeiro final, confira os visuais liberados e jogue ao menos um capítulo com cada um. Aproveite para comprar uma galeria ou um vídeo na loja.',
-    [22,23,24,21,20]],
+  ['First Playthrough: From Hell to the Desert',
+    'Comece no Easy para liberar Extreme. Nas fases 1–10, compre Health e um golpe de área cedo. Teste salto, Hellshot e corrente assim que pegar a moto. Aprenda a subir o medidor alternando ataques antes dos primeiros escudos. Salve ao fim de Lightning Strikes.',
+    [1,18,16,27,2,3,4,11,5]],
+  ['First Playthrough: The Facility, the City and the Carnival',
+    'Nas fases 11–30, aperfeiçoe a esquiva e use a escopeta nos inimigos que podem ser atordoados. Faça todas as compras pretendidas na mesma campanha. Confira Upgrades antes de Hell on Earth e salve o resultado para liberar os extras.',
+    [6,7,12,17,8,13,14,9,15,19,20,28,29,10]],
+  ['Character Unlocks',
+    'Depois do primeiro final, teste Blade, Ghost Rider 2099 e Vengeance numa fase a pé. Ultimate Ghost Rider fica no menu de Cheats. Preserve o save da primeira campanha para consultar as compras.',
+    [21,22,24,23]],
   ['Second Playthrough: Extreme',
-    'Comece a história na dificuldade Extreme, liberada pelo primeiro final. Ao terminar, o visual Classic Ghost Rider fica disponível, segundo guias de truques. Jogue um capítulo com ele.',
-    [26,25]],
-  ['Cleanup: Every Upgrade',
-    'Repita capítulos com muitos inimigos para juntar almas até comprar todas as melhorias de vida, de espírito e todos os golpes da loja.',
-    [28,29,0]],
+    'Comece Extreme em outro slot. Na primeira metade, compre vida e combos de área. Nas fases finais, prepare a barra de estilo antes de atacar inimigos protegidos e reserve Spirit para a escopeta ou Retribution. Salve o final e entre numa fase com Classic Ghost Rider para fechar a lista.',
+    [26,25,0]],
 ];
 
 const grChecklists = {
-  10: ['Os 30 capítulos', grChapters.map(([name,boss],i) => `${i+1}. ${name}${boss?` (chefe: ${boss})`:''}`)],
-  25: ['Visuais jogados', ['Blade','Ghost Rider 2099','Ultimate Ghost Rider','Vengeance','Classic Ghost Rider']],
+  10: ['As 30 fases', grChapters.map(([name,boss],i) => `${i+1}. ${name}${boss?` (chefe: ${boss})`:''}`)],
+  25: ['Personagens e extras testados', ['Blade','Ghost Rider 2099','Ultimate Ghost Rider','Vengeance','Classic Ghost Rider']],
+  28: ['Melhorias de atributos', ['Health no máximo','Spirit no máximo']],
+  29: ['Compras de combate', ['Combos a pé','Shotgun','Link Charge','Bike Hellshot']],
+  combat: ['Prática de combate', ['Finalize um inimigo com Penance Stare durante Retribution','Use Link Charge com a barra cheia','Quebre um escudo com o estilo em Brutal ou acima','Receba VENGEANCE! como RANK no resultado de uma fase']],
 };
 
 const grChecklistKey = 'retroprofiles-gr-guide-v1';
@@ -216,7 +221,7 @@ function grGuideContent(earned) {
     <div class="guide-tags" lang="en">${grTrophyGroups.map(([label,ids]) =>
       `<div class="guide-tagrow">${guideTagBadge(label)}<div>${ids.map(i => grTrophyLink(i,earned)).join('')}</div></div>`
     ).join('')}</div>
-    <div class="guide-intro"><p>Platina personalizada para a versão de PlayStation 2. São duas campanhas: uma em dificuldade confortável e outra no Extreme, mais o tempo de juntar almas para todas as melhorias. Os capítulos podem ser repetidos, então nenhum troféu fica perdido. As condições de desbloqueio dos visuais seguem guias de truques e podem variar entre versões.</p></div>
+    <div class="guide-intro"><p>Lista de troféus criada para Ghost Rider de PlayStation 2 (2007). Comece no Easy ou Normal, salve após Blackheart e separe um slot para Extreme. A estimativa inclui duas campanhas, os testes dos personagens e as compras. Confirme os gastos antes do final de uma campanha para não depender de selecionar fases já concluídas.</p></div>
   </section>
   <section id="gr-roadmap" tabindex="-1" class="guidebox" lang="pt-BR">
     <h2 class="heading" lang="en">Roadmap</h2>
@@ -228,12 +233,21 @@ function grGuideContent(earned) {
   </section>
   <section id="gr-strategies" tabindex="-1" class="guidebox" lang="pt-BR">
     <h2 class="heading" lang="en">Tips &amp; Strategies</h2>
-    <div class="guide-intro"><h3 lang="en">Chapters &amp; Bosses</h3></div>
+    <div class="guide-intro">
+      <h3 lang="en">Combat &amp; Hell Cycle</h3>
+      <p><strong>Estilo e escudos.</strong> Varie ataques de corrente (□), golpes fortes (△) e ataques aéreos. Bloqueie com R1. Nas arenas com escudo, monte o combo nos inimigos comuns antes de atacar o protegido. Alguns encontros pedem Brutal e outros pedem Vengeance. Use Select para provocar quando tiver espaço. Para praticar o Rank Vengeance, tente o duelo contra Vengeance da fase 4, que é curto e dá margem para manter o ritmo dos disparos.</p>
+      <p><strong>Spirit e Link Charge.</strong> A escopeta (R2) e Retribution (L1) usam Spirit. Durante Retribution, aproxime-se e aperte ○ para executar Penance Stare e gastar o restante da barra. Link Charge (L2) tem uma barra própria, preenchida com a energia que os inimigos deixam.</p>
+      <p><strong>Moto.</strong> Acelere com R1, salte com ✕ e use Power Down para passar por baixo de obstáculos. A Earth Soul libera o salto duplo. Depois da Water Soul, siga as rotas demarcadas sobre a água.</p>
+      ${grChecklist('combat')}
+    </div>
+    <div class="guide-intro"><h3 lang="en">Level &amp; Boss Video Index</h3></div>
     <div class="guide-intro sh4-endings"><table lang="en">
-      <thead><tr><th scope="col">#</th><th scope="col">Chapter</th><th scope="col">Boss</th></tr></thead>
-      <tbody>${grChapters.map(([name,boss],i) => `<tr><th scope="row">${i+1}</th><td>${esc(name)}</td><td>${esc(boss||'—')}</td></tr>`).join('')}</tbody>
+      <thead><tr><th scope="col">#</th><th scope="col">Level</th><th scope="col">Boss</th><th scope="col">Video</th></tr></thead>
+      <tbody>${grChapters.map(([name,boss],i) => `<tr><th scope="row">${i+1}</th><td>${esc(name)}</td><td>${esc(boss||'—')}</td><td><a href="${grChapterVideo(i+1)}" target="_blank" rel="noopener" aria-label="Watch ${esc(name)}">Watch</a></td></tr>`).join('')}</tbody>
     </table></div>
-    <div class="guide-intro"><p>As almas que os inimigos soltam são a moeda da loja entre os capítulos. Na primeira campanha, compre vida, espírito e golpes de corrente. Os extras (quadrinhos, artes e vídeos) ficam para depois.</p></div>
+    <div class="guide-intro">
+      <p><a href="https://www.videogamemanual.com/PS2/Ghost%20Rider%20%28USA%29.pdf" target="_blank" rel="noopener">Manual do PS2</a> · <a href="https://gamefaqs.gamespot.com/ps2/929131-ghost-rider/faqs/47403" target="_blank" rel="noopener">Guia de Violet_Shadow</a> · <a href="https://www.cheatcc.com/articles/ghost-rider-cheats-codes-cheat-codes-walkthrough-guide-faq-unlockables-for-playstation-2-ps2-psx2/" target="_blank" rel="noopener">Desbloqueios da versão PS2</a></p>
+    </div>
   </section>`;
 }
 
@@ -335,14 +349,14 @@ function renderGhostRider(main) {
     </article>`;
   }).join('');
   main.innerHTML = `<div class="gamebar">
-    <div class="crumb"><a href="#guides" data-page="guide-catalog">Guides</a> ❯ ${game.name}${guide?' ❯ Trophy Guide':''}</div>
+    <div class="crumb">${guide?'<a href="#guide-catalog" data-page="guide-catalog">Guides</a>':'<a href="#games" data-page="games">Games</a>'} ❯ ${game.name}${guide?' ❯ Trophy Guide':''}</div>
     <div class="tabs"><button ${grTrophyRoute} class="${guide?'':'active'}">Trophies</button><button ${game.route} class="${guide?'active':''}">Trophy Guide</button></div>
   </div>
   <div class="gamegrid ${guide?'guide-layout sh4-guide-layout':''}">
     <div class="sh4-main">
       ${guide?grGuideContent(earned):gameGuideShortcut('gr')}
       <section class="guidebox">
-        <h2 class="heading">${guide?'Trophy Guide':game.name+' · Trophies'}</h2>
+        <h2 class="heading">${guide?'Trophy Details':game.name+' · Trophies'}</h2>
         ${guide?'':`<div class="tools">
           <input id="gr-search" type="search" aria-label="Search trophies" placeholder="Search trophies">
           <select id="gr-filter" aria-label="Filter trophies">${[
