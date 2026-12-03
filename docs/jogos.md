@@ -72,6 +72,6 @@ Roadmap em quatro etapas para o RPG de ação de Game Boy Advance (Webfoot Techn
 
 **Dragon Ball Z: Buu’s Fury.** Os ícones WebP da pasta `assets/dbf-trophy-art` combinam retratos do jogo, extraídos por Omega e disponíveis no [Sprite Database](https://spritedatabase.net/file/21488), e desenhos pixel art de itens e locais feitos para o RetroProfiles. A capa `assets/covers/dragon-ball-z-buus-fury-cover.webp` foi fornecida pelo usuário.
 
-**Dragon Ball Z: Budokai.** Os ícones SVG da pasta `assets/dbb-trophy-art` e a capa provisória `assets/covers/dragon-ball-z-budokai-cover.svg` são arte original simples, feita para o RetroProfiles.
+**Dragon Ball Z: Budokai.** Os ícones SVG da pasta `assets/dbb-trophy-art` são arte original simples, feita para o RetroProfiles. A capa `assets/covers/dragon-ball-z-budokai-cover.webp` foi fornecida pelo usuário.
 
 Os jogos e personagens pertencem aos seus respectivos donos (Nintendo, Konami, Atari, 2K Games, Game Freak e outros). O RetroProfiles é um projeto de fã sem fins comerciais.

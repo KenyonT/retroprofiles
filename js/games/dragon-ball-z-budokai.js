@@ -105,7 +105,7 @@ const dbzBudokai = {
   platformName: 'PlayStation 2',
   route: 'data-page="dbb-guide"',
   hash: 'dragon-ball-z-budokai-guide',
-  coverPath: 'assets/covers/dragon-ball-z-budokai-cover.svg',
+  coverPath: 'assets/covers/dragon-ball-z-budokai-cover.webp',
   cover: () => `<div class="cover dbb-cover"><img src="${dbzBudokai.coverPath}" alt=""></div>`,
   difficulty: '4/10',
   playthroughs: 2,
