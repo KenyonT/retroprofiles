@@ -75,7 +75,7 @@ code{background:#0004;padding:1px 5px;border-radius:3px}
   </div>
 </main>
 
-<script src="js/games/dragon-ball-z-sagas.js?v=org1"></script>
+<script src="js/games/dragon-ball-z-sagas.js?v=db2"></script>
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
 <script>
 // Same keys as trophyDateKey() in js/games/ocarina-of-time-guide.js (DBZ uses "dbz:<index>").
@@ -88,7 +88,8 @@ const DBZ = {
   game: dbzSagas,
   levels: dbzLevels.map(l => l[1]),
   characters: ['Goku','Gohan','Vegeta','Piccolo','Trunks','Krillin','Tien','Yamcha','Broly','Bardock'],
-  pendulum: 20, broly: 21, bardock: 22, friends: 23, capsule: 26,
+  pendulum: 20, broly: 21, bardock: 22, friends: 23, dragonBalls: 25, capsule: 26,
+  dragonBallLevels: [2, 4], // the only levels with Dragon Balls; all seven are required to finish them
   friendNames: ['Krillin','Tien','Yamcha'],
   extraKey: 'rp-detector-dbz-v1', // which Old Friends were seen (synced with the account)
 };
@@ -124,6 +125,7 @@ function applyResults(text) {
   const storyDone = before.has(19);
   award(n, `level “${level.value}” completed`);
   if (storyDone) award(DBZ.pendulum, `level replayed after the story`);
+  if (DBZ.dragonBallLevels.includes(n)) award(DBZ.dragonBalls, `all seven Dragon Balls (required in “${level.value}”)`);
   const who = character && character.value;
   if (who === 'Broly') award(DBZ.broly, 'level completed as Broly');
   if (who === 'Bardock') award(DBZ.bardock, 'level completed as Bardock');
@@ -274,7 +276,7 @@ function log(text, cls) {
 }
 function drawList() {
   const set = earned(), t = DBZ.game.trophies;
-  const auto = [...DBZ.levels.map((_, i) => i + 1), DBZ.pendulum, DBZ.broly, DBZ.bardock, DBZ.friends, DBZ.capsule];
+  const auto = [...DBZ.levels.map((_, i) => i + 1), DBZ.pendulum, DBZ.broly, DBZ.bardock, DBZ.friends, DBZ.dragonBalls, DBZ.capsule];
   document.getElementById('auto').innerHTML = auto.map(i => `<li class="${set.has(i) ? 'done' : ''}"><span>${set.has(i) ? '✓ ' : ''}${t[i][1]}</span><span>${i <= 19 ? 'Level ' + i : ''}</span></li>`).join('');
 }
 document.getElementById('start').onclick = start;

@@ -86,6 +86,7 @@ Por enquanto só funciona com Dragon Ball Z: Sagas. A página reconhece a tela v
 
 - nome da fase → troféu daquela fase (as 19 fases da história);
 - personagem → Broly, Bardock e Velhos Amigos (Kuririn, Tenshinhan e Yamcha, guardados em `rp-detector-dbz-v1`);
+- fase 2 ou 4 concluída → Desejo Realizado (as sete Esferas do Dragão são obrigatórias nessas fases);
 - `Capsules N/5` com N ≥ 1 → Corporação Cápsula;
 - resultado depois de a história estar completa → Sala do Pêndulo.
 
