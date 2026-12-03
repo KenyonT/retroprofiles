@@ -146,7 +146,7 @@ function describe(key) {
 }
 
 // ---------- chime ----------
-// Bronze, silver and gold share one short chime. The platinum is a ~1.4 s choir on C major with a
+// Bronze, silver and gold share one short chime. The platinum is a ~1.5 s choir on C major with a
 // little 8-bit beat on top (rising pings, soft kick, hi-hat) and a plucked bass; the whole mix goes
 // from crunchy "8-bit" to "16-bit" to clean.
 // playChime() takes any AudioContext, so an OfflineAudioContext can render it to a file.
@@ -170,9 +170,9 @@ function playChime(ctx, tier, t0, out = ctx.destination) {
     });
     return;
   }
-  // ~1.4 s: the original choir "aah" on C major with a little 8-bit beat and a plucked bass on top.
+  // ~1.5 s: the original choir "aah" on C major with a little 8-bit beat and a plucked bass on top.
   // The whole mix starts crunchy "8-bit", gets finer "16-bit", then lands clean "32-bit".
-  const start = t0, end = start + 1.75;
+  const start = t0, end = start + 2.08;
   const mix = ctx.createGain();
   mix.gain.value = 1.1;
   // --- choir ---
@@ -180,7 +180,7 @@ function playChime(ctx, tier, t0, out = ctx.destination) {
   voice.gain.value = .0001;
   voice.gain.setValueAtTime(.0001, start);
   voice.gain.exponentialRampToValueAtTime(1, start + .35);
-  voice.gain.setValueAtTime(1, start + .8);
+  voice.gain.setValueAtTime(1, start + 1.05);
   voice.gain.exponentialRampToValueAtTime(.0001, end);
   [[800, 5, 1], [1150, 7, .55], [2900, 9, .22]].forEach(([f, q, level]) => { // vowel "ah" formants
     const bp = ctx.createBiquadFilter(), g = ctx.createGain();
