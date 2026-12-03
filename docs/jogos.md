@@ -9,7 +9,7 @@ Notas dos guias e créditos das artes de cada jogo. Ao adicionar um jogo, inclua
 | Âmbar | `STORY`, `SIDE QUEST`, `UNMISSABLE`, `MISSABLE`, `BUGGY`, `ENDINGS` |
 | Vermelho | `COLLECTABLE`, `GRIND`, `DIFFICULTY SPECIFIC`, `TIME LIMITED`, `RNG`, `SECRET` |
 | Azul | `CO-OP OR SOLO`, `ONLINE CO-OP`, `OFFLINE CO-OP`, `MULTIPLAYER ONLY` |
-| Roxo | `NO ROADMAP`, `MINIGAME`, `UNLOCKABLE` |
+| Roxo | `NO ROADMAP`, `NEW IN REMAKE`, `MINIGAME`, `UNLOCKABLE` |
 
 Use `RNG` quando a sorte for necessária para cumprir o objetivo, como um drop aleatório. Atribua a tag apenas aos troféus em que a condição se aplica.
 
@@ -21,9 +21,11 @@ Define os troféus bilíngues, as cinco etapas do roadmap, os checklists e a mig
 
 Referências para atividades da versão original de N64: [minigames](https://zelda.mtwildwood.net/ocarina-of-time-n64/minigames/), [melhorias](https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Upgrades), [Máscara da Verdade](https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Masks), [Hylian Loach](https://www.zeldadungeon.net/wiki/Hylian_Loach) e [Canção do Espantalho](https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Scarecrow_Song).
 
-### Ocarina of Time Remake (51 troféus)
+### Ocarina of Time Remake (33 troféus)
 
-Cobre o remake de Nintendo Switch 2, lançado em 5 de novembro de 2026. Os IDs 0–44 reaproveitam os troféus e os textos do guia de N64, porque o remake mantém a história, as regiões e as dungeons. Os IDs 45–50 cobrem os recursos novos: botão de pulo, ocarina pelo microfone, Threads of Time e Hall of Fallen Foes (revanche e maratona de chefes). O progresso fica em `retroprofiles-ootr-v1` e não se mistura com o de N64. As quantidades de colecionáveis seguem a versão original e devem ser conferidas no jogo. O layout usa as classes `sh4-*` do guia de Silent Hill 4, que funcionam como estilos genéricos de guia.
+Lista própria do remake oficial de Nintendo Switch 2. O guia cobre uma campanha, cinco garrafas, 13 melodias com a Canção do Espantalho, seis fadas com oferendas, dois enigmas de Fairy’s Thoughts, 100 Gold Skulltulas e 36 Pedaços de Coração. O museu inclui a primeira revanche e as três provas das corujas. O set revisado usa `retroprofiles-ootr-v2` e os checklists usam `retroprofiles-ootr-guide-v2`.
+
+Referências de rota: [Nintendo](https://www.nintendo.com/pt-br/store/products/the-legend-of-zelda-ocarina-of-time-switch-2/), [RPG Site](https://www.rpgsite.net/guide/21671-the-legend-zelda-ocarina-time-remake-minimalist-100-walkthrough-all-items-gold-skulltula-tokens-heart-pieces), [Hyrule Atlas](https://hyruleatlas.com/ocarina-of-time-switch-2/heart-pieces/), [Nintendo Life](https://www.nintendolife.com/guides/zelda-ocarina-of-time-hall-of-fallen-foes-heroes-location-switch-2) e [índice de Skulltulas com os tempos de JSkeleton’s Nintendo World](https://ocarinaoftime.mgn.gg/gold-skulltulas-in-the-remake).
 
 ### A Link to the Past (38 troféus)
 

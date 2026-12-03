@@ -1,55 +1,78 @@
-// The Legend of Zelda: Ocarina of Time (Nintendo Switch 2, 2026).
-// IDs 0–44 mirror the N64 guide in ocarina-of-time-guide.js so the remake keeps the
-// same objectives; IDs 45+ cover features that only exist in the remake.
-
-const ootrTipOverrides = {
-  0:'Marque os outros 50 troféus. O RetroProfiles libera a platina automaticamente quando a lista estiver completa.',
-  2:'Explore por região e idade. Nas áreas externas, volte à noite quando necessário. Derrote a aranha e recolha o token com o Boomerang, Hookshot ou Longshot quando estiver fora do alcance. Algumas Skulltulas mudaram de lugar no remake, então use o vídeo do Switch 2 abaixo em vez das rotas do N64 e confirme o total de 100 na Quest Status.',
-  3:'O remake mantém os 36 Pedaços de Coração, mas alguns mudaram de lugar ou foram trocados em relação ao N64. Some os três corações iniciais e os oito Heart Containers dos chefes para chegar a 20. Nenhum fragmento é perdível, mas vários exigem voltar com itens novos ou trocar de idade. Siga o vídeo do Switch 2 abaixo e use o checklist de regiões para acompanhar.',
-  5:'Junte os sete Cuccos de Kakariko, ganhe o jogo dos Super Cuccos no Lon Lon Ranch e entregue a carta de Ruto a King Zora para liberar a terceira garrafa. Para a quarta, como adulto, monte Epona, derrube os dez Big Poes de Hyrule Field com flechas e guarde cada espírito em uma garrafa vazia. Entregue-os ao Poe Collector em Castle Town.',
-};
-
-const ootrRemakeTrophies = [
-  ['b','Leap of Faith','Salto de Fé','Jump using the new jump button.','Pule usando o novo botão de pulo.','leap-of-faith.webp','NEW IN REMAKE',
-    'O remake adiciona um botão de pulo, além da câmera livre e da corrida ao segurar o rolamento. Confira o mapeamento em Opções e pule em qualquer área aberta, como Kokiri Forest, logo no começo.'],
-  ['b','Humming Hero','Melodia Cantarolada','Play a song on the ocarina through the Switch 2 microphone.','Toque uma música da ocarina pelo microfone do Switch 2.','humming-hero.webp','NEW IN REMAKE',
-    'Ative a entrada por microfone e cantarole ou toque a melodia em uma ocarina real perto do console. Zelda’s Lullaby ou Saria’s Song são boas primeiras tentativas. Se o reconhecimento falhar, use um lugar silencioso e notas mais longas.'],
-  ['b','Threads of Time','Fios do Tempo','Complete a mission tracked in the Threads of Time log.','Conclua uma missão acompanhada pelo registro Threads of Time.','threads-of-time.webp','NEW IN REMAKE',
-    'Threads of Time é o novo registro de missões e eventos da história. Abra-o no menu, escolha um objetivo ativo e conclua-o. A primeira missão da história, em Kokiri Forest, já conta.'],
-  ['b','Hall of Fallen Foes','Salão dos Inimigos Derrotados','Visit the Hall of Fallen Foes.','Visite o Hall of Fallen Foes.','hall-of-fallen-foes.webp','NEW IN REMAKE',
-    'Os guias do Switch 2 indicam que o salão abre depois do Forest Temple. Volte a ser criança com a Master Sword e durma na cama verde brilhante da casa ao sul de Kakariko Village para entrar. Os guias ainda divergem sobre o gatilho exato; se a cama não brilhar, avance a história e confira de novo. Lá dentro, examine uma das estátuas para marcar o troféu.'],
-  ['s','Rematch','Revanche','Win a boss rematch in the Hall of Fallen Foes.','Vença uma revanche contra um chefe no Hall of Fallen Foes.','rematch.webp','NEW IN REMAKE',
-    'Escolha um chefe já derrotado no salão. Leve fadas em garrafas e use as mesmas estratégias dos troféus de cada dungeon. Queen Gohma ou King Dodongo são as revanches mais curtas.'],
-  ['g','Boss Rush','Maratona de Chefes','Clear a boss rush in the Hall of Fallen Foes.','Conclua uma maratona de chefes no Hall of Fallen Foes.','boss-rush.webp','NEW IN REMAKE',
-    'As maratonas são iniciadas pelas estátuas de coruja do salão. Os guias citam três provas, e a última, Trial of the Hero of Time, termina em Ganondorf e Ganon. Vá com os 20 corações, a magia dobrada, Nayru’s Love, a Biggoron’s Sword e garrafas com fadas. Os guias divergem sobre a vida passar de uma luta para outra; se cair, volte ao início da prova.'],
-];
-
-const ootrClassicGoalArtwork = [
-  'legend-reborn.webp','ganon.webp','skulltula-token.webp','heart-container.webp','biggoron-sword.webp',
-  'bottles.webp','ocarina-maestro.webp','great-fairy.webp','mask-of-truth.webp','six-sages.webp',
-  'fully-equipped.webp','ice-arrow.webp','horseback-archery.webp','bombchu-bowling.webp','golden-scale.webp',
-  'hylian-loach.webp','epona.webp','kokiri-sword.webp','gohma.webp','king-dodongo.webp',
-  'barinade.webp','royal-ocarina.webp','master-sword.webp','phantom-ganon.webp','volvagia.webp',
-  'morpha.webp','dark-link.webp','bongo-bongo.webp','twinrova.webp','ganondorf.webp',
-  'lens-of-truth.webp','iron-boots.webp','gerudo-pass.webp','hookshot-race.webp','light-arrow.webp',
-  'quick-runner.webp','shooting-gallery.webp','treasure-chest.webp','young-angler.webp','silver-scale.webp',
-  'frog-chorus.webp','cuccos.webp','richard.webp','scarecrow-song.webp','tunics.webp',
-];
-
+// The Legend of Zelda: Ocarina of Time — Nintendo Switch 2 (2026).
 const ootrTrophyData = [
-  ...ootTrophyData.map((t,i)=>({...t,art:ootrClassicGoalArtwork[i],tip:ootrTipOverrides[i]||t.tip})),
-  ...ootrRemakeTrophies.map(([tier,title,portugueseTitle,englishDescription,description,art,tag,tip])=>({
-    tier,title,portugueseTitle,englishDescription,description,art,tag,tip,
-  })),
-];
-ootrTrophyData[0] = {...ootrTrophyData[0],title:'Legend Reborn',portugueseTitle:'Lenda Renascida'};
+  ['p','Legend Reborn','Lenda Renascida','Earn all 32 other trophies.','Obtenha os outros 32 troféus.','legend-reborn.webp',[],
+    'Marque os outros 32 troféus no RetroProfiles. Use o mapa e os checklists para comparar a coleta no seu arquivo de jogo. A platina aparece automaticamente na lista.'],
+  ['b','Ready for Adventure','Pronto para a Aventura','Equip the Kokiri Sword and Deku Shield.','Equipe a Kokiri Sword e o Deku Shield.','kokiri-sword.webp',['UNMISSABLE'],
+    'Em Kokiri Forest, passe pelo túnel, suba a escada junto à pedra rolante e pule para a plataforma do baú. Junte 40 rúpias para o escudo na loja e equipe ambos antes de falar com Mido.'],
+  ['b','The Deku Tree’s Curse','A Maldição da Árvore Deko','Defeat Queen Gohma and obtain the Kokiri’s Emerald.','Derrote Queen Gohma e obtenha a Kokiri’s Emerald.','gohma.webp',['STORY'],
+    'Dentro da árvore, pegue o Fairy Slingshot e use fogo para abrir as passagens com teias. Na arena, mire no olho de Gohma quando ele ficar vermelho. Atire e ataque quando ela cair. Antes de sair, confira se pegou o Heart Container.'],
+  ['b','Brother of the Gorons','Irmão dos Gorons','Defeat King Dodongo and obtain the Goron’s Ruby.','Derrote King Dodongo e obtenha o Goron’s Ruby.','king-dodongo.webp',['STORY'],
+    'Mostre a carta de Zelda ao guarda de Kakariko e toque Saria’s Song para Darunia. Use Bomb Flowers e depois as próprias bombas na caverna. Jogue uma bomba na boca do chefe quando ele inspirar, ataque na queda e desvie do rolamento junto à borda.'],
+  ['b','Inside Jabu-Jabu','Dentro de Jabu-Jabu','Defeat Barinade and obtain the Zora’s Sapphire.','Derrote Barinade e obtenha a Zora’s Sapphire.','barinade.webp',['STORY'],
+    'Ganhe a Silver Scale no mergulho, mostre a carta de Ruto a King Zora e entregue um peixe vivo a Jabu-Jabu. Na masmorra, use o Boomerang para cortar as ligações de Barinade e abrir espaço para atingir o corpo.'],
+  ['b','Seven Years Later','Sete Anos Depois','Open the Door of Time and draw the Master Sword.','Abra a Door of Time e retire a Master Sword.','master-sword.webp',['UNMISSABLE'],
+    'Com as três pedras, vá ao portão do castelo e mergulhe no fosso para recuperar a Ocarina of Time. Toque a Song of Time no templo, abra a porta e retire a espada para passar à era adulta.'],
+  ['b','A Grave Race','Corrida no Cemitério','Obtain the Hookshot from Dampé.','Obtenha o Hookshot de Dampé.','hookshot-race.webp',['UNMISSABLE'],
+    'Vá adulto ao cemitério de Kakariko e abra a tumba de Dampé. Siga-o sem tocar nas chamas para ganhar o Hookshot. Volte na mesma visita para melhorar seu tempo e pegar o Pedaço de Coração.'],
+  ['b','A Horse of Your Own','Epona, Enfim','Win Epona from Ingo and escape the ranch.','Ganhe Epona de Ingo e escape do rancho.','epona.webp',['SIDE QUEST','MINIGAME'],
+    'Aprenda Epona’s Song com Malon na infância. Adulto, alugue um cavalo, chame Epona e fique montado ao falar com Ingo. Vença as duas corridas usando as cenouras nas retas. Pule a cerca quando ele fechar o portão.'],
+  ['b','The Forest Awakens','A Floresta Desperta','Defeat Phantom Ganon and awaken the Forest Sage.','Derrote Phantom Ganon e desperte a Sábia da Floresta.','phantom-ganon.webp',['STORY'],
+    'Use o Hookshot para entrar no templo e recupere o Fairy Bow. Mire no quadro de onde o cavaleiro realmente sai. Na segunda fase, devolva o disparo com a espada e corra para atacar quando ele cair. Depois, volte ao templo para liberar a troca de idade.'],
+  ['b','Fire on the Mountain','Fogo na Montanha','Defeat Volvagia and awaken the Fire Sage.','Derrote Volvagia e desperte o Sábio do Fogo.','volvagia.webp',['STORY'],
+    'Consiga a Goron Tunic antes de entrar na cratera, liberte os Gorons para reunir chaves e procure o Megaton Hammer. Bata na cabeça de Volvagia quando ela ficar exposta e mantenha distância da chama e das rochas quando o dragão estiver voando.'],
+  ['b','Still Waters','Águas Profundas','Defeat Morpha and awaken the Water Sage.','Derrote Morpha e desperte a Sábia da Água.','morpha.webp',['STORY'],
+    'Na Ice Cavern, engarrafe Blue Fire, pegue as Iron Boots e descongele King Zora para a Zora Tunic. No Water Temple, confira a sala escondida sob a plataforma da torre central após mudar o nível da água. Contra Morpha, puxe o núcleo com Longshot e ataque fora do alcance dos tentáculos.'],
+  ['b','Eyes of Truth','Olhos da Verdade','Obtain the Lenses of Truth at the Bottom of the Well.','Obtenha as Lenses of Truth no fundo do poço.','lens-of-truth.webp',['UNMISSABLE'],
+    'Aprenda Song of Storms com o homem do moinho como adulto. Volte criança, toque a música no moinho para drenar o poço e derrote Dead Hand para abrir o baú das lentes. Use-as no jogo de baús e nas áreas ilusórias.'],
+  ['b','The Shadow Breaks','Fim das Sombras','Defeat Bongo Bongo and awaken the Shadow Sage.','Derrote Bongo Bongo e desperte a Sábia das Sombras.','bongo-bongo.webp',['STORY'],
+    'Use Din’s Fire nas tochas da entrada. Dentro do templo, use as lentes para encontrar passagens e plataformas e pegue as Hover Boots. Atire nas duas mãos do chefe, revele o olho com as lentes e acerte-o antes de avançar com a espada.'],
+  ['b','The Gerudo Pass','Passe das Gerudo','Rescue all four carpenters and receive the Gerudo Pass.','Resgate os quatro carpinteiros e receba o Gerudo Pass.','gerudo-pass.webp',['STORY'],
+    'Cruze a ponte de Gerudo Valley com Epona ou Longshot, siga para a fortaleza e entre por rotas altas. Em cada cela, vença a Gerudo que aparece e use a chave no cadeado. A última libertação rende o passe para circular e acessar o campo de provas.'],
+  ['s','Two Ages, One Spirit','Duas Eras, Um Espírito','Defeat Twinrova and awaken the Spirit Sage.','Derrote Twinrova e desperte a Sábia do Espírito.','twinrova.webp',['STORY'],
+    'Atravesse a Mirage Desert com as lentes e aprenda Requiem of Spirit para retornar criança. Pegue as Silver Gauntlets na parte infantil e, adulto, obtenha o Mirror Shield. Reflita fogo contra a bruxa de gelo e vice-versa. Contra Twinrova fundida, acumule ataques do mesmo elemento no escudo antes de devolver a energia.'],
+  ['b','Light Against Darkness','Luz Contra as Trevas','Receive the Light Arrows from Zelda.','Receba as Light Arrows de Zelda.','light-arrow.webp',['UNMISSABLE'],
+    'Reúna os medalhões e volte ao Temple of Time. Depois da cena com Zelda, equipe as Light Arrows e abasteça a magia. No castelo, elas destroem os núcleos das barreiras e abrem brechas contra Ganondorf.'],
+  ['g','Hero of Time','Herói do Tempo','Defeat Ganondorf and Ganon and see the ending.','Derrote Ganondorf e Ganon e assista ao final.','ganon.webp',['STORY'],
+    'Devolva as esferas de Ganondorf com a espada e acerte uma Light Arrow quando ele ficar vulnerável. Depois da fuga com Zelda, contorne Ganon e ataque a cauda. Recupere a Master Sword quando a barreira cair e use-a no golpe final. Confirme o término da história para liberar a última prova do museu.'],
+  ['g','The Curse Is Broken','A Maldição Foi Quebrada','Collect all 100 Gold Skulltula Tokens.','Colete os 100 tokens de Gold Skulltula.','skulltula-token.webp',['COLLECTABLE'],
+    'Passe pela House of Skulltula com 20 tokens para receber a Echo Gem. Use os indicadores por área do mapa e o vídeo em cada linha do checklist. O marcador distingue criança, adulto e a coleta que usa as duas eras. Com 50, volte à casa para um Pedaço de Coração.'],
+  ['g','Heart of Hyrule','Coração de Hyrule','Collect all 36 Pieces of Heart and reach 20 hearts.','Colete os 36 Pedaços de Coração e chegue a 20 corações.','heart-container.webp',['COLLECTABLE'],
+    'Você começa com três corações. Recolha os oito recipientes dos chefes de masmorra, mais os 36 fragmentos, que formam nove corações. O checklist usa os locais do Switch 2 e inclui as duas pistas de fada em Hyrule Field e a compra na cratera.'],
+  ['s','The Goron Masterpiece','A Obra-Prima Goron','Complete the adult trade sequence and receive Biggoron’s Sword.','Complete a sequência de trocas e receba a Biggoron’s Sword.','biggoron-sword.webp',['SIDE QUEST','TIME LIMITED'],
+    'Descongele King Zora antes de aceitar o Eyeball Frog. Use Epona nas entregas com prazo e planeje o trajeto sem teletransportes, que estragam os itens cronometrados. Após entregar o colírio, aguarde os dias que Biggoron pedir e troque o Claim Check pela espada.'],
+  ['s','Five Bottles of Hyrule','Cinco Garrafas de Hyrule','Obtain all five bottles in the Switch 2 remake.','Obtenha as cinco garrafas no remake de Switch 2.','bottles.webp',['COLLECTABLE','SIDE QUEST'],
+    'Pegue quatro garrafas criança, começando pelo inseto da Potion Shop. A do lago vira reutilizável depois de entregar a carta. Adulto, use Epona e Fairy Bow em Hyrule Field e entregue cinco Big Poes ao coletor para pegar a quinta.'],
+  ['s','Ocarina Maestro','Maestro da Ocarina','Learn all 12 standard songs and register Scarecrow’s Song.','Aprenda as 12 músicas padrão e registre a Canção do Espantalho.','ocarina-maestro.webp',['COLLECTABLE'],
+    'Aprenda as seis canções básicas e as seis melodias de teletransporte. No lago, toque uma sequência para Bonooru quando criança e repita para ele como adulto. Teste a canção num local onde Pierre possa aparecer.'],
+  ['s','The Fairies’ Favor','O Favor das Fadas','Receive all six Great Fairy gifts.','Receba os seis presentes das Grandes Fadas.','great-fairy.webp',['COLLECTABLE','SIDE QUEST'],
+    'Toque Zelda’s Lullaby em cada fonte e leve a oferenda indicada. Com 30 tokens, resgate a carteira de 1.000 rúpias antes das fontes mais caras. A última fonte fica fora do castelo e exige Golden Gauntlets.'],
+  ['b','A Face for Every Occasion','Um Rosto para Cada Ocasião','Finish the mask trade and obtain the Mask of Truth.','Complete a sequência de máscaras e obtenha a Mask of Truth.','mask-of-truth.webp',['SIDE QUEST'],
+    'Venda as quatro máscaras e pague a loja entre uma entrega e outra. Em Lost Woods, toque Saria’s Song para o Skull Kid e pegue o fragmento antes de vender a Skull Mask. Se quiser a bolsa de Deku Sticks, use a máscara no Forest Stage antes da venda.'],
+  ['s','Fully Stocked','Arsenal Completo','Unlock capacity for 40 bombs, 50 arrows, and 1,000 Rupees.','Desbloqueie a capacidade de 40 bombas, 50 flechas e 1.000 rúpias.','fully-equipped.webp',['COLLECTABLE'],
+    'Ganhe as duas melhorias da Bomb Bag, as duas da aljava e resgate a Giant’s Wallet na House of Skulltula com 30 tokens. O troféu conta o limite de cada bolsa, então não é preciso encher o inventário.'],
+  ['s','Ice of the Desert','Gelo do Deserto','Obtain the Ice Arrows in the Gerudo Proving Grounds.','Encontre as Ice Arrows no Gerudo Proving Grounds.','ice-arrow.webp',['SIDE QUEST'],
+    'Depois do Spirit Temple, pague a entrada com o passe Gerudo. Leve Longshot, lentes, martelo, Iron Boots e Silver Gauntlets. Reúna as chaves nas salas laterais e reserve sete para o caminho da esquerda no labirinto central.'],
+  ['s','Mounted Marksman','Arqueiro Montado','Earn both prizes in Gerudo Horseback Archery.','Ganhe os dois prêmios do arco e flecha a cavalo das Gerudo.','horseback-archery.webp',['MINIGAME','SIDE QUEST'],
+    'Vá adulto com Epona e o passe Gerudo. Use os vasos para somar pontos seguidos e mire no centro dos alvos grandes no retorno. No Switch 2, mire nas marcas de 750 para o fragmento e 1.400 para a aljava, em tentativas separadas.'],
+  ['b','Deep Diver','Mergulhador das Profundezas','Earn the Golden Scale at the Fishing Pond.','Ganhe a Golden Scale no Fishing Pond.','golden-scale.webp',['MINIGAME'],
+    'Vá adulto ao lago de pesca e use a isca comum. Procure um peixe acima de 60 cm e leve-o para medir. Depois, mergulhe até o fundo do tanque do laboratório e fale com o cientista para pegar outro Pedaço de Coração.'],
+  ['b','A Message Across Time','Uma Mensagem Através do Tempo','Solve both Fairy’s Thoughts Heart Piece puzzles.','Resolva os dois enigmas de Fairy’s Thoughts que rendem Pedaços de Coração.','threads-of-time.webp',['NEW IN REMAKE','SIDE QUEST'],
+    'Leia as pistas adulto: uma fica perto da árvore da gruta junto ao castelo, a outra na reentrância de pedra no caminho de Gerudo Valley. Volte criança. Abra o baú da reentrância e use a senha na gruta para comprar o outro fragmento por 100 rúpias.'],
+  ['b','Dream of Fallen Foes','Sonho dos Inimigos Derrotados','Enter the Hall of Fallen Foes.','Entre no Museu dos Mil Monstros.','hall-of-fallen-foes.webp',['NEW IN REMAKE','SIDE QUEST'],
+    'Vença o Forest Temple, fale com Sheik no Temple of Time e volte criança. Entre em Kakariko vindo de Hyrule Field para ouvir Kaepora Gaebora. Durma na cama verde da pousada ao sul da vila para acessar o museu.'],
+  ['b','One More Round','Mais Uma Rodada','Win an individual boss rematch in the Hall of Fallen Foes.','Vença uma revanche individual no Museu dos Mil Monstros.','rematch.webp',['NEW IN REMAKE','DIFFICULTY SPECIFIC'],
+    'Escolha uma estátua de chefe liberada no perímetro. Gohma é uma boa primeira revanche: atire no olho vermelho com o Slingshot e ataque quando ela cair. Confirme o tempo registrado no resultado.'],
+  ['g','The Three Owls','As Três Corujas','Clear all three owl trials in the Hall of Fallen Foes.','Conclua as três provas das corujas no Museu dos Mil Monstros.','boss-rush.webp',['NEW IN REMAKE','DIFFICULTY SPECIFIC'],
+    'Faça a prova das três pedras após entrar no museu, a dos cinco sábios depois de vencer os templos de adulto e a do Herói do Tempo depois do final. As provas têm condições iniciais próprias. Abra os baús de rúpias e compre cura nos intervalos. Confira as três corujas na casa de Link.'],
+  ['s','Legend of the Pond','Lenda do Lago','Catch a Hylian Loach at the Fishing Pond.','Pesque um Hylian Loach no Fishing Pond.','hylian-loach.webp',['MINIGAME','RNG'],
+    'Depois de ganhar um prêmio na pescaria, procure a Sinking Lure nas margens. Use-a para alcançar o peixe comprido que fica perto do fundo. A isca de profundidade é para o Loach. Use a isca normal para os prêmios de tamanho.'],
+].map(([tier,title,portugueseTitle,englishDescription,description,art,tags,tip])=>({
+  tier,title,portugueseTitle,englishDescription,description,art,tags,tip,
+}));
 
 const ootrTrophyOrder = [
-  45,17,18,46,47,42,38,36,41,19,13,39,20,8,21,22,
-  16,33,35,23,24,31,26,25,
-  30,27,32,12,11,28,9,34,
-  37,40,43,14,15,5,7,10,6,44,4,3,2,
-  29,1,48,49,50,0,
+  0,1,2,3,4,5,6,7,8,29,30,9,10,11,12,13,14,15,
+  28,20,21,23,26,27,32,25,19,24,22,17,18,16,31,
 ];
 
 const ootRemake = {
@@ -62,10 +85,10 @@ const ootRemake = {
   hash: 'ocarina-of-time-remake-guide',
   coverPath: 'assets/covers/ocarina-of-time-remake-cover.webp',
   cover: () => `<div class="cover ootr-cover"><img src="${ootRemake.coverPath}" alt=""></div>`,
-  difficulty: '4/10',
+  difficulty: '6/10',
   playthroughs: 1,
   hours: 45,
-  storageKey: 'retroprofiles-ootr-v1',
+  storageKey: 'retroprofiles-ootr-v2',
   trophies: ootrTrophyData.map(({tier,portugueseTitle,title,description,tip}) => [tier,title,description,tip]),
 };
 
@@ -77,7 +100,7 @@ function ootrTrophyBadge(i) {
 const ootrTrophyListText = {
   en: ootrTrophyData.map(({englishDescription}) => englishDescription),
   pt: ootrTrophyData.map(({portugueseTitle}) => portugueseTitle),
-  secrets: [1,26,29,50],
+  secrets: [14,16,31],
 };
 
 const ootrTrophyRoute = 'data-page="ootr-trophies"';
@@ -98,51 +121,258 @@ function ootrListEntry() {
   return `<div class="entry">${game.cover()}<div class="entrytext"><a ${ootrTrophyRoute}>${game.name}</a><br><span class="platform">${game.platform}</span></div>${guideTrophySummary(game.trophies)}</div>`;
 }
 
-const ootrTrophyGroups = ['STORY','NEW IN REMAKE','COLLECTABLE','SIDE QUEST','MINIGAME']
-  .map(label => [label,ootrTrophyOrder.filter(i => ootrTrophyData[i].tag === label)]);
+const ootrSkulltulas = [
+  ["Inside the Deku Tree", "Criança", "1:04"],
+  ["Inside the Deku Tree", "Criança", "1:17"],
+  ["Inside the Deku Tree", "Criança", "1:30"],
+  ["Inside the Deku Tree", "Criança", "1:45"],
+  ["Kokiri Forest", "Criança, à noite", "1:56"],
+  ["Castle Town", "Criança", "2:19"],
+  ["Hyrule Castle", "Criança", "2:44"],
+  ["Lon Lon Ranch", "Criança", "2:57"],
+  ["Kakariko Village", "Criança", "3:10"],
+  ["Kakariko Village", "Criança", "3:23"],
+  ["Kakariko Village", "Criança", "3:36"],
+  ["Kakariko Village", "Criança", "3:50"],
+  ["Kakariko Village", "Criança", "4:03"],
+  ["Kakariko Graveyard", "Criança", "4:14"],
+  ["Kokiri Forest", "Criança", "4:39"],
+  ["Lost Woods", "Criança", "5:05"],
+  ["Lost Woods", "Criança", "5:29"],
+  ["Death Mountain Trail", "Criança", "6:06"],
+  ["Dodongo's Cavern", "Criança", "6:31"],
+  ["Dodongo's Cavern", "Criança", "6:44"],
+  ["Dodongo's Cavern", "Criança", "6:56"],
+  ["Dodongo's Cavern", "Criança", "7:22"],
+  ["Death Mountain Trail", "Criança", "7:34"],
+  ["Goron City", "Criança", "7:46"],
+  ["Death Mountain Crater", "Criança", "8:11"],
+  ["Zora's River", "Criança", "8:35"],
+  ["Zora's River", "Criança, à noite", "8:47"],
+  ["Zora's Fountain", "Criança", "9:00"],
+  ["Inside Jabu-Jabu's Belly", "Criança", "9:13"],
+  ["Inside Jabu-Jabu's Belly", "Criança", "9:38"],
+  ["Inside Jabu-Jabu's Belly", "Criança", "9:50"],
+  ["Inside Jabu-Jabu's Belly", "Criança", "10:02"],
+  ["Zora's Fountain", "Criança", "10:15"],
+  ["Lake Hylia", "Criança", "10:30"],
+  ["Lake Hylia", "Criança", "10:45"],
+  ["Lake Hylia", "Criança", "10:58"],
+  ["Lon Lon Ranch", "Criança, à noite", "11:24"],
+  ["Lon Lon Ranch", "Criança", "11:36"],
+  ["Kakariko Graveyard", "Criança, à noite", "11:49"],
+  ["Gerudo Valley", "Criança, à noite", "12:03"],
+  ["Gerudo Valley", "Criança", "12:16"],
+  ["Hyrule Field", "Criança", "12:55"],
+  ["Hyrule Field", "Criança", "13:09"],
+  ["Hyrule Field", "Duas idades", "13:22"],
+  ["Outside Ganon's Castle", "Adulto", "14:02"],
+  ["Kakariko Village", "Adulto, à noite", "14:29"],
+  ["Kokiri Forest", "Adulto, à noite", "14:43"],
+  ["Lost Woods", "Adulto", "14:56"],
+  ["Sacred Forest Meadow", "Adulto", "15:21"],
+  ["Forest Temple", "Adulto", "15:34"],
+  ["Forest Temple", "Adulto", "15:49"],
+  ["Forest Temple", "Adulto", "16:14"],
+  ["Forest Temple", "Adulto", "16:26"],
+  ["Forest Temple", "Adulto", "16:52"],
+  ["Goron City", "Adulto", "17:05"],
+  ["Fire Temple", "Adulto", "17:19"],
+  ["Fire Temple", "Adulto", "17:46"],
+  ["Fire Temple", "Adulto", "18:35"],
+  ["Fire Temple", "Adulto", "18:46"],
+  ["Fire Temple", "Adulto", "18:58"],
+  ["Death Mountain Trail", "Adulto", "19:12"],
+  ["Death Mountain Trail", "Adulto", "19:25"],
+  ["Dodongo's Cavern", "Adulto", "19:38"],
+  ["Zora's River", "Adulto", "19:51"],
+  ["Zora's River", "Adulto", "20:04"],
+  ["Zora's Domain", "Adulto", "20:18"],
+  ["Ice Cavern", "Adulto", "20:32"],
+  ["Ice Cavern", "Adulto", "20:58"],
+  ["Ice Cavern", "Adulto", "21:10"],
+  ["Lake Hylia", "Adulto", "21:24"],
+  ["Water Temple", "Adulto", "21:36"],
+  ["Water Temple", "Adulto", "22:02"],
+  ["Water Temple", "Adulto", "22:15"],
+  ["Water Temple", "Adulto", "22:40"],
+  ["Water Temple", "Adulto", "22:52"],
+  ["Lake Hylia", "Adulto, à noite", "23:19"],
+  ["Hyrule Castle", "Criança", "23:30"],
+  ["Death Mountain Crater", "Criança", "24:10"],
+  ["Bottom of the Well", "Criança", "24:35"],
+  ["Bottom of the Well", "Criança", "24:59"],
+  ["Bottom of the Well", "Criança", "25:10"],
+  ["Shadow Temple", "Adulto", "25:23"],
+  ["Shadow Temple", "Adulto", "25:36"],
+  ["Shadow Temple", "Adulto", "25:50"],
+  ["Shadow Temple", "Adulto", "26:14"],
+  ["Shadow Temple", "Adulto", "26:40"],
+  ["Gerudo Valley", "Adulto, à noite", "27:06"],
+  ["Gerudo Valley", "Adulto, à noite", "27:20"],
+  ["Gerudo's Fortress", "Adulto", "27:32"],
+  ["Gerudo's Fortress", "Adulto, à noite", "27:43"],
+  ["Haunted Wasteland", "Adulto", "27:55"],
+  ["Desert Colossus", "Adulto, à noite", "28:22"],
+  ["Desert Colossus", "Criança", "28:36"],
+  ["Spirit Temple", "Criança", "29:01"],
+  ["Spirit Temple", "Criança", "29:15"],
+  ["Spirit Temple", "Criança", "29:28"],
+  ["Desert Colossus", "Adulto, à noite", "29:41"],
+  ["Spirit Temple", "Adulto", "30:17"],
+  ["Spirit Temple", "Adulto", "30:31"],
+  ["Zora's Fountain", "Adulto", "30:43"],
+];
+
+const ootrHeartPieces = [
+  'Lon Lon Ranch · Criança. Mova as caixas na torre do rancho para abrir o túnel.',
+  'Kakariko Village · Planagem. Use um Cucco para chegar ao morador no telhado perto do moinho.',
+  'Graveyard · Criança, à noite. Peça a Dampé para cavar os montes de terra e pague para insistir quando ele encontrar algo duro.',
+  'Graveyard · Criança. Puxe a lápide da parte sudeste e inspecione a câmara subterrânea.',
+  'Lost Woods · Criança. Suba no toco e copie as melodias dos dois Skull Kids.',
+  'Lost Woods · Criança. Toque Saria’s Song para o Skull Kid sozinho antes de vender a Skull Mask.',
+  'Goron City · Criança. Acenda as tochas e jogue uma bomba dentro da urna giratória.',
+  'Kakariko Village · Criança. Depois da visita ao topo da montanha, aceite a carona da coruja e confira o telhado e a entrada lateral.',
+  'Castle Town · Criança. Ganhe o fragmento quando ele aparecer como prêmio do Bombchu Bowling.',
+  'Castle Town · Criança, à noite. Leve Richard, o cachorro branco, de volta à dona no beco.',
+  'Zora’s River · Criança. Plane com um Cucco para alcançar a primeira plataforma alta no meio do caminho.',
+  'Zora’s River · Criança. Use outro Cucco no trecho superior para alcançar a borda perto da cachoeira.',
+  'Zora’s Domain · Criança. Acenda as tochas até as que ficam atrás da cachoeira para revelar o baú.',
+  'Lake Hylia · Criança. Entregue um peixe grande, de preferência acima de 55 cm, pescado com isca comum.',
+  'Gerudo Valley · Criança. Plane com o Cucco até o baú no desfiladeiro.',
+  'Gerudo Valley · Alcance a reentrância atrás da queda d’água.',
+  'Graveyard · Plante um Magic Bean quando criança e suba na planta quando adulto.',
+  'Kakariko Village · Adulto. Pegue o fragmento no moinho pelo caminho de saída da primeira corrida de Dampé.',
+  'Graveyard · Adulto. Repita a corrida de Dampé e termine em menos de um minuto para ganhar o fragmento.',
+  'Lake Hylia · Plante um Magic Bean criança e use a planta adulto para chegar ao telhado do laboratório.',
+  'Death Mountain Trail · Use adulto a planta da entrada de Dodongo’s Cavern ou alcance a plataforma pela parte alta da trilha.',
+  'Death Mountain Crater · Desça pela parede escalável até a reentrância.',
+  'Kakariko Village · Entregue 50 tokens na House of Skulltula.',
+  'Death Mountain Crater · Plante um Magic Bean criança perto do ponto da Bolero of Fire e use a planta adulto.',
+  'Zora’s Fountain · Adulto. Salte pelos blocos de gelo flutuante onde antes ficava Jabu-Jabu.',
+  'Zora’s Fountain · Adulto. Use Iron Boots e Zora Tunic para pegar o fragmento no fundo.',
+  'Lake Hylia · Adulto. Use Golden Scale para tocar o fundo do tanque e fale com o cientista.',
+  'Zora’s River · Criança. Toque Song of Storms para as rãs.',
+  'Zora’s River · Criança. Faça as cinco rãs crescerem com canções e vença o jogo das borboletas.',
+  'Castle Town · Criança, à noite. Use as Lenses of Truth para vencer o Treasure Chest Game.',
+  'Gerudo Fortress · Adulto. Alcance o baú alto com o Hookshot ou Longshot.',
+  'Gerudo Fortress · Adulto. Ganhe o primeiro prêmio do tiro com arco a cavalo.',
+  'Desert Colossus · Plante um Magic Bean criança e use a planta adulto para alcançar o fragmento.',
+  'Hyrule Field · Leia a pista adulto junto ao baú na reentrância de pedra do lado de Gerudo. Abra o baú como criança.',
+  'Hyrule Field · Leia adulto a pista junto à árvore perto do fosso. Criança, dê a senha ao Business Scrub da gruta e pague 100 rúpias.',
+  'Death Mountain Crater · Compre o fragmento do Business Scrub por 100 rúpias.',
+];
+
+const ootrTrophyGroups = ['STORY','UNMISSABLE','NEW IN REMAKE','COLLECTABLE','SIDE QUEST','MINIGAME','TIME LIMITED','DIFFICULTY SPECIFIC','RNG']
+  .map(label => [label,ootrTrophyOrder.filter(i => ootrTrophyData[i].tags.includes(label))]);
 
 const ootrRoadmap = [
-  ['New Controls & the Three Spiritual Stones',
-    'Comece como criança e experimente logo os recursos novos: pule, toque uma música pelo microfone e conclua a primeira missão do Threads of Time. Depois siga a mesma rota do N64: abra Death Mountain, obtenha as três pedras e recupere a Ocarina of Time. Aproveite a noite no Market e as visitas a Lake Hylia para os objetivos infantis e ensine uma melodia a Bonooru antes de avançar o tempo.',
-    [45,17,18,46,47,42,38,36,41,19,13,39,20,8,21,22]],
-  ['Forest, Fire & Water',
-    'Já adulto, obtenha Epona e o Hookshot. Pegue o Fairy Bow no Forest Temple, o Megaton Hammer no Fire Temple e o Longshot no Water Temple. As Iron Boots da Ice Cavern abrem a rota de Morpha. Volte à tumba de Dampé para o desafio de tempo.',
-    [16,33,35,23,24,31,26,25]],
-  ['Shadow, Spirit & Gerudo',
-    'Volte criança para obter a Lens of Truth antes do Shadow Temple. Liberte os carpinteiros, atravesse o deserto e complete o Spirit Temple nas duas idades para conseguir as Silver Gauntlets e o Mirror Shield. Reserve uma visita ao Gerudo Training Ground e duas pontuações no arco a cavalo. Receba as Light Arrows ao reunir os medalhões.',
-    [30,27,32,12,11,28,9,34]],
-  ['Collectibles & Side Quests',
-    'Use a troca de idade para fechar corações, Skulltulas, músicas e recompensas das fadas. Complete a troca de Biggoron, reúna os dez Big Poes para a última garrafa e trate o Hylian Loach como uma pescaria separada da Golden Scale. Salve antes da reta final para poder voltar aos objetivos opcionais.',
-    [37,40,43,14,15,5,7,10,6,44,4,3,2]],
-  ['Ganon & the Hall of Fallen Foes',
-    'Use as Light Arrows no castelo, derrote Ganondorf no topo da torre e fuja com Zelda. Recupere a Master Sword e acerte o golpe final em Ganon. Com o equipamento completo, visite o Hall of Fallen Foes, vença uma revanche e encare a maratona de chefes antes de conferir a platina.',
-    [29,1,48,49,50,0]],
+  ['Childhood: The Three Spiritual Stones',
+    'Equipe espada e escudo, vença Gohma e passe por Castle Town para pegar a garrafa da Potion Shop. Em Kakariko, junte os Cuccos e mostre a carta ao guarda. Pegue bombas em Dodongo’s Cavern e faça a primeira oferenda das fadas no topo da montanha. Em Zora’s Domain, ganhe a Silver Scale para a carta de Ruto. Plante Magic Beans nos locais que quer revisitar adulto.',
+    [1,2,3,4,5]],
+  ['Adulthood: The Forest, Fire and Water Temples',
+    'Pegue o Hookshot e Epona. Depois do Forest Temple, volte criança pelo Temple of Time e abra o museu em Kakariko. Faça sua primeira revanche. Na sequência dos templos, pegue a Goron Tunic, o martelo, as Iron Boots e o Longshot. Guarde Blue Fire para descongelar King Zora e facilitar a rota de Biggoron.',
+    [6,7,8,29,30,9,10]],
+  ['Across Both Eras: Shadow, Spirit and Hyrule’s Side Quests',
+    'Volte criança para drenar o poço e pegar as lentes. Faça Shadow Temple, liberte os carpinteiros e atravesse o deserto. Leia as pistas de fada adulto antes de pegar os dois fragmentos criança. Termine a troca de Biggoron, as garrafas e as coleções antes da entrada final no castelo. A sexta fada precisa das Golden Gauntlets, que ficam dentro do castelo.',
+    [11,12,13,14,15,28,20,21,23,26,27,32,25,19,24,17,18,22]],
+  ['Ganon and the Three Owl Trials',
+    'Com as Light Arrows, remova a barreira do castelo e derrote Ganondorf e Ganon. Depois dos créditos, volte ao museu para a prova do Herói do Tempo. Se ainda faltarem as provas das pedras e dos sábios, faça as duas e confirme as três corujas na estante da casa de Link.',
+    [16,31,0]],
+];
+
+const ootrLongplay = 'C-wH3DgfG84';
+const ootrSkullVideo = 'axXmSxmLJ_w';
+const ootrHeartVideo = 'YFq8pU8mAbc';
+const ootrChapterVideos = [
+  ['Kokiri Forest',398],['Great Deku Tree',1884],['Castle Town & Princess Zelda',4050],
+  ['Kakariko Village',6219],['Goron City',8604],['Dodongo’s Cavern',10357],
+  ['Zora’s Domain',13297],['Inside Jabu-Jabu',14498],['Door of Time',17700],
+  ['Hookshot',20401],['Epona',22028],['Forest Temple',24900],
+  ['Fire Temple',28462],['Ice Cavern',31695],['Water Temple',32891],
+  ['Bottom of the Well',39058],['Shadow Temple',42889],['Gerudo Fortress',46238],
+  ['Spirit Temple',49520],['Ganon’s Castle',53874],['Ganondorf',55622],['Ganon',56471],
+  ['Hall of Fallen Foes',57841],
 ];
 
 const ootrChecklists = {
-  2:['Kokiri Forest / Lost Woods / Sacred Forest Meadow','Hyrule Field / Market / Castle','Kakariko / Graveyard','Death Mountain / Goron City','Zora’s River / Domain / Fountain','Lake Hylia / Lon Lon Ranch','Gerudo Valley / Fortress / Desert','Todas as dungeons'],
-  4:['Pocket Egg / Pocket Cucco','Cojiro','Odd Mushroom / Odd Potion','Poacher’s Saw','Broken Goron’s Sword','Prescription / Eyeball Frog','Eye Drops','Claim Check / Biggoron’s Sword'],
-  5:['Cuccos de Kakariko','Super Cuccos','Carta de Ruto','10 Big Poes entregues ao Poe Collector'],
-  6:['Zelda’s Lullaby','Epona’s Song','Saria’s Song','Sun’s Song','Song of Time','Song of Storms','Minuet of Forest','Bolero of Fire','Serenade of Water','Requiem of Spirit','Nocturne of Shadow','Prelude of Light'],
-  7:['Death Mountain Trail','Hyrule Castle','Zora’s Fountain','Death Mountain Crater','Desert Colossus','Ganon’s Castle'],
-  8:['Keaton Mask — guarda de Kakariko','Skull Mask — Skull Kid de Lost Woods','Spooky Mask — garoto no cemitério','Bunny Hood — Running Man em Hyrule Field','Pague as vendas e pegue a Mask of Truth'],
-  9:['Light Medallion','Forest Medallion','Fire Medallion','Water Medallion','Shadow Medallion','Spirit Medallion'],
-  10:['Bombas: 40','Flechas: 50','Carteira: 500'],
-  12:['1.000 pontos e Pedaço de Coração','1.500 pontos e upgrade da aljava'],
-  13:['Pedaço de Coração','Upgrade da Bomb Bag'],
-  40:['Fragmento da Song of Storms','Fragmento do jogo das borboletas'],
-  44:['Kokiri Tunic','Goron Tunic','Zora Tunic','Kokiri Boots','Iron Boots','Hover Boots'],
-  50:['Queen Gohma','King Dodongo','Barinade','Phantom Ganon','Volvagia','Morpha','Bongo Bongo','Twinrova','Ganondorf / Ganon'],
+  17: ['Os 100 tokens de Gold Skulltula', ootrSkulltulas.map(([area,age,time],i)=>[`${i+1}. ${area} · ${age}`,time])],
+  18: ['Os 36 Pedaços de Coração', ootrHeartPieces],
+  19: ['A sequência de Biggoron', [
+    'Kakariko · Pegue o Pocket Egg, espere o Pocket Cucco nascer, acorde Talon e volte à dona dos Cuccos.',
+    'Lost Woods · Leve Cojiro ao homem na clareira para receber Odd Mushroom.',
+    'Com prazo · Entregue Odd Mushroom à Granny na parte de trás da Potion Shop de Kakariko.',
+    'Lost Woods · Troque Odd Poultice com Fado pelo Poacher’s Saw.',
+    'Gerudo Valley · Entregue a serra ao carpinteiro junto à tenda.',
+    'Death Mountain Trail · Leve a espada quebrada a Biggoron para receber a receita.',
+    'Com prazo · Mostre a receita a King Zora descongelado e leve o Eyeball Frog ao cientista de Lake Hylia.',
+    'Com prazo · Entregue as Eye Drops a Biggoron pelo caminho da montanha.',
+    'Death Mountain Trail · Após os dias de espera, mostre o Claim Check e receba a espada.',
+  ]],
+  20: ['As cinco garrafas', [
+    'Castle Town · Criança. Capture o inseto na Potion Shop e receba a garrafa com Red Potion.',
+    'Lon Lon Ranch · Criança. Encontre os três Super Cuccos de Talon no tempo da prova.',
+    'Kakariko · Criança. Reúna os sete Cuccos no cercado.',
+    'Lake Hylia · Criança. Mergulhe para pegar a carta e mostre-a a King Zora.',
+    'Castle Town · Adulto. Entregue cinco Big Poes ao coletor, somando 500 pontos.',
+  ]],
+  21: ['As 13 melodias', [
+    'Zelda’s Lullaby — Impa, após visitar Zelda no castelo.',
+    'Epona’s Song — Malon criança, no rancho.',
+    'Saria’s Song — Saria, no Sacred Forest Meadow.',
+    'Sun’s Song — tumba da família real, em Kakariko Graveyard.',
+    'Song of Time — após recuperar a Ocarina of Time.',
+    'Song of Storms — homem do moinho, como adulto.',
+    'Minuet of Forest — Sheik, a caminho de Forest Temple.',
+    'Bolero of Fire — Sheik, em Death Mountain Crater.',
+    'Serenade of Water — Sheik, depois de pegar as Iron Boots.',
+    'Requiem of Spirit — Sheik, no Desert Colossus.',
+    'Nocturne of Shadow — Sheik, na cena em Kakariko.',
+    'Prelude of Light — Sheik, no Temple of Time após Forest Temple.',
+    'Scarecrow’s Song — crie a melodia com Bonooru em Lake Hylia e repita-a na era adulta.',
+  ]],
+  22: ['As seis fontes e suas oferendas', [
+    'Death Mountain Summit · 25 rúpias. Abra a entrada com bomba para ganhar magia e Din’s Fire.',
+    'Hyrule Castle · 50 rúpias. Abra a fonte junto ao castelo criança para aprimorar o Spin Attack.',
+    'Zora’s Fountain · 100 rúpias. Exploda a pedra rachada depois de Jabu-Jabu para Farore’s Wind.',
+    'Death Mountain Crater · 200 rúpias. Quebre as rochas com o martelo adulto para dobrar a magia.',
+    'Desert Colossus · 300 rúpias. Exploda a parede entre as palmeiras para Nayru’s Love.',
+    'Exterior de Ganon’s Castle · 500 rúpias. Erga o bloco com Golden Gauntlets para reduzir o dano recebido.',
+  ]],
+  23: ['Os compradores da Happy Mask Shop', [
+    'Keaton Mask — guarda do portão em Kakariko.',
+    'Skull Mask — Skull Kid em Lost Woods, após pegar o fragmento da música.',
+    'Spooky Mask — menino no cemitério de Kakariko, durante o dia.',
+    'Bunny Hood — corredor em Hyrule Field.',
+    'Pague a última dívida e pegue a Mask of Truth.',
+  ]],
+  24: ['Melhorias de capacidade', [
+    'Bomb Bag 30 e 40 · criança, Rolling Goron em Goron City e Bombchu Bowling em Castle Town.',
+    'Quiver 40 e 50 · adulto, Shooting Gallery em Kakariko e arco a cavalo na fortaleza Gerudo.',
+    'Giant’s Wallet 1.000 · 30 tokens na House of Skulltula.',
+  ]],
+  28: ['Pistas de fada em Hyrule Field', [
+    'Árvore junto ao fosso de Castle Town · Leia a pista adulto e compre o fragmento do Business Scrub na infância.',
+    'Reentrância de pedra no caminho de Gerudo Valley · Leia a pista adulto e abra o mesmo baú criança.',
+  ]],
+  31: ['As três provas no museu', [
+    'Coruja de pedra · Spiritual Stones: Gohma, King Dodongo e Barinade.',
+    'Coruja de prata · Five Sages: Phantom Ganon, Volvagia, Morpha, Bongo Bongo e Twinrova.',
+    'Coruja de ouro · Hero of Time: os oito chefes de masmorra, Ganondorf e Ganon.',
+  ]],
 };
 
-const ootrTrophyVideos = {
-  2:{id:'HAWjxTJVT6A',title:'As 100 Gold Skulltulas do remake, do início ao fim (Switch 2)',credit:'vAnother Level'},
-  3:{id:'FEsNEmLUGL8',title:'Os 36 Pedaços de Coração do remake, em ordem (Switch 2)',credit:'YTSunny'},
-  48:{id:'Vp-PELSrlAU',title:'Como chegar ao Hall of Fallen Foes',credit:'Ape Knight Gaming'},
-  50:{id:'Y2KjdGsDMO4',title:'Trial of the Hero of Time — maratona final de chefes (spoilers)',credit:'BeardBear'},
-};
+const ootrTrophyVideos = Object.fromEntries([
+  [2,1],[3,5],[4,7],[5,8],[8,11],[9,12],[10,14],[11,15],[12,16],[14,18],[16,20],[29,22],
+].map(([id,chapter]) => {
+  const [title,start]=ootrChapterVideos[chapter];
+  return [id,{id:ootrLongplay,start,title,credit:'BeardBear (Switch 2)'}];
+}));
+ootrTrophyVideos[17] = {id:ootrSkullVideo,title:'As 100 Gold Skulltulas do Switch 2',credit:'JSkeleton’s Nintendo World'};
+ootrTrophyVideos[18] = {id:ootrHeartVideo,title:'Os 36 Pedaços de Coração do Switch 2',credit:'BeardBear'};
+ootrTrophyVideos[31] = {id:'Y2KjdGsDMO4',title:'A prova do Herói do Tempo',credit:'BeardBear'};
 
-const ootrChecklistKey = 'retroprofiles-ootr-guide-v1';
+const ootrChecklistKey = 'retroprofiles-ootr-guide-v2';
 
 function ootrChecklistState() {
   try {
@@ -153,14 +383,19 @@ function ootrChecklistState() {
 }
 
 function ootrChecklist(i) {
-  const items = ootrChecklists[i];
-  if (!items) return '';
+  const checklist = ootrChecklists[i];
+  if (!checklist) return '';
+  const [title,items] = checklist;
   const saved = ootrChecklistState();
   return `<details class="guide-checklist" lang="pt-BR">
-    <summary>Checklist</summary>
+    <summary>${esc(title)}</summary>
     ${items.map((item,index) => {
+      const [label,time] = Array.isArray(item)?item:[item];
       const key = `${i}-${index}`;
-      return `<label class="guide-check"><input type="checkbox" data-ootr-check="${key}" ${saved[key]?'checked':''}> ${esc(item)}</label>`;
+      const seconds = time ? time.split(':').reduce((total,value)=>total*60+Number(value),0) : 0;
+      const video = time ? ` <a href="https://www.youtube.com/watch?v=${ootrSkullVideo}&amp;t=${seconds}s" target="_blank" rel="noopener" aria-label="Ver trecho de vídeo: ${esc(label)}">${esc(time)}</a>` : '';
+      const checkbox = `<label class="guide-check"><input type="checkbox" data-ootr-check="${key}" ${saved[key]?'checked':''}> ${esc(label)}</label>`;
+      return time ? `<div class="ootr-check-with-video">${checkbox}${video}</div>` : checkbox;
     }).join('')}
   </details>`;
 }
@@ -168,7 +403,7 @@ function ootrChecklist(i) {
 const ootrGuideSections = [
   ['ootr-overview', 'Overview'],
   ['ootr-roadmap', 'Roadmap'],
-  ['ootr-strategies', 'Remake Changes'],
+  ['ootr-strategies', 'Tips & Strategies'],
 ];
 
 let ootrHideEarned = false;
@@ -196,7 +431,7 @@ function ootrGuideContent(earned) {
     <div class="guide-tags" lang="en">${ootrTrophyGroups.map(([label,ids]) =>
       `<div class="guide-tagrow">${guideTagBadge(label)}<div>${ids.map(i => ootrTrophyLink(i,earned)).join('')}</div></div>`
     ).join('')}</div>
-    <div class="guide-intro"><p>Platina personalizada para o remake de Nintendo Switch 2 (5 de novembro de 2026), com spoilers. A lista parte dos 45 troféus do guia de Nintendo 64 do RetroProfiles, já que o remake mantém a história, as regiões e as dungeons, e acrescenta seis troféus para os recursos novos. As rotas e quantidades de colecionáveis seguem a versão original; confira no jogo se algum detalhe mudou. O progresso é separado do Ocarina of Time de N64.</p></div>
+    <div class="guide-intro"><p>Platina personalizada para o remake oficial de Nintendo Switch 2. Uma campanha basta. Separe rúpias para as Grandes Fadas, use as duas idades para completar as coleções e retorne ao Museu dos Mil Monstros depois dos créditos.</p></div>
   </section>
   <section id="ootr-roadmap" tabindex="-1" class="guidebox" lang="pt-BR">
     <h2 class="heading" lang="en">Roadmap</h2>
@@ -207,20 +442,19 @@ function ootrGuideContent(earned) {
     </section>`).join('')}
   </section>
   <section id="ootr-strategies" tabindex="-1" class="guidebox" lang="pt-BR">
-    <h2 class="heading" lang="en">Remake Changes</h2>
-    <ul class="sh4-references">
-      <li>Botão de pulo, câmera livre e corrida ao segurar o rolamento.</li>
-      <li>Ocarina pelo microfone do Switch 2: cantarole ou toque uma ocarina real.</li>
-      <li>Threads of Time: registro de missões e eventos da história, com uma tapeçaria do progresso.</li>
-      <li>Hall of Fallen Foes: museu dos inimigos com revanches e maratona de chefes.</li>
-      <li>Dublagem completa e trilha orquestrada.</li>
-    </ul>
-    <div class="guide-intro"><h3 lang="en">References</h3></div>
-    <ul class="sh4-references">
-      <li><a href="https://www.gematsu.com/2026/06/the-legend-of-zelda-ocarina-of-time-remake-announced-for-switch-2" lang="en">Announcement (Gematsu)</a></li>
-      <li><a href="https://www.creativebloq.com/reviews/the-legend-of-zelda-ocarina-of-time-review-a-sublime-remake-that-enhances-and-enchants-in-equal-measure" lang="en">Review: new features (Creative Bloq)</a></li>
-      <li><a href="https://www.gamebrief.net/blog/ocarina-of-time-remake-changes-2026" lang="en">What’s new vs the N64 (GameBrief)</a></li>
-    </ul>
+    <h2 class="heading" lang="en">Tips &amp; Strategies</h2>
+    <div class="guide-intro">
+      <h3 lang="en">Collecting across both eras</h3>
+      <p>Abra Threads of Time para retomar missões e confira os indicadores no mapa. A Echo Gem, prêmio de 20 Gold Skulltulas, ajuda a localizar as aranhas. Com 30 tokens você pode carregar 1.000 rúpias. Guarde pelo menos 500 para a última fada.</p>
+      <p>Na infância, plante feijões e resolva as visitas de Castle Town, que muda na era adulta. Depois de Forest Temple, você pode voltar no tempo para concluir as duas pistas de Fairy’s Thoughts, pegar os fragmentos restantes e visitar o museu.</p>
+      <p>No museu, as corujas marcam as três primeiras conclusões, uma por prova. Use as pausas para comprar cura. Se os tempos não forem registrados, confira a versão do jogo. A Nintendo corrigiu esse problema na <a href="https://en-americas-support.nintendo.com/app/answers/detail/a_id/71859/" target="_blank" rel="noopener">atualização 1.1.3</a>.</p>
+    </div>
+    <div class="guide-intro"><h3 lang="en">Walkthrough Video Index</h3></div>
+    <div class="guide-intro sh4-endings"><table lang="en">
+      <thead><tr><th scope="col">Location</th><th scope="col">Video</th></tr></thead>
+      <tbody>${ootrChapterVideos.map(([name,start])=>`<tr><th scope="row">${esc(name)}</th><td><a href="https://www.youtube.com/watch?v=${ootrLongplay}&amp;t=${start}s" target="_blank" rel="noopener" aria-label="Watch ${esc(name)}">Watch</a></td></tr>`).join('')}</tbody>
+    </table></div>
+    <div class="guide-intro"><p><a href="https://www.nintendo.com/pt-br/store/products/the-legend-of-zelda-ocarina-of-time-switch-2/" target="_blank" rel="noopener">Nintendo</a> · <a href="https://www.rpgsite.net/guide/21671-the-legend-zelda-ocarina-time-remake-minimalist-100-walkthrough-all-items-gold-skulltula-tokens-heart-pieces" target="_blank" rel="noopener">RPG Site</a> · <a href="https://ocarinaoftime.mgn.gg/gold-skulltulas-in-the-remake" target="_blank" rel="noopener">Índice de Skulltulas</a> · <a href="https://hyruleatlas.com/ocarina-of-time-switch-2/heart-pieces/" target="_blank" rel="noopener">Fragmentos e rotas</a> · <a href="https://www.nintendolife.com/guides/zelda-ocarina-of-time-hall-of-fallen-foes-heroes-location-switch-2" target="_blank" rel="noopener">Desbloqueio do museu</a></p></div>
   </section>`;
 }
 
@@ -332,14 +566,14 @@ function renderOcarinaRemake(main) {
     </article>`;
   }).join('');
   main.innerHTML = `<div class="gamebar">
-    <div class="crumb"><a href="#guides" data-page="guide-catalog">Guides</a> ❯ ${game.name}${guide?' ❯ Trophy Guide':''}</div>
+    <div class="crumb">${guide?'<a href="#guide-catalog" data-page="guide-catalog">Guides</a>':'<a href="#games" data-page="games">Games</a>'} ❯ ${game.name}${guide?' ❯ Trophy Guide':''}</div>
     <div class="tabs"><button ${ootrTrophyRoute} class="${guide?'':'active'}">Trophies</button><button ${game.route} class="${guide?'active':''}">Trophy Guide</button></div>
   </div>
   <div class="gamegrid ${guide?'guide-layout sh4-guide-layout':''}">
     <div class="sh4-main">
       ${guide?ootrGuideContent(earned):gameGuideShortcut('ootr')}
       <section class="guidebox">
-        <h2 class="heading">${guide?'Trophy Guide':game.name+' · Trophies'}</h2>
+        <h2 class="heading">${guide?'Trophy Details':game.name+' · Trophies'}</h2>
         ${guide?'':`<div class="tools">
           <input id="ootr-search" type="search" aria-label="Search trophies" placeholder="Search trophies">
           <select id="ootr-filter" aria-label="Filter trophies">${[
