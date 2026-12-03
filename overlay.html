@@ -146,8 +146,8 @@ function describe(key) {
 }
 
 // ---------- chime ----------
-// Bronze, silver and gold share one short chime. The platinum is a soft 8-bit "plim" intro
-// (three square-wave pings and a high sparkle) that opens into a choir "aah" on the final chord.
+// Bronze, silver and gold share one short chime. The platinum blends soft 8-bit pings with a
+// choir "aah" on C major that carries a square-wave layer of its own.
 // playChime() takes any AudioContext, so an OfflineAudioContext can render it to a file.
 function playChime(ctx, tier, t0, out = ctx.destination) {
   const env = (g, at, peak, len, attack = .02) => {
@@ -169,17 +169,23 @@ function playChime(ctx, tier, t0, out = ctx.destination) {
     });
     return;
   }
-  // --- 8-bit "plim" intro: three soft square-wave pings, then a high sparkle as the choir comes in ---
-  [[0, 1046.5], [.16, 1318.5], [.32, 1567.98]].forEach(([at, f]) => tone('square', f, at, .4, .11));
-  tone('square', 2093, .5, .7, .06);
-  // --- choir "aah" on C major ---
-  const start = t0 + .48, end = start + 2.1;
+  // One blended sound: the choir swells in under the first ping, the 8-bit pings ring on top of it,
+  // and a soft square-wave layer inside the choir gives it the same chiptune grain.
+  const start = t0, end = start + 2.5;
   const voice = ctx.createGain();
   voice.gain.value = .0001;
   voice.gain.setValueAtTime(.0001, start);
-  voice.gain.exponentialRampToValueAtTime(1, start + .35);
-  voice.gain.setValueAtTime(1, start + 1.1);
+  voice.gain.exponentialRampToValueAtTime(1, start + .55);
+  voice.gain.setValueAtTime(1, start + 1.3);
   voice.gain.exponentialRampToValueAtTime(.0001, end);
+  // 8-bit pings over the choir, rising, then two quieter echoes as it fades
+  [[0, 1046.5, .11], [.16, 1318.5, .11], [.32, 1567.98, .11], [.48, 2093, .08], [1.05, 1567.98, .045], [1.25, 2093, .035]]
+    .forEach(([at, f, peak]) => tone('square', f, at, .45, peak));
+  // chiptune layer inside the choir: square waves on the chord, softened by a low-pass and following the choir's swell
+  const chip = ctx.createBiquadFilter();
+  chip.type = 'lowpass'; chip.frequency.value = 1600; chip.Q.value = .5;
+  const chipLevel = ctx.createGain(); chipLevel.gain.value = .045;
+  voice.connect(chip).connect(chipLevel).connect(out);
   // vowel "ah" formants
   [[800, 5, 1], [1150, 7, .55], [2900, 9, .22]].forEach(([f, q, level]) => {
     const bp = ctx.createBiquadFilter(), g = ctx.createGain();
@@ -196,6 +202,9 @@ function playChime(ctx, tier, t0, out = ctx.destination) {
       g.gain.value = .13;
       o.connect(g).connect(voice); o.start(start); o.stop(end + .05);
     });
+    const q = ctx.createOscillator(), qg = ctx.createGain(); // matching square-wave voice
+    q.type = 'square'; q.frequency.value = f; qg.gain.value = .07;
+    q.connect(qg).connect(voice); q.start(start); q.stop(end + .05);
   });
 }
 let audio = null;
