@@ -318,7 +318,9 @@ async function listCams(ask) {
       : obs ? '' : '<b>OBS Virtual Camera</b> is not in the list. In OBS, click <b>Start Virtual Camera</b> (Controls panel, bottom right); the list updates by itself. If OBS has no such button, reinstall OBS from obsproject.com (the installer adds the virtual camera) and restart the browser.';
     return devs;
   } catch (e) {
-    hint.innerHTML = e && e.name === 'NotAllowedError'
+    hint.innerHTML = e && (e.name === 'NotFoundError' || e.name === 'OverconstrainedError')
+      ? 'The browser cannot see <b>any</b> camera, so OBS Virtual Camera is not reaching it. 1) Close the browser completely (every window, including the icon near the clock) and open it again: a new virtual camera only shows up after a restart. 2) On Windows, open <b>Settings → Privacy &amp; security → Camera</b> and turn on <b>Camera access</b> and <b>Let desktop apps access your camera</b>. 3) Open this page in Chrome or Edge itself, not inside another app.'
+      : e && e.name === 'NotAllowedError'
       ? 'Camera access was blocked. Click the camera icon in the address bar, choose <b>Allow</b> and click <b>Find cameras</b> again.'
       : 'Could not list cameras: ' + (e && e.message || e);
     return [];
