@@ -2,6 +2,17 @@
 
 Notas dos guias e créditos das artes de cada jogo. Ao adicionar um jogo, inclua aqui uma seção com o que o guia cobre, as chaves de progresso no `localStorage` e a origem das imagens.
 
+## Tags compartilhadas dos guias
+
+| Cor | Tags |
+| --- | --- |
+| Âmbar | `STORY`, `SIDE QUEST`, `UNMISSABLE`, `MISSABLE`, `BUGGY`, `ENDINGS` |
+| Vermelho | `COLLECTABLE`, `GRIND`, `DIFFICULTY SPECIFIC`, `TIME LIMITED`, `RNG`, `SECRET` |
+| Azul | `CO-OP OR SOLO`, `ONLINE CO-OP`, `MULTIPLAYER ONLY` |
+| Roxo | `NO ROADMAP`, `MINIGAME`, `UNLOCKABLE` |
+
+Use `RNG` quando a sorte for necessária para cumprir o objetivo, como um drop aleatório. Atribua a tag apenas aos troféus em que a condição se aplica.
+
 ## Notas de cada guia
 
 ### Ocarina of Time (45 troféus)
