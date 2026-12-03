@@ -50,6 +50,9 @@
   .pop .name span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .pop .sub{display:block;margin-top:4px;font-size:21px;color:#a3a3a3;line-height:1.2}
 
+  .status{position:fixed;left:24px;bottom:24px;z-index:10;max-width:calc(100% - 48px);padding:10px 16px;border-radius:8px;background:#5e4b8b;color:#fff;font:600 18px/1.3 system-ui,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.4)}
+  .status.err{background:#b23b3b}
+  .status[hidden]{display:none}
   .pill{position:fixed;left:48px;top:48px;padding:8px 14px;border-radius:20px;background:rgba(30,30,32,.94);color:#ddd;font-size:14px;animation:pop-in-left .4s both}
   .pill.out{animation:pop-out .35s forwards}
   .pill i{display:inline-block;width:9px;height:9px;border-radius:50%;background:#6fd36f;margin-right:8px}
@@ -76,6 +79,17 @@
 </head>
 <body>
 <div id="stack" class="stack"></div>
+<!-- Startup status: visible in the OBS preview until the overlay is signed in, so a failure is never silent. -->
+<div id="status" class="status">RetroProfiles overlay · loading…</div>
+<script>
+  (function () {
+    var el = document.getElementById('status');
+    function fail(msg) { el.className = 'status err'; el.textContent = 'RetroProfiles overlay error: ' + msg; }
+    window.addEventListener('error', function (e) { fail(e.message || 'script error'); });
+    window.addEventListener('unhandledrejection', function (e) { var r = e.reason || {}; fail(r.code || r.message || String(r)); });
+    window.rpStatus = function (msg, kind) { el.className = 'status' + (kind ? ' ' + kind : ''); el.textContent = msg; el.hidden = !msg; };
+  })();
+</script>
 
 <script src="firebase-config.js?v=2"></script>
 <script src="ocarina-of-time-guide.js?v=ord1"></script>
@@ -240,21 +254,47 @@ function setupScreen(auth, A) {
 if (params.get('demo') === '1') {
   const keys = Object.keys(games).flatMap(id => [1, 2].map(i => (Object.entries(PREFIX).find(([, v]) => v === id)?.[0] || id) + ':' + i));
   enqueue([describe(keys[4]), describe(keys[9]), { ...describe('oot-45:0'), tier: 'p' }].filter(Boolean).map((d, i) => ({ ...d, time: i })));
+  rpStatus('');
 } else if (!window.RP_FIREBASE_CONFIG) {
-  pill('Firebase is not configured', true);
+  rpStatus('RetroProfiles overlay error: Firebase is not configured', 'err');
 } else {
-  const [{ initializeApp }, A, F] = await Promise.all([import(SDK + 'firebase-app.js'), import(SDK + 'firebase-auth.js'), import(SDK + 'firebase-firestore.js')]);
-  const app = initializeApp(window.RP_FIREBASE_CONFIG), auth = A.getAuth(app), db = F.getFirestore(app);
+  rpStatus('RetroProfiles overlay · connecting…');
+  let A, F, auth, db;
+  try {
+    const [{ initializeApp }, a, f] = await Promise.all([import(SDK + 'firebase-app.js'), import(SDK + 'firebase-auth.js'), import(SDK + 'firebase-firestore.js')]);
+    A = a; F = f;
+    const app = initializeApp(window.RP_FIREBASE_CONFIG);
+    auth = A.getAuth(app); db = F.getFirestore(app);
+  } catch (e) {
+    rpStatus('RetroProfiles overlay error: could not load (' + (e.code || e.message || e) + ')', 'err');
+    throw e;
+  }
+  const key = params.get('key');
+  if (key) {
+    // Personal overlay link from the site's Stream Overlay page: no sign-in needed.
+    F.onSnapshot(F.doc(db, 'overlays', key), s => {
+      if (!s.exists()) { known = null; rpStatus('RetroProfiles overlay · waiting for the site — open Stream Overlay on RetroProfiles while signed in'); return; }
+      rpStatus('');
+      const d = s.data();
+      onDoc({ data: { [DATES_KEY]: d.dates || '{}', [TEST_KEY]: d.test || '0' } });
+    }, e => rpStatus('RetroProfiles overlay error: ' + (e.code === 'permission-denied' ? 'the Firestore rules for overlays are missing (see README)' : (e.code || e.message)), 'err'));
+  } else {
   let unwatch = null, box = null;
   A.onAuthStateChanged(auth, user => {
     unwatch?.(); unwatch = null; known = null;
-    if (!user) { box = box || setupScreen(auth, A); return; }
+    if (!user) {
+      rpStatus('RetroProfiles overlay · not signed in — right-click this source → Interact to sign in');
+      box = box || setupScreen(auth, A);
+      return;
+    }
     box?.remove(); box = null; document.body.classList.remove('setup');
+    rpStatus('');
     unwatch = F.onSnapshot(F.doc(db, 'users', user.uid),
-      s => onDoc(s.exists() ? s.data() : null),
-      e => pill(tr('Connection error: ', 'Erro de conexão: ') + (e.code || e.message), true));
-    pill(tr('Connected as ', 'Conectado como ') + (user.email || user.displayName || 'RetroProfiles'));
-  });
+      s => { rpStatus(''); onDoc(s.exists() ? s.data() : null); },
+      e => rpStatus('RetroProfiles overlay error: ' + (e.code || e.message), 'err'));
+    pill('Connected as ' + (user.email || user.displayName || 'RetroProfiles'));
+  }, e => rpStatus('RetroProfiles overlay error: ' + (e.code || e.message), 'err'));
+  }
 }
 </script>
 </body>

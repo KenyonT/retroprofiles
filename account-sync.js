@@ -82,6 +82,23 @@
       rawRemove.call(store, DIRTY_KEY);
       setStatus('synced');
     } catch (e) { console.warn('RetroProfiles sync failed', e); setStatus('offline'); }
+    publishOverlay().catch(e => console.warn('RetroProfiles overlay link failed', e));
+  }
+
+  // ---------- OBS overlay link ----------
+  // overlay.html?key=... reads overlays/{key} without signing in (Google sign-in does not work inside OBS).
+  // The document holds only what the overlay needs: unlock dates and the test-pop-up stamp.
+  const OVERLAY_KEY = 'rp-overlay-key-v1';
+  async function publishOverlay() {
+    const key = store.getItem(OVERLAY_KEY);
+    if (!user || !key || !backend || !backend.writeOverlay) return false;
+    await backend.writeOverlay(key, {
+      owner: user.uid,
+      dates: store.getItem(DATES_KEY) || '{}',
+      test: store.getItem('rp-overlay-test-v1') || '0',
+      updatedAt: Date.now()
+    });
+    return true;
   }
   window.addEventListener('online', () => { if (user && store.getItem(DIRTY_KEY)) push(); });
   window.addEventListener('pagehide', () => { if (timer) push(); });
@@ -241,11 +258,13 @@
       signOut: () => A.signOut(auth),
       read: async uid => { const s = await F.getDoc(ref(uid)); return s.exists() ? s.data() : null; },
       write: (uid, doc) => F.setDoc(ref(uid), doc),
+      writeOverlay: (key, doc) => F.setDoc(F.doc(db, 'overlays', key), doc),
+      deleteOverlay: key => F.deleteDoc(F.doc(db, 'overlays', key)),
       watch: (uid, cb) => F.onSnapshot(ref(uid), s => { if (!s.metadata.hasPendingWrites) cb(s.exists() ? s.data() : null); })
     };
   }
 
-  window.rpAccount = { get user() { return user; }, signOut, openSignIn };
+  window.rpAccount = { get user() { return user; }, signOut, openSignIn, publishOverlay, deleteOverlay: key => (backend && backend.deleteOverlay ? backend.deleteOverlay(key) : Promise.resolve()) };
   drawButton();
   try { const t = sessionStorage.getItem('rpsync-toast'); if (t) { sessionStorage.removeItem('rpsync-toast'); const d = document.createElement('div'); d.className = 'rp-auth-toast'; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 4500); } } catch {}
   ready().then(b => { backend = b; b.onAuth(onUser); }).catch(e => { console.warn('RetroProfiles sign-in unavailable', e); btn.hidden = true; if (account) account.style.display = ''; });
