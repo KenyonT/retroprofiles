@@ -146,7 +146,8 @@ function describe(key) {
 }
 
 // ---------- chime ----------
-// Bronze, silver and gold share one short chime. The platinum is a full choir "aah" on C major.
+// Bronze, silver and gold share one short chime. The platinum is a choir "aah" on C add9 whose
+// voices enter low to high in a quick strum before the chord rings out.
 // playChime() takes any AudioContext, so an OfflineAudioContext can render it to a file.
 function playChime(ctx, tier, t0, out = ctx.destination) {
   const env = (g, at, peak, len, attack = .02) => {
@@ -168,29 +169,34 @@ function playChime(ctx, tier, t0, out = ctx.destination) {
     });
     return;
   }
-  // Full choir "aah" on C major: low C to high G, swelling in, holding, then fading out.
-  const start = t0, end = start + 3;
+  // Choir "aah" on C add9. The voices come in one by one from low to high over ~0.3 s, like a quick
+  // strum, then the open chord rings and fades out over about 1.5 s.
+  const start = t0, end = start + 1.9;
   const voice = ctx.createGain();
-  voice.gain.value = .0001;
-  voice.gain.setValueAtTime(.0001, start);
-  voice.gain.exponentialRampToValueAtTime(1, start + .45);
-  voice.gain.setValueAtTime(1, start + 1.7);
+  voice.gain.value = 1;
+  voice.gain.setValueAtTime(1, start + .45);
   voice.gain.exponentialRampToValueAtTime(.0001, end);
-  // vowel "ah" formants
-  [[800, 5, 1], [1150, 7, .55], [2900, 9, .22]].forEach(([f, q, level]) => {
+  // vowel "ah" formants, with a little extra air on top for brightness
+  [[800, 5, 1], [1150, 7, .6], [2900, 8, .4], [4200, 6, .12]].forEach(([f, q, level]) => {
     const bp = ctx.createBiquadFilter(), g = ctx.createGain();
     bp.type = 'bandpass'; bp.frequency.value = f; bp.Q.value = q; g.gain.value = level;
     voice.connect(bp).connect(g).connect(out);
   });
   const vib = ctx.createOscillator(), vibDepth = ctx.createGain();
-  vib.frequency.value = 5.2; vibDepth.gain.value = 9; vib.connect(vibDepth); vib.start(start); vib.stop(end + .05);
-  [130.81, 261.63, 392, 523.25, 659.25, 783.99].forEach(f => {
+  vib.frequency.value = 5.2; vibDepth.gain.value = 8; vib.connect(vibDepth); vib.start(start); vib.stop(end + .05);
+  // [frequency, entry delay]: C3 G3 C4 G4 D5 E5 G5 C6
+  [[130.81, 0], [196, .03], [261.63, .07], [392, .11], [587.33, .16], [659.25, .21], [783.99, .26], [1046.5, .31]].forEach(([f, at]) => {
+    const part = ctx.createGain(), s0 = start + at;
+    part.gain.value = .0001;
+    part.gain.setValueAtTime(.0001, s0);
+    part.gain.exponentialRampToValueAtTime(1, s0 + .06);
+    part.connect(voice);
     [-7, 0, 7].forEach(cents => { // three slightly detuned singers per note
       const o = ctx.createOscillator(), g = ctx.createGain();
       o.type = 'sawtooth'; o.frequency.value = f; o.detune.value = cents;
       vibDepth.connect(o.detune);
-      g.gain.value = .13;
-      o.connect(g).connect(voice); o.start(start); o.stop(end + .05);
+      g.gain.value = .12;
+      o.connect(g).connect(part); o.start(s0); o.stop(end + .05);
     });
   });
 }
