@@ -50,9 +50,11 @@ code{background:#0004;padding:1px 5px;border-radius:3px}
       <div class="row">
         <select id="game" aria-label="Game"><option value="dbz">Dragon Ball Z: Sagas</option></select>
         <select id="cam" aria-label="Camera"><option value="">Choose the capture source…</option></select>
+        <button id="find" class="ghost">Find cameras</button>
         <button id="start">Start</button>
         <button id="stop" class="ghost" disabled>Stop</button>
       </div>
+      <p class="note" id="cam-hint" style="margin:0 0 10px"></p>
       <video id="video" muted playsinline></video>
       <div class="state"><span class="dot" id="dot"></span><span id="state">Stopped</span></div>
       <div class="meter" title="Full and green: a menu or results panel is on screen. Grey: how green the frame is (gameplay)"><i id="meter"></i></div>
@@ -295,15 +297,32 @@ async function read(src, live) {
   return r;
 }
 
-async function listCams() {
+// Browsers hide camera names (and often all but one camera) until the page has camera permission,
+// so the list is filled again after permission and whenever a camera appears (e.g. OBS Virtual Camera started).
+async function listCams(ask) {
+  const sel = document.getElementById('cam'), hint = document.getElementById('cam-hint');
   try {
-    const devs = (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === 'videoinput');
-    const sel = document.getElementById('cam'), saved = localStorage.getItem('detector-cam');
-    sel.innerHTML = '<option value="">Choose the capture source…</option>' + devs.map((d, i) => `<option value="${d.deviceId}">${d.label || 'Camera ' + (i + 1)}</option>`).join('');
-    const obs = devs.find(d => d.deviceId === saved) || devs.find(d => /obs/i.test(d.label));
-    if (obs) sel.value = obs.deviceId;
+    let devs = (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === 'videoinput');
+    if (ask && !devs.some(d => d.label)) {
+      const s = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+      s.getTracks().forEach(t => t.stop());
+      devs = (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === 'videoinput');
+    }
+    const named = devs.some(d => d.label), saved = localStorage.getItem('detector-cam'), current = sel.value;
+    sel.innerHTML = '<option value="">' + (named ? 'Choose the capture source…' : 'Click “Find cameras” first') + '</option>' + devs.filter(d => d.deviceId).map((d, i) => `<option value="${d.deviceId}">${d.label || 'Camera ' + (i + 1)}</option>`).join('');
+    const pick = devs.find(d => d.deviceId && d.deviceId === current) || devs.find(d => d.deviceId && d.deviceId === saved) || devs.find(d => /obs/i.test(d.label));
+    if (pick) sel.value = pick.deviceId;
+    const obs = devs.some(d => /obs/i.test(d.label));
+    hint.innerHTML = !named
+      ? 'Camera names appear after you allow camera access: click <b>Find cameras</b> and choose <b>Allow</b>.'
+      : obs ? '' : '<b>OBS Virtual Camera</b> is not in the list. In OBS, click <b>Start Virtual Camera</b> (Controls panel, bottom right); the list updates by itself. If OBS has no such button, reinstall OBS from obsproject.com (the installer adds the virtual camera) and restart the browser.';
     return devs;
-  } catch { return []; }
+  } catch (e) {
+    hint.innerHTML = e && e.name === 'NotAllowedError'
+      ? 'Camera access was blocked. Click the camera icon in the address bar, choose <b>Allow</b> and click <b>Find cameras</b> again.'
+      : 'Could not list cameras: ' + (e && e.message || e);
+    return [];
+  }
 }
 async function start() {
   const id = document.getElementById('cam').value;
@@ -342,6 +361,8 @@ function drawList() {
   document.getElementById('auto').innerHTML = auto.map(i => `<li class="${set.has(i) ? 'done' : ''}"><span>${set.has(i) ? '✓ ' : ''}${t[i][1]}</span><span>${i <= 19 ? 'Level ' + i : ''}</span></li>`).join('');
 }
 document.getElementById('start').onclick = start;
+document.getElementById('find').onclick = () => listCams(true);
+navigator.mediaDevices && navigator.mediaDevices.addEventListener('devicechange', () => listCams());
 document.getElementById('stop').onclick = stop;
 document.getElementById('file').onchange = async e => {
   const f = e.target.files[0]; if (!f) return;
