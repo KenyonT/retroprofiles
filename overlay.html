@@ -147,7 +147,8 @@ function describe(key) {
 
 // ---------- chime ----------
 // Bronze, silver and gold share one short chime. The platinum is a choir "aah" on C add9 whose
-// voices enter low to high in a quick strum before the chord rings out.
+// voices enter low to high in a quick strum, going from crunchy "8-bit" to "16-bit" to clean
+// as it lands, before the chord rings out.
 // playChime() takes any AudioContext, so an OfflineAudioContext can render it to a file.
 function playChime(ctx, tier, t0, out = ctx.destination) {
   const env = (g, at, peak, len, attack = .02) => {
@@ -177,11 +178,29 @@ function playChime(ctx, tier, t0, out = ctx.destination) {
   voice.gain.setValueAtTime(1, start + .45);
   voice.gain.exponentialRampToValueAtTime(.0001, end);
   // vowel "ah" formants, with a little extra air on top for brightness
+  const sung = ctx.createGain();
   [[800, 5, 1], [1150, 7, .6], [2900, 8, .4], [4200, 6, .12]].forEach(([f, q, level]) => {
     const bp = ctx.createBiquadFilter(), g = ctx.createGain();
     bp.type = 'bandpass'; bp.frequency.value = f; bp.Q.value = q; g.gain.value = level;
-    voice.connect(bp).connect(g).connect(out);
+    voice.connect(bp).connect(g).connect(sung);
   });
+  // "8 → 16 → 32 bit" sweep: the choir starts heavily quantized, gets finer, then turns clean.
+  const crush = levels => {
+    const ws = ctx.createWaveShaper(), curve = new Float32Array(4096);
+    for (let i = 0; i < curve.length; i++) { const v = i / (curve.length - 1) * 2 - 1; curve[i] = Math.round(v * levels) / levels; }
+    ws.curve = curve; return ws;
+  };
+  const stage = (levels, points) => { // points: [time, gain] pairs
+    const pre = ctx.createGain(), g = ctx.createGain(), post = ctx.createGain();
+    pre.gain.value = 10; post.gain.value = 1 / 10; // the choir is quiet as it enters: scale it up to span the steps
+    g.gain.value = points[0][1];
+    points.forEach(([at, v]) => g.gain.linearRampToValueAtTime(v, start + at));
+    if (levels) sung.connect(pre).connect(crush(levels)).connect(post).connect(g).connect(out);
+    else sung.connect(g).connect(out);
+  };
+  stage(5, [[0, 1], [.12, 1], [.2, 0]]);              // 8-bit: a few coarse steps
+  stage(14, [[0, 0], [.12, 0], [.2, 1], [.3, 1], [.4, 0]]); // 16-bit: finer steps
+  stage(0, [[0, 0], [.3, 0], [.42, 1]]);              // 32-bit: clean choir
   const vib = ctx.createOscillator(), vibDepth = ctx.createGain();
   vib.frequency.value = 5.2; vibDepth.gain.value = 8; vib.connect(vibDepth); vib.start(start); vib.stop(end + .05);
   // [frequency, entry delay]: C3 G3 C4 G4 D5 E5 G5 C6
