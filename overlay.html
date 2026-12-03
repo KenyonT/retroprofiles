@@ -47,7 +47,7 @@
   .pop .txt{flex:1;min-width:0;margin-left:29px}
   .pop .name{display:flex;align-items:baseline;gap:7px;font-size:28px;font-weight:400;line-height:1.15;letter-spacing:-.01em}
   .pop .name svg{flex-shrink:0;position:relative;top:1.5px} /* cup sits on the text baseline, as tall as the capitals */
-  .pop .logo{width:36px;height:36px;flex-shrink:0;margin-left:18px;opacity:.9}
+  .pop .logo{width:40px;height:40px;flex-shrink:0;margin-left:18px;opacity:.9}
   .pop .name span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .pop .sub{display:block;margin-top:4px;font-size:21px;color:#a3a3a3;line-height:1.2}
 
@@ -261,8 +261,8 @@ window.rpOverlayChime = playChime; // used to render sound previews
 // ---------- popups ----------
 const TIER = { p: 'Platinum', g: 'Gold', s: 'Silver', b: 'Bronze' };
 // Pixel trophy cups — copied from cup() in index.html so the overlay uses the site's own icons.
-// RetroProfiles trophy (same shape as assets/favicon.svg), drawn as a white outline only.
-const LOGO = `<svg class="logo" viewBox="0 0 64 64" role="img" aria-label="RetroProfiles" fill="none" stroke="#fff" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"><path d="M16 15H7v7q0 13 14 16M48 15h9v7q0 13-14 16"/><path d="M15 10h34l-3 18Q43 40 35 42v8h9l3 5H17l3-5h9v-8Q21 40 18 28Z"/></svg>`;
+// RetroProfiles mark: a minimal "R" in a rounded square, white strokes only.
+const LOGO = `<svg class="logo" viewBox="0 0 64 64" role="img" aria-label="RetroProfiles" fill="none" stroke="#fff" stroke-linejoin="round" stroke-linecap="round"><rect x="4" y="4" width="56" height="56" rx="14" stroke-width="3.5"/><path d="M25 46V18h9a7.5 7.5 0 0 1 0 15h-9M33.5 33l8.5 13" stroke-width="4.5"/></svg>`;
 function cup(k, size = 24) {
   const base=["................","...XXXXXXXXXX...",".XXXHHLLLLLMXXX.","X..XHLLLLLLMX..X","X..XHLLLLLLMX..X","X..XHLLLLLLMX..X",".X.XHLLLLLLMX.X.","..XXXHLLLLMXXX..","....XXHLLMXX....","......XLMX......","......XLMX......",".....XHLLMX.....","....XXXXXXXX....","....XHLLLLMX....","....XXXXXXXX....","................"];
   const plat=["..............S.","...XXXXXXXXXX...",".XXXHHLLLLLMXXX.","X..XHLLWGLLMX..X","X..XHLWGGGLMX..X","X..XHLLGGLLMX..X",".X.XHLLLLLLMX.X.","..XXXHLLLLMXXX..","....XXHLLMXX....","......XLMX......","......XLMX......",".S...XHLLMX.....","SSS.XXXXXXXX....",".S..XHLLLLMX..S.","....XXXXXXXX.SSS","..............S."];
