@@ -146,8 +146,9 @@ function describe(key) {
 }
 
 // ---------- chime ----------
-// Bronze, silver and gold share one short chime. The platinum is a ~2 s choir with a retro synth
-// pad and bass on C major that goes from crunchy "8-bit" to "16-bit" to clean.
+// Bronze, silver and gold share one short chime. The platinum is a ~2 s choir on C major with a
+// little 8-bit beat on top (rising pings, soft kick, hi-hat) and a plucked bass; the whole mix goes
+// from crunchy "8-bit" to "16-bit" to clean.
 // playChime() takes any AudioContext, so an OfflineAudioContext can render it to a file.
 function playChime(ctx, tier, t0, out = ctx.destination) {
   const env = (g, at, peak, len, attack = .02) => {
@@ -169,11 +170,11 @@ function playChime(ctx, tier, t0, out = ctx.destination) {
     });
     return;
   }
-  // ~2 s: the original choir "aah" on C major plus a retro synth pad and a soft bass on the same
-  // chord. The whole mix starts crunchy "8-bit", gets finer "16-bit", then lands clean "32-bit".
+  // ~2 s: the original choir "aah" on C major with a little 8-bit beat and a plucked bass on top.
+  // The whole mix starts crunchy "8-bit", gets finer "16-bit", then lands clean "32-bit".
   const start = t0, end = start + 2.45;
   const mix = ctx.createGain();
-  mix.gain.value = .78;
+  mix.gain.value = 1.25;
   // --- choir ---
   const voice = ctx.createGain();
   voice.gain.value = .0001;
@@ -197,27 +198,35 @@ function playChime(ctx, tier, t0, out = ctx.destination) {
       o.connect(g).connect(voice); o.start(start); o.stop(end + .05);
     });
   });
-  // --- retro synth pad (pulse waves through a low-pass) and soft bass, same chord ---
-  const pad = ctx.createGain(), padTone = ctx.createBiquadFilter();
-  padTone.type = 'lowpass'; padTone.frequency.value = 2200; padTone.Q.value = .7;
-  pad.gain.value = .0001;
-  pad.gain.setValueAtTime(.0001, start);
-  pad.gain.exponentialRampToValueAtTime(.05, start + .06);
-  pad.gain.setValueAtTime(.05, start + 1.35);
-  pad.gain.exponentialRampToValueAtTime(.0001, end);
-  pad.connect(padTone).connect(mix);
-  [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
-    const o = ctx.createOscillator();
-    o.type = 'square'; o.frequency.value = f; o.detune.value = i % 2 ? 4 : -4;
-    o.connect(pad); o.start(start); o.stop(end + .05);
-  });
-  const bass = ctx.createOscillator(), bassGain = ctx.createGain();
-  bass.type = 'triangle'; bass.frequency.value = 130.81;
-  bassGain.gain.value = .0001;
-  bassGain.gain.setValueAtTime(.0001, start);
-  bassGain.gain.exponentialRampToValueAtTime(.22, start + .04);
-  bassGain.gain.exponentialRampToValueAtTime(.0001, end);
-  bass.connect(bassGain).connect(mix); bass.start(start); bass.stop(end + .05);
+  // --- little 8-bit beat on top: rising pings, a soft kick and a short hi-hat ---
+  const ping = (f, at, len, peak, type = 'square') => {
+    const o = ctx.createOscillator(), g = ctx.createGain(), s0 = start + at;
+    o.type = type; o.frequency.value = f;
+    g.gain.value = .0001; g.gain.setValueAtTime(.0001, s0);
+    g.gain.exponentialRampToValueAtTime(peak, s0 + .005); g.gain.exponentialRampToValueAtTime(.0001, s0 + len);
+    o.connect(g).connect(mix); o.start(s0); o.stop(s0 + len + .05);
+  };
+  [[0, 1046.5, .1], [.16, 1318.5, .1], [.32, 1567.98, .1], [.48, 2093, .08], [1.0, 1567.98, .04], [1.2, 2093, .03]]
+    .forEach(([at, f, peak]) => ping(f, at, .42, peak));
+  const kick = (at, peak) => { // soft square-wave pitch drop
+    const o = ctx.createOscillator(), g = ctx.createGain(), s0 = start + at;
+    o.type = 'square'; o.frequency.setValueAtTime(160, s0); o.frequency.exponentialRampToValueAtTime(50, s0 + .1);
+    g.gain.value = .0001; g.gain.setValueAtTime(.0001, s0);
+    g.gain.exponentialRampToValueAtTime(peak, s0 + .004); g.gain.exponentialRampToValueAtTime(.0001, s0 + .13);
+    o.connect(g).connect(mix); o.start(s0); o.stop(s0 + .16);
+  };
+  const hat = (at, peak) => { // short, bright noise tick
+    const len = .05, buf = ctx.createBuffer(1, Math.ceil(ctx.sampleRate * len), ctx.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    const n = ctx.createBufferSource(), hp = ctx.createBiquadFilter(), g = ctx.createGain(), s0 = start + at;
+    hp.type = 'highpass'; hp.frequency.value = 6000; n.buffer = buf;
+    g.gain.value = .0001; g.gain.setValueAtTime(.0001, s0);
+    g.gain.exponentialRampToValueAtTime(peak, s0 + .002); g.gain.exponentialRampToValueAtTime(.0001, s0 + len);
+    n.connect(hp).connect(g).connect(mix); n.start(s0);
+  };
+  kick(0, .09); hat(.16, .05); hat(.32, .05); kick(.48, .08);
+  // soft plucked bass on the root
+  ping(130.81, 0, .9, .2, 'triangle');
   // --- "8 → 16 → 32 bit" sweep over the whole mix ---
   const crush = levels => {
     const ws = ctx.createWaveShaper(), curve = new Float32Array(4096);
