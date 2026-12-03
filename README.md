@@ -88,7 +88,10 @@ Por enquanto só funciona com Dragon Ball Z: Sagas. A página reconhece a tela v
 - personagem → Broly, Bardock e Velhos Amigos (Kuririn, Tenshinhan e Yamcha, guardados em `rp-detector-dbz-v1`);
 - fase 2 ou 4 concluída → Desejo Realizado (as sete Esferas do Dragão são obrigatórias nessas fases);
 - `Capsules N/5` com N ≥ 1 → Corporação Cápsula;
-- resultado depois de a história estar completa → Sala do Pêndulo.
+- **Pendulum** selecionado no menu principal, ou resultado depois de a história estar completa → Sala do Pêndulo;
+- **Two Players** selecionado e o jogador 2 entrando na tela Select Character (ou dois personagens no resultado) → Melhor em Dupla.
+
+A tela de resultados só conta se tiver o bloco de estatísticas (Enemies Defeated, Melee Ratio, Continue…), porque os menus e a lista de capítulos também são verdes. O estado dos menus (modo e cooperativo) fica em `detector-flow`, só neste navegador.
 
 Os outros troféus continuam manuais. O botão **Test with a screenshot…** testa a leitura com um print, sem câmera. Um jogo novo precisa das próprias regras: qual tela indica a conquista e como o texto vira troféu (veja o objeto `DBZ` no `detector.html`).
 
