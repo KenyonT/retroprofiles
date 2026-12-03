@@ -21,7 +21,7 @@ const dbzLevels = [
   ['Cell Games Saga','The Final Showdown','Perfect Cell'],
 ];
 
-const dbzLevelTip = (n, extra = '') => `É a fase ${n} (${dbzLevels[n-1][0]} — ${dbzLevels[n-1][1]}). Limpe as ondas de inimigos, quebre pedras e árvores com ataques de ki para achar cápsulas e Esferas do Dragão e só então siga para o fim da fase.${extra ? ' ' + extra : ''} Se morrer, a fase pode ser repetida pelo menu.`;
+const dbzLevelTip = (n, extra = '') => `É a fase ${n} (${dbzLevels[n-1][0]} — ${dbzLevels[n-1][1]}). Limpe as ondas de inimigos, quebre pedras e árvores com ataques de ki para achar cápsulas e moedas e só então siga para o fim da fase.${extra ? ' ' + extra : ''} Se morrer, a fase pode ser repetida pelo menu.`;
 
 const dbzBossTip = (n, boss, extra = '') => `O chefe ${boss} fica na fase ${n} (${dbzLevels[n-1][1]}). Entre com a vida cheia e com as cápsulas de melhoria equipadas. Desvie dos ataques fortes, puna com combos curtos e use os ataques de ki quando ele abrir a guarda.${extra ? ' ' + extra : ''}`;
 
@@ -30,10 +30,10 @@ const dbzTrophyData = [
     'Marque os outros 27 troféus conforme cumprir cada objetivo. A platina é liberada automaticamente pelo RetroProfiles.'],
   ['b','The Arrival','A Chegada','Defeat Raditz in The Arrival.','Derrote Raditz em The Arrival.','boss-raditz',['STORY'],dbzBossTip(1,'Raditz')],
   ['b','The Mighty Nappa','O Poderoso Nappa','Defeat Nappa in The Mighty Nappa.','Derrote Nappa em The Mighty Nappa.','boss-nappa',['STORY'],
-    dbzBossTip(2,'Nappa','Segundo os detonados, a missão desta fase também pede encontrar as sete Esferas do Dragão antes da luta.')],
+    dbzBossTip(2,'Nappa','Você joga com Gohan, e a missão pede encontrar as sete Esferas do Dragão antes da luta. Os locais estão no troféu Wish Granted.')],
   ['s','Saiyan’s Duel','Duelo Saiyajin','Defeat Vegeta in Saiyan’s Duel.','Derrote Vegeta em Saiyan’s Duel.','boss-vegeta',['STORY'],
     dbzBossTip(3,'Vegeta','A fase é só a luta contra ele, então chegue com as melhorias das fases anteriores.')],
-  ['b','Journey to Namek','Viagem a Namekusei','Complete Journey to Namek.','Conclua Journey to Namek.','planet-namek',['STORY'],dbzLevelTip(4)],
+  ['b','Journey to Namek','Viagem a Namekusei','Complete Journey to Namek.','Conclua Journey to Namek.','planet-namek',['STORY'],dbzLevelTip(4,' Você joga com Vegeta, e a missão pede encontrar as sete Esferas do Dragão de Namekusei. Os locais estão no troféu Wish Granted.')],
   ['b','Captain Ginyu','Capitão Ginyu','Defeat Captain Ginyu.','Derrote o Capitão Ginyu.','boss-ginyu',['STORY'],
     dbzBossTip(5,'Captain Ginyu','Detonados apontam esta como uma das lutas mais fáceis do jogo.')],
   ['b','Body Swap','Troca de Corpos','Defeat Ginyu in Goku’s body in Goku isn’t Goku?.','Derrote Ginyu no corpo do Goku em Goku isn’t Goku?.','boss-ginyu-goku',['STORY'],dbzBossTip(6,'Ginyu (no corpo do Goku)')],
@@ -65,7 +65,7 @@ const dbzTrophyData = [
   ['b','Better Together','Melhor em Dupla','Finish a level in two-player co-op.','Termine uma fase em cooperativo para dois jogadores.','coop',['MULTIPLAYER ONLY'],
     'Conecte um segundo controle e chame um amigo. O cooperativo funciona nas fases da história: termine uma fase inteira com os dois jogadores.'],
   ['s','Wish Granted','Desejo Realizado','Find all seven Dragon Balls in a level.','Encontre as sete Esferas do Dragão numa fase.','dragon-balls',['COLLECTABLE'],
-    'As Esferas do Dragão ficam escondidas em pedras, plantas e árvores destrutíveis. Em The Mighty Nappa a própria missão pede as sete, então é a fase mais garantida para este troféu.'],
+    'Só duas fases têm Esferas do Dragão, sete em cada (14 no total): The Mighty Nappa (fase 2, com Gohan) e Journey to Namek (fase 4, com Vegeta). Juntar as sete é obrigatório para concluir essas fases, então nenhuma esfera é perdível e o troféu vem ao terminar a fase 2.<br><br><b>The Mighty Nappa:</b> 1) debaixo de pedras numa plataforma elevada; 2) na plataforma à direita do caminho; 3) escondida nos arbustos à esquerda; 4) numa plataforma elevada à esquerda; 5) na plataforma à direita da quarta esfera; 6) no centro da última área de combate contra os Saibamen; 7) na plataforma à esquerda, depois dos Saibamen maiores.<br><br><b>Journey to Namek:</b> 1) debaixo de pedras perto da parede, no início; 2) debaixo de pedras numa bifurcação; 3) no caminho principal, perto de uma Senzu; 4) numa pequena plataforma perto de uma casa namekuseijin; 5) debaixo de pedras perto do Dende; 6) à direita, depois de subir as escadas de pedra; 7) atrás de uma casa namekuseijin destrutível.'],
   ['b','Capsule Corp.','Corporação Cápsula','Collect an upgrade capsule.','Pegue uma cápsula de melhoria.','capsule',['COLLECTABLE'],
     'Inimigos e cenário destruído soltam cápsulas e moedas. Pegue qualquer cápsula de melhoria e equipe no menu do personagem.'],
   ['g','Full Power','Poder Total','Fully upgrade a character.','Melhore um personagem ao máximo.','power-up',['GRIND'],
@@ -154,7 +154,7 @@ const dbzTrophyGroups = ['STORY','UNLOCKABLE','COLLECTABLE','MULTIPLAYER ONLY','
 
 const dbzRoadmap = [
   ['Story Mode: All 19 Levels',
-    'Jogue as 19 fases em ordem, da chegada de Raditz até o Cell Perfeito. Quebre o cenário com ataques de ki para juntar cápsulas, moedas e Esferas do Dragão, e equipe as melhorias entre as fases. Em The Mighty Nappa, encontre as sete Esferas para o troféu Wish Granted.',
+    'Jogue as 19 fases em ordem, da chegada de Raditz até o Cell Perfeito. Quebre o cenário com ataques de ki para juntar cápsulas e moedas, e equipe as melhorias entre as fases. As Esferas do Dragão só aparecem em The Mighty Nappa e Journey to Namek, e as sete de cada fase são obrigatórias: Wish Granted vem junto com a fase 2.',
     [26,1,25,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]],
   ['Pendulum Room: Hidden Characters',
     'O final libera a Sala do Pêndulo e os personagens secretos. Repita fases com Broly, Bardock, Kuririn, Tenshinhan e Yamcha.',
@@ -240,7 +240,7 @@ function dbzGuideContent(earned) {
       <thead><tr><th scope="col">#</th><th scope="col">Saga</th><th scope="col">Level</th><th scope="col">Boss</th></tr></thead>
       <tbody>${dbzLevels.map(([saga,name,boss],i) => `<tr><th scope="row">${i+1}</th><td>${esc(saga)}</td><td>${esc(name)}</td><td>${esc(boss||'—')}</td></tr>`).join('')}</tbody>
     </table></div>
-    <div class="guide-intro"><p>Pedras, plantas e árvores podem ser destruídas com ataques de ki e escondem cápsulas, moedas e Esferas do Dragão. Explore cada área antes de seguir: as melhorias deixam as lutas contra chefes bem mais fáceis.</p></div>
+    <div class="guide-intro"><p>Pedras, plantas e árvores podem ser destruídas com ataques de ki e escondem cápsulas e moedas. As Esferas do Dragão só aparecem nas fases 2 e 4. Explore cada área antes de seguir: as melhorias deixam as lutas contra chefes bem mais fáceis.</p></div>
   </section>`;
 }
 
