@@ -102,6 +102,14 @@ service cloud.firestore {
     match /users/{uid} {
       allow read, write: if request.auth != null && request.auth.uid == uid;
     }
+    // Overlay do OBS: quem tem o link lê; só o dono grava ou apaga.
+    match /overlays/{key} {
+      allow get: if true;
+      allow create: if request.auth != null && request.resource.data.owner == request.auth.uid;
+      allow update: if request.auth != null && resource.data.owner == request.auth.uid
+                    && request.resource.data.owner == request.auth.uid;
+      allow delete: if request.auth != null && resource.data.owner == request.auth.uid;
+    }
   }
 }
 ```
@@ -112,9 +120,13 @@ service cloud.firestore {
 
 O arquivo `overlay.html` mostra um popup por cima do jogo sempre que você marca um troféu no RetroProfiles. Ele foi pensado para consoles jogados por placa de captura: você marca o troféu no celular ou no PC e o popup aparece na transmissão ou na gravação.
 
-1. No site, entre na conta e abra **Stream Overlay** no menu do perfil. Escolha posição, tamanho, duração, idioma e som e copie o endereço.
-2. No OBS, adicione uma fonte **Navegador** de 1920×1080 com esse endereço.
-3. Clique com o botão direito na fonte → **Interagir** e entre com a mesma conta (só na primeira vez). Se o login com Google não abrir dentro do OBS, use e-mail e senha.
-4. O botão **Send test pop-up** do site manda um popup de teste para conferir a configuração.
+1. No site, entre na conta e abra **Stream Overlay** no menu do perfil. Escolha posição, tamanho, duração e som e copie o seu link pessoal (`overlay.html?key=…`).
+2. No OBS, adicione uma fonte **Navegador** de 1920×1080 com esse link, acima da fonte da placa de captura. Não é preciso fazer login no OBS. O Google bloqueia login dentro de navegadores embutidos como o do OBS, e por isso o overlay usa o link.
+3. O botão **Send test pop-up** do site manda um popup de teste para conferir a configuração.
+4. Quem tem o link vê os popups. **New link** cria uma chave nova e desativa a antiga.
 
-O overlay não guarda progresso próprio. Ele acompanha em tempo real o documento `users/{uid}` que o `account-sync.js` já sincroniza e mostra os troféus que aparecem como novos em `rp-unlock-times-v1`. O popup segue as medidas de uma notificação de troféu do PS5, tiradas de uma captura em 1080p: card escuro de 667×112 px, a 30 px do topo e 18 px da direita. À esquerda fica a arte do troféu, no mesmo formato dos ícones do site. Ao lado aparecem o trofeuzinho pixelado do site, na cor da categoria, o nome do troféu e, embaixo, “Trophy earned!”. Aparece um por vez, por 5 segundos. A platina aparece depois do troféu que completou a lista. O teste usa a chave `rp-overlay-test-v1`. Parâmetros de URL: `pos` (`tr` por padrão, ou `br`, `bl`, `tl`, `tc`, `bc`), `scale`, `ms` e `sound=0`. Os textos do popup ficam sempre em inglês. `overlay.html?demo=1` mostra três popups de exemplo sem precisar de conta. As artes e os nomes dos troféus vêm dos mesmos arquivos de jogo do site. Um jogo novo entra no overlay quando é adicionado à lista `modules` dentro de `overlay.html`.
+Enquanto não estiver pronto, o overlay mostra uma faixa no canto inferior esquerdo dizendo o que falta, por exemplo a regra `overlays` do Firestore (veja a configuração do Firebase acima).
+
+Com o link, o `account-sync.js` copia para `overlays/{key}` só o que o overlay precisa: as datas de conquista, a marca do popup de teste e o dono do link. Ele refaz essa cópia a cada sincronização. Sem `key`, o overlay ainda aceita login direto com e-mail e senha.
+
+O overlay não guarda progresso próprio. Ele mostra os troféus que aparecem como novos em `rp-unlock-times-v1`. O popup segue as medidas de uma notificação de troféu do PS5, tiradas de uma captura em 1080p: card escuro de 667×112 px, a 30 px do topo e 18 px da direita. À esquerda fica a arte do troféu, no mesmo formato dos ícones do site. Ao lado aparecem o trofeuzinho pixelado do site, na cor da categoria, o nome do troféu e, embaixo, “Trophy earned!”. Aparece um por vez, por 5 segundos. A platina aparece depois do troféu que completou a lista. O teste usa a chave `rp-overlay-test-v1`. Parâmetros de URL: `pos` (`tr` por padrão, ou `br`, `bl`, `tl`, `tc`, `bc`), `scale`, `ms` e `sound=0`. Os textos do popup ficam sempre em inglês. `overlay.html?demo=1` mostra três popups de exemplo sem precisar de conta. As artes e os nomes dos troféus vêm dos mesmos arquivos de jogo do site. Um jogo novo entra no overlay quando é adicionado à lista `modules` dentro de `overlay.html`.
