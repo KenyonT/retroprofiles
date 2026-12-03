@@ -103,7 +103,7 @@ const plaTrophyRoute = 'data-page="pla-trophies"';
 
 function plaTrophyBadge(i) {
   const {art} = plaTrophyRecords[i];
-  return `<span class="sh4-trophy-art pla-trophy-art" data-art="${art}"><img src="assets/pla-trophy-art/${art}.svg" alt="" loading="lazy"></span>`;
+  return `<span class="sh4-trophy-art pla-trophy-art" data-art="${art}"><img src="assets/pla-trophy-art/${art}.webp" alt="" loading="lazy"></span>`;
 }
 
 const plaTrophyListText = {
