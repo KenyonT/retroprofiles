@@ -146,8 +146,8 @@ function describe(key) {
 }
 
 // ---------- chime ----------
-// Bronze, silver and gold share one short chime. The platinum is an 8-bit intro (square-wave
-// arpeggio with chiptune drum hits) that opens into a choir "aah" on the final chord.
+// Bronze, silver and gold share one short chime. The platinum is a soft 8-bit "plim" intro
+// (three square-wave pings and a high sparkle) that opens into a choir "aah" on the final chord.
 // playChime() takes any AudioContext, so an OfflineAudioContext can render it to a file.
 function playChime(ctx, tier, t0, out = ctx.destination) {
   const env = (g, at, peak, len, attack = .02) => {
@@ -169,23 +169,11 @@ function playChime(ctx, tier, t0, out = ctx.destination) {
     });
     return;
   }
-  // --- 8-bit intro ---
-  const kick = at => { // square-wave pitch drop, like an NES kick
-    const o = ctx.createOscillator(), g = ctx.createGain(), s = t0 + at;
-    o.type = 'square'; o.frequency.setValueAtTime(180, s); o.frequency.exponentialRampToValueAtTime(45, s + .12);
-    env(g, s, .15, .14, .003); o.connect(g).connect(out); o.start(s); o.stop(s + .16);
-  };
-  const snare = at => { // short noise burst
-    const len = .09, buf = ctx.createBuffer(1, Math.ceil(ctx.sampleRate * len), ctx.sampleRate), d = buf.getChannelData(0);
-    let v = 0; for (let i = 0; i < d.length; i++) { if (i % 4 === 0) v = Math.random() * 2 - 1; d[i] = v; } // sample-and-hold = crunchy 8-bit noise
-    const n = ctx.createBufferSource(), g = ctx.createGain(), s = t0 + at;
-    n.buffer = buf; env(g, s, .09, len, .002); n.connect(g).connect(out); n.start(s);
-  };
-  kick(0); snare(.14); kick(.28);
-  [[0, 523.25], [.07, 659.25], [.14, 783.99], [.21, 1046.5]].forEach(([at, f]) => tone('square', f, at, .11, .06));
-  tone('square', 1046.5, .28, .2, .05); tone('square', 1567.98, .28, .2, .035);
+  // --- 8-bit "plim" intro: three soft square-wave pings, then a high sparkle as the choir comes in ---
+  [[0, 1046.5], [.16, 1318.5], [.32, 1567.98]].forEach(([at, f]) => tone('square', f, at, .4, .11));
+  tone('square', 2093, .5, .7, .06);
   // --- choir "aah" on C major ---
-  const start = t0 + .3, end = start + 2.1;
+  const start = t0 + .48, end = start + 2.1;
   const voice = ctx.createGain();
   voice.gain.value = .0001;
   voice.gain.setValueAtTime(.0001, start);
