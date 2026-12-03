@@ -78,4 +78,6 @@ Roadmap em quatro etapas para o RPG de ação de Game Boy Advance (Webfoot Techn
 
 **Pokémon Legends: Arceus.** Os 33 ícones WebP de `assets/pla-trophy-art` são ilustrações originais para o RetroProfiles, com guache, tinta e textura de caderno de campo. Os Pokémon, os itens e as paisagens de Hisui seguem referências do [site oficial de Pokémon Legends: Arceus](https://legends.arceus.pokemon.com/en-us/pokemon/). A capa `assets/covers/pokemon-legends-arceus-cover.webp` foi fornecida pelo usuário.
 
+**Mega Man X (Super Nintendo).** Entrada de catálogo da versão original. A [capa norte-americana](https://gamesdb.launchbox-app.com/games/images/138-mega-man-x) é da Capcom.
+
 Os jogos e personagens pertencem aos seus respectivos donos (Nintendo, Konami, Atari, 2K Games, Game Freak e outros). O RetroProfiles é um projeto de fã sem fins comerciais.

@@ -258,7 +258,7 @@ const ootTrophyOrder=[
 let state=loadOotProfile();
 let done=new Set((state.done||[]).filter(i=>Number.isInteger(i)&&i>0&&i<T.length));
 // The current page lives in the URL hash so reloads and the back button keep it.
-const routedPages=new Set(['home','games','profile','forums','leaderboard','guide-catalog','trophies','guides','gameleader','gameclub','gameforum','sh4-guide','sh4-trophies','ootr-guide','ootr-trophies','alttp-guide','alttp-trophies','dkc-guide','dkc-trophies','gr-guide','gr-trophies','dbz-guide','dbz-trophies','sh1-guide','sh1-trophies','pfr-guide','pfr-trophies','dbf-guide','dbf-trophies','dbb-guide','dbb-trophies','pla-guide','pla-trophies']);
+const routedPages=new Set(['home','games','profile','forums','leaderboard','guide-catalog','trophies','guides','gameleader','gameclub','gameforum','sh4-guide','sh4-trophies','ootr-guide','ootr-trophies','alttp-guide','alttp-trophies','dkc-guide','dkc-trophies','gr-guide','gr-trophies','dbz-guide','dbz-trophies','sh1-guide','sh1-trophies','pfr-guide','pfr-trophies','dbf-guide','dbf-trophies','dbb-guide','dbb-trophies','pla-guide','pla-trophies','mega-man-x']);
 function isRoutedPage(name){return routedPages.has(name)||/^tag=[^:]+:.+/.test(name)}
 function currentHashPage(){try{return decodeURIComponent(location.hash.slice(1))}catch{return ''}}
 function pageFromHash(){const hash=currentHashPage();return isRoutedPage(hash)?hash:'home'}
@@ -460,8 +460,12 @@ function guideSidebar(side){return `<div class="guide-side">${side}<div class="g
 function applyGuideOptions(){document.querySelectorAll('[data-guide-earned]').forEach(el=>el.classList.toggle('guide-hidden',guideHide&&el.dataset.guideEarned==='true'));document.querySelectorAll('.guide-checklist').forEach(el=>el.classList.toggle('guide-hidden',!guideShowChecks))}
 function bindGuide(){ updateHeartCounts(); $('guideHide').onchange=e=>{guideHide=e.target.checked;applyGuideOptions()};$('guideChecks').onchange=e=>{guideShowChecks=e.target.checked;applyGuideOptions()};$('guideRefresh').onclick=()=>{state=loadOotProfile();done=new Set((state.done||[]).filter(i=>Number.isInteger(i)&&i>0&&i<T.length));render()};document.querySelectorAll('[data-guide-check]').forEach(el=>el.onchange=()=>{state.guideChecks=state.guideChecks||{};state.guideChecks[el.dataset.guideCheck]=el.checked;save();updateHeartCounts()});document.querySelectorAll('a[href^="#guide-"]').forEach(a=>a.onclick=e=>{e.preventDefault();const target=document.getElementById(a.getAttribute('href').slice(1));if(target){target.scrollIntoView({behavior:'smooth',block:'start'});document.querySelectorAll('.guide-index a').forEach(x=>x.classList.toggle('active',x.getAttribute('href')===a.getAttribute('href')))}});applyGuideOptions()}
 
-const gameSidebarCovers = {};
+const gameSidebarCovers = {mmx:"assets/covers/mega-man-x-cover.webp"};
 const gameSidebarInfo = {
+  mmx:{
+    title:'Mega Man X',platform:'SNES',
+    metadata:[['Developer','Capcom'],['Publisher','Capcom'],['Genre','Action platformer'],['Platform','Super Nintendo'],['Release','1993 (JP) · 1994 (NA)'],['Players','Single player']]
+  },
   oot:{
     title:'The Legend of Zelda: Ocarina of Time',platform:'N64',
     guideAction:'data-page="guides"',metadata:[['Developer','Nintendo EAD'],['Publisher','Nintendo'],['Genre','Action-adventure'],['Platform','Nintendo 64'],['Release','1998'],['Players','Single player']]
@@ -537,7 +541,7 @@ function metaTagLinks(label,value){
   return metaTagLink(label,value);
 }
 function tagGames(){
-  return [['oot',T,'data-page="trophies"'],['alttp',alttp.trophies,alttpTrophyRoute],['ootr',ootRemake.trophies,ootrTrophyRoute],['sh4',silentHill4.trophies,sh4TrophyRoute],['dkc',donkeyKongCountry.trophies,dkcTrophyRoute],['gr',ghostRider.trophies,grTrophyRoute],['dbz',dbzSagas.trophies,dbzTrophyRoute],['sh1',silentHill1.trophies,sh1TrophyRoute],['pfr',pokemonFireRed.trophies,pfrTrophyRoute],['dbf',dbzBuusFury.trophies,dbfTrophyRoute],['dbb',dbzBudokai.trophies,dbbTrophyRoute],['pla',pokemonLegendsArceus.trophies,plaTrophyRoute]]
+  return [['oot',T,'data-page="trophies"'],['alttp',alttp.trophies,alttpTrophyRoute],['ootr',ootRemake.trophies,ootrTrophyRoute],['sh4',silentHill4.trophies,sh4TrophyRoute],['dkc',donkeyKongCountry.trophies,dkcTrophyRoute],['gr',ghostRider.trophies,grTrophyRoute],['dbz',dbzSagas.trophies,dbzTrophyRoute],['sh1',silentHill1.trophies,sh1TrophyRoute],['pfr',pokemonFireRed.trophies,pfrTrophyRoute],['dbf',dbzBuusFury.trophies,dbfTrophyRoute],['dbb',dbzBudokai.trophies,dbbTrophyRoute],['pla',pokemonLegendsArceus.trophies,plaTrophyRoute],['mmx',null,'href="#mega-man-x" data-page="mega-man-x"']]
     .map(([id,trophies,action])=>({id,trophies,action,info:gameSidebarInfo[id],cover:gameSidebarCovers[id]}));
 }
 function renderTagPage(main){
@@ -545,10 +549,39 @@ function renderTagPage(main){
   const all=tagGames();
   const games=all.filter(g=>g.info.metadata.some(([l,v])=>l===label&&metaTagValues(l,v).includes(value)));
   const others=[...new Set(all.flatMap(g=>g.info.metadata.filter(([l])=>l===label).flatMap(([l,v])=>metaTagValues(l,v))))].filter(v=>v!==value).sort();
-  const rows=games.map(g=>`<div class="entry"><div class="cover tag-cover">${g.cover?`<img src="${g.cover}" alt="">`:''}</div><div class="entrytext"><a ${g.action}>${esc(g.info.title)}</a><br><span class="platform">${esc(g.info.platform)}</span><div class="tag-game-meta">${g.info.metadata.filter(([l])=>l!==label&&l!=='Platform').map(([l,v])=>`<span><small>${esc(l)}</small> ${metaTagLinks(l,v)}</span>`).join('')}</div></div>${guideTrophySummary(g.trophies)}</div>`).join('');
+  const rows=games.map(g=>`<div class="entry"><div class="cover tag-cover">${g.cover?`<img src="${g.cover}" alt="">`:''}</div><div class="entrytext"><a ${g.action}>${esc(g.info.title)}</a><br><span class="platform">${esc(g.info.platform)}</span><div class="tag-game-meta">${g.info.metadata.filter(([l])=>l!==label&&l!=='Platform').map(([l,v])=>`<span><small>${esc(l)}</small> ${metaTagLinks(l,v)}</span>`).join('')}</div></div>${g.trophies?guideTrophySummary(g.trophies):''}</div>`).join('');
   main.innerHTML=panel(`${esc(label||'Games')}: ${esc(value||'')}`,
     `<div class="sub">${games.length} ${games.length===1?'game':'games'} · <a data-page="games" href="#games">All games</a></div>${rows||'<div class="empty">No games found for this tag.</div>'}${others.length?`<div class="tag-others"><b>Other ${esc(label.toLowerCase())} tags</b> ${others.map(v=>metaTagLink(label,v)).join('')}</div>`:''}`);
 }
+function megaManXListEntry(){
+  const {title,platform}=gameSidebarInfo.mmx;
+  return `<div class="entry">
+    <div class="cover tag-cover"><img src="${gameSidebarCovers.mmx}" alt="" loading="lazy"></div>
+    <div class="entrytext"><a href="#mega-man-x" data-page="mega-man-x">${title}</a><br><span class="platform">${platform}</span></div>
+  </div>`;
+}
+
+function renderMegaManX(main){
+  const {title,platform,metadata}=gameSidebarInfo.mmx;
+  main.innerHTML=`<div class="gamebar"><div class="crumb"><a href="#games" data-page="games">Games</a> ❯ ${title}</div></div>
+    <div class="gamegrid">
+      <section class="guidebox">
+        <h1 class="heading">${title}</h1>
+        <div class="guide-intro" lang="pt-BR">
+          <p>Na estreia da série X, enfrente oito Mavericks e use as armas conquistadas de cada chefe para abrir caminho até Sigma.</p>
+          <p>Versão original para Super Nintendo.</p>
+        </div>
+      </section>
+      <aside class="side game-sidebar" aria-label="Game information">
+        <section class="game-side-box">
+          <div class="game-side-cover"><img src="${gameSidebarCovers.mmx}" alt="Mega Man X North American Super Nintendo box art"></div>
+          <div class="game-side-totals"><span class="platform">${platform}</span></div>
+          <dl class="game-side-metadata">${metadata.map(([label,value])=>`<div><dt>${label}</dt><dd>${metaTagLinks(label,value)}</dd></div>`).join('')}</dl>
+        </section>
+      </aside>
+    </div>`;
+}
+
 function gameSidebar(id, earned, trophies){
   const game = gameSidebarInfo[id];
   const coverSrc = gameSidebarCovers[id];
@@ -629,7 +662,7 @@ function render(){
   const dbfView=page==='dbf-guide'||page==='dbf-trophies';
   const dbbView=page==='dbb-guide'||page==='dbb-trophies';
   const plaView=page==='pla-guide'||page==='pla-trophies';
-  const gameView=sh4View||ootrView||alttpView||dkcView||grView||dbzView||sh1View||pfrView||dbfView||dbbView||plaView||['trophies','guides','gameleader','gameclub','gameforum'].includes(page);
+  const gameView=page==='mega-man-x'||sh4View||ootrView||alttpView||dkcView||grView||dbzView||sh1View||pfrView||dbfView||dbbView||plaView||['trophies','guides','gameleader','gameclub','gameforum'].includes(page);
   document.body.classList.toggle('sh4-view',sh4View);
   document.body.classList.toggle('ootr-view',ootrView);
   document.body.classList.toggle('alttp-view',alttpView);
@@ -643,8 +676,9 @@ function render(){
   document.body.classList.toggle('pla-view',plaView);
   document.body.classList.toggle('gameview', gameView);
   document.body.classList.toggle('guide-catalog-view',page==='guide-catalog');
-  renderStats(gameView);
-  document.querySelectorAll('.navlink').forEach(a=>a.classList.toggle('active', a.dataset.page===(page==='guides'||page==='sh4-guide'||page==='ootr-guide'||page==='alttp-guide'||page==='dkc-guide'||page==='gr-guide'||page==='dbz-guide'||page==='sh1-guide'||page==='pfr-guide'||page==='dbf-guide'||page==='dbb-guide'||page==='pla-guide'?'guide-catalog':page==='sh4-trophies'||page==='ootr-trophies'||page==='alttp-trophies'||page==='dkc-trophies'||page==='gr-trophies'||page==='dbz-trophies'||page==='sh1-trophies'||page==='pfr-trophies'||page==='dbf-trophies'||page==='dbb-trophies'||page==='pla-trophies'?'trophies':page.startsWith('tag=')?'games':page)));
+  if(page==='mega-man-x') $('stats').innerHTML='';
+  else renderStats(gameView);
+  document.querySelectorAll('.navlink').forEach(a=>a.classList.toggle('active', a.dataset.page===(page==='guides'||page==='sh4-guide'||page==='ootr-guide'||page==='alttp-guide'||page==='dkc-guide'||page==='gr-guide'||page==='dbz-guide'||page==='sh1-guide'||page==='pfr-guide'||page==='dbf-guide'||page==='dbb-guide'||page==='pla-guide'?'guide-catalog':page==='sh4-trophies'||page==='ootr-trophies'||page==='alttp-trophies'||page==='dkc-trophies'||page==='gr-trophies'||page==='dbz-trophies'||page==='sh1-trophies'||page==='pfr-trophies'||page==='dbf-trophies'||page==='dbb-trophies'||page==='pla-trophies'?'trophies':page==='mega-man-x'||page.startsWith('tag=')?'games':page)));
   const main=$('main');
   if(page==='home') renderHome(main);
   else if(page==='guide-catalog') renderGuideCatalog(main);
@@ -659,6 +693,7 @@ function render(){
   else if(dbfView) renderDbzBuusFury(main);
   else if(dbbView) renderDbzBudokai(main);
   else if(plaView) renderPokemonLegendsArceus(main);
+  else if(page==='mega-man-x') renderMegaManX(main);
   else if(page==='games') main.innerHTML=panel('Games',gameEntry());
   else if(page==='profile') main.innerHTML=panel(esc(state.name),`<div class="sub">${medals(true)} · ${done.size}/${T.length} trophies · ${points()} points${progress()}</div>${gameEntry()}`);
   else if(page==='forums'||page==='leaderboard') main.innerHTML=panel(page==='forums'?'Forums':'Leaderboard','<div class="empty">Em desenvolvimento. Esta versão funciona localmente e não possui comunidade ou ranking global.</div>');
@@ -672,7 +707,7 @@ document.addEventListener('click',e=>{
     e.preventDefault();
     page=a.dataset.page;
     render();
-    if(['guide-catalog','guides','sh4-guide','sh4-trophies','ootr-guide','ootr-trophies','alttp-guide','alttp-trophies','dkc-guide','dkc-trophies','gr-guide','gr-trophies','dbz-guide','dbz-trophies','sh1-guide','sh1-trophies','pfr-guide','pfr-trophies','dbf-guide','dbf-trophies','dbb-guide','dbb-trophies','pla-guide','pla-trophies'].includes(page)||page.startsWith('tag=')) window.scrollTo(0,0);
+    if(['guide-catalog','guides','sh4-guide','sh4-trophies','ootr-guide','ootr-trophies','alttp-guide','alttp-trophies','dkc-guide','dkc-trophies','gr-guide','gr-trophies','dbz-guide','dbz-trophies','sh1-guide','sh1-trophies','pfr-guide','pfr-trophies','dbf-guide','dbf-trophies','dbb-guide','dbb-trophies','pla-guide','pla-trophies','mega-man-x'].includes(page)||page.startsWith('tag=')) window.scrollTo(0,0);
     return;
   }
   if(a.dataset.sh4I!==undefined){toggleSh4Trophy(a);return;}
@@ -697,13 +732,13 @@ render=function(){
   oldRender();
   if(page!=='home'&&page!=='games'&&page!=='profile')return;
   const target=$('main').querySelector('.panel');
-  if(target)target.insertAdjacentHTML('beforeend',alttpListEntry()+ootrListEntry()+sh4ListEntry()+dkcListEntry()+grListEntry()+dbzListEntry()+sh1ListEntry()+pfrListEntry()+dbfListEntry()+dbbListEntry()+plaListEntry());
+  if(target)target.insertAdjacentHTML('beforeend',alttpListEntry()+ootrListEntry()+sh4ListEntry()+dkcListEntry()+grListEntry()+dbzListEntry()+sh1ListEntry()+pfrListEntry()+dbfListEntry()+dbbListEntry()+plaListEntry()+(page==='games'?megaManXListEntry():''));
   const progress=modules.map(([game,load])=>[game,load()]);
   const trophyTotal=T.length+progress.reduce((n,[game])=>n+game.trophies.length,0);
   const earnedTotal=done.size+progress.reduce((n,[,earned])=>n+earned.size,0);
   const platinums=[done,...progress.map(([,earned])=>earned)].filter(earned=>earned.has(0)).length;
   const stats=$('stats').querySelectorAll('.stat b');
-  if(stats.length===7){stats[2].textContent=trophyTotal;stats[3].textContent=guideCatalog.length;stats[4].textContent=earnedTotal;stats[5].textContent=platinums;stats[6].textContent=guideCatalog.length;}
+  if(stats.length===7){stats[2].textContent=trophyTotal;stats[3].textContent=guideCatalog.length;stats[4].textContent=earnedTotal;stats[5].textContent=platinums;stats[6].textContent=tagGames().length;}
   const pb=$('profilecard').querySelectorAll('.profilebottom b');
   if(pb.length){
     pb[0].textContent=guideCatalog.length;
