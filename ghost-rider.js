@@ -71,11 +71,10 @@ const grTrophyData = [
 const grTrophyRecords = grTrophyData.map(([tier,title,portuguese,english,description,art,tags,walkthrough])=>({tier,title,portuguese,english,description,art,tags,walkthrough}));
 
 const grTrophyOrder = [
-  0,
-  1,16,2,3,4,11,5,6,7,12,17,8,13,14,9,15,10,
-  18,27,19,20,22,23,24,21,
+  1,18,16,27,2,19,3,4,11,5,6,7,12,17,8,13,14,9,15,10,
+  22,23,24,21,20,
   26,25,
-  28,29,
+  28,29,0,
 ];
 
 const ghostRider = {
@@ -146,7 +145,7 @@ const grTrophyGroups = ['STORY','UNLOCKABLE','DIFFICULTY SPECIFIC','GRIND']
 const grRoadmap = [
   ['First Playthrough: Story on Easy or Normal',
     'Jogue os 30 capítulos em ordem numa dificuldade confortável. Gaste as almas entre os capítulos: primeiro vida e golpes, depois quadrinhos e extras. Todos os chefes e capítulos da lista entram nesta campanha.',
-    [1,16,2,3,4,11,5,6,7,12,17,8,13,14,9,15,10,18,27,19]],
+    [1,18,16,27,2,19,3,4,11,5,6,7,12,17,8,13,14,9,15,10]],
   ['Unlockable Costumes',
     'Depois do primeiro final, confira os visuais liberados e jogue ao menos um capítulo com cada um. Aproveite para comprar uma galeria ou um vídeo na loja.',
     [22,23,24,21,20]],

@@ -82,11 +82,9 @@ const dkcTrophyData = [
 const dkcTrophyRecords = dkcTrophyData.map(([tier,title,portuguese,english,description,art,tags,walkthrough])=>({tier,title,portuguese,english,description,art,tags,walkthrough}));
 
 const dkcTrophyOrder = [
-  0,
-  35,24,26,17,15,27,19,28,29,1,25,
-  20,30,32,2,3,18,4,21,5,31,6,33,7,
-  22,23,8,9,10,11,12,13,14,16,
-  34,
+  35,26,27,17,15,24,28,19,29,1,25,20,30,32,2,18,3,21,4,31,5,33,6,7,
+  22,23,8,9,10,11,12,13,16,14,
+  34,0,
 ];
 
 const donkeyKongCountry = {
@@ -149,10 +147,10 @@ const dkcTrophyGroups = ['STORY','COLLECTABLE','SIDE QUEST','MINIGAME','DIFFICUL
 const dkcRoadmap = [
   ['Campaign: All Seven Worlds',
     'Antes de começar, use o código BARRAL na seleção de arquivo para ter 50 vidas. Jogue os mundos em ordem, salvando em Candy e visitando Cranky e Funky ao passar por eles. Monte nos animais quando aparecerem, junte KONG e bananas e entre nas salas bônus que encontrar pelo caminho, sem se prender a elas ainda. Termine derrotando King K. Rool.',
-    [35,24,26,17,15,27,19,28,29,1,25,20,30,32,2,3,18,4,21,5,31,6,33,7]],
+    [35,26,27,17,15,24,28,19,29,1,25,20,30,32,2,18,3,21,4,31,5,33,6,7]],
   ['Cleanup: 101% & Collectibles',
     'Use Funky’s Flights para voltar a cada mundo. Siga o checklist de salas bônus mundo a mundo, até o mapa mostrar “!” em todas as fases. No caminho, complete as letras KONG de um mundo inteiro e junte fichas de animal até visitar as quatro fases bônus. Confira o 101% na seleção de arquivo.',
-    [22,23,8,9,10,11,12,13,14,16]],
+    [22,23,8,9,10,11,12,13,16,14]],
   ['Challenge: Flawless King K. Rool',
     'Volte a Gang-Plank Galleon com os dois Kongs e repita a luta final até vencer sem levar nenhum acerto. Treinar os padrões com bastante vida ajuda: o código BARRAL serve para isso também.',
     [34,0]],

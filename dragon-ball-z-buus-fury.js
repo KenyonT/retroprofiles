@@ -85,9 +85,10 @@ const dbfTrophyData = [
 const dbfTrophyRecords = dbfTrophyData.map(([tier,title,portuguese,english,description,art,tags,walkthrough])=>({tier,title,portuguese,english,description,art,tags,walkthrough}));
 
 const dbfTrophyOrder = [
-  0,
-  33,1,24,2,25,3,14,4,5,16,15,13,32,6,34,7,26,8,27,9,10,11,12,
-  22,28,23,31,29,17,18,19,20,21,30,
+  24,33,1,2,25,3,14,4,5,
+  16,15,13,32,6,34,7,26,8,
+  27,9,10,11,
+  22,28,23,31,29,17,18,19,20,21,30,12,0,
 ];
 
 const dbzBuusFury = {
@@ -167,16 +168,16 @@ const dbfTrophyGroups = ['STORY','SIDE QUEST','COLLECTABLE','UNLOCKABLE','GRIND'
 const dbfRoadmap = [
   ['From the Other World to Majin Vegeta',
     'Vença Pikkon no Torneio do Outro Mundo e siga a história até a luta de Goku contra Majin Vegeta. Fale com todo mundo, faça as missões que aparecerem e treine nos mapas antes dos chefes. Dabura aparece na nave de Babidi. Transforme-se em Super Saiyajin assim que puder.',
-    [33,1,24,2,25,3,14,4,5]],
+    [24,33,1,2,25,3,14,4,5]],
   ['Dragon Balls, Majin Buu & Janemba',
     'Receba o radar da Bulma e junte as sete esferas pelo mundo, incluindo a da aldeia Nataday e a da pirâmide Kyodai, e derrote Broly com Goten. Depois vêm Gotenks contra Majin Buu, o Super Saiyajin 3 do Goku e o desvio pelo Inferno contra Janemba, com Gogeta na luta final.',
     [16,15,13,32,6,34,7,26,8]],
   ['Super Buu to Kid Buu',
     'Gohan volta com a forma Ultimate. Enfrente Super Buu, controle Vegito na fusão e derrote Kid Buu no chefe final. Depois de Kid Buu o mundo fica aberto com todos os personagens até você iniciar o final na Capsule Corp, então faça o pós-jogo antes disso.',
-    [27,9,10,11,12]],
+    [27,9,10,11]],
   ['Postgame: Gates, Exhibits & Gogeta',
-    'Treine os personagens para abrir os portões de nível, vença os vilões antigos no HFIL, entregue as 15 peças dos Guerreiros Z na Capsule Corp e as 25 do Mr. Satan no Hercule Cafe para liberar Gogeta, visite a loja dos Kaioshins, fale com Dabura no Céu e pegue a Armadura das Trevas.',
-    [22,28,23,31,29,17,18,19,20,21,30,0]],
+    'Treine os personagens para abrir os portões de nível, vença os vilões antigos no HFIL, entregue as 15 peças dos Guerreiros Z na Capsule Corp e as 25 do Mr. Satan no Hercule Cafe para liberar Gogeta, visite a loja dos Kaioshins, fale com Dabura no Céu e pegue a Armadura das Trevas. Só então vá à Capsule Corp para ver o final.',
+    [22,28,23,31,29,17,18,19,20,21,30,12,0]],
 ];
 
 const dbfChecklists = {

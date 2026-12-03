@@ -79,10 +79,11 @@ const sh1TrophyData = [
 const sh1TrophyRecords = sh1TrophyData.map(([tier,title,portuguese,english,description,art,tags,walkthrough])=>({tier,title,portuguese,english,description,art,tags,walkthrough}));
 
 const sh1TrophyOrder = [
-  0,
-  1,2,3,4,5,16,17,6,7,19,20,9,18,8,10,
-  11,12,13,14,15,
-  21,26,28,23,24,22,25,27,
+  1,2,3,4,16,17,5,6,7,19,20,9,18,8,21,10,14,
+  26,28,23,27,11,
+  22,24,13,
+  12,
+  15,25,0,
 ];
 
 const silentHill1 = {
@@ -154,7 +155,7 @@ const sh1TrophyGroups = ['STORY','ENDINGS','MISSABLE','SIDE QUEST','COLLECTABLE'
 const sh1Roadmap = [
   ['First Playthrough: Good+ Ending',
     'Na primeira partida, siga a história e faça as duas missões opcionais: pegue o Plastic Bottle e o Unknown Liquid no hospital para salvar Cybil, e complete a missão do Kaufmann. Explore bem para juntar todas as armas comuns. Salve o arquivo de conclusão no final.',
-    [1,2,3,4,5,16,17,6,7,19,20,9,18,8,10,14,21]],
+    [1,2,3,4,16,17,5,6,7,19,20,9,18,8,21,10,14]],
   ['Next Fear: Bad Ending on Hard',
     'Carregue o arquivo de conclusão para um Next Fear na dificuldade Hard. Pegue o Gasoline Tank no posto e use na motosserra. Ignore as duas missões opcionais para ver o final Bad.',
     [26,28,23,27,11]],

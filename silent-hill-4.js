@@ -84,11 +84,11 @@ const sh4TrophyData = [
 }));
 
 const sh4TrophyOrder=[
-  0,
-  1,3,22,23,24,25,2,28,26,27,
-  4,5,6,7,15,
-  29,30,17,18,31,32,33,34,35,36,39,19,20,21,8,
-  37,9,10,11,14,16,12,13,38,
+  1,33,3,22,23,20,24,34,25,28,31,35,2,39,29,30,19,36,32,17,26,21,27,18,8,4,
+  37,9,10,5,
+  16,12,7,
+  13,6,15,
+  38,11,14,0,
 ];
 
 const silentHill4 = {
@@ -215,7 +215,7 @@ const sh4TrophyGroups = [
 const sh4Roadmap = [
   ['First Playthrough: Escape & Exploration',
     'Jogue em Easy ou Normal e confira os memorandos antes de sair de cada mundo. Pegue a Stun Gun na primeira Water Prison e examine o vaso assim que voltar do primeiro Building World. Após o hospital, equipe Eileen, leve-a aos 16 textos de Walter na floresta e limpe as assombrações do Quarto 302. Depois de pegar as Keys of Liberation, volte ao hospital para buscar a terceira Silver Bullet. Na luta final, derrote Walter antes que Eileen alcance a piscina. Salve os dados após os créditos.',
-    [1,33,3,22,23,20,24,34,25,31,35,2,39,28,29,30,17,19,36,32,26,21,27,18,8,4]],
+    [1,33,3,22,23,20,24,34,25,28,31,35,2,39,29,30,19,36,32,17,26,21,27,18,8,4]],
   ['Second Playthrough: Mother & Nurse Eileen',
     'Carregue os dados de conclusão e pegue a Chainsaw perto do carro de Jasper na primeira floresta. No trecho Outside Room 302, pegue o uniforme no apartamento 303 e mantenha-o no inventário. Deixe a maior parte das assombrações ativa e salve Eileen para obter Mother. Continue a partir do novo arquivo de conclusão.',
     [37,9,10,5]],

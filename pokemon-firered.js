@@ -85,10 +85,10 @@ const pfrTrophyData = [
 const pfrTrophyRecords = pfrTrophyData.map(([tier,title,portuguese,english,description,art,tags,walkthrough])=>({tier,title,portuguese,english,description,art,tags,walkthrough}));
 
 const pfrTrophyOrder = [
-  0,
-  1,2,11,3,12,4,13,14,15,5,18,6,16,17,7,19,8,20,9,21,22,23,32,10,
-  26,27,28,29,24,25,30,31,
-  33,34,35,
+  1,2,11,3,12,4,18,5,13,14,15,32,6,16,17,19,7,22,20,8,23,9,
+  10,
+  24,27,26,21,28,29,31,
+  25,30,33,34,35,0,
 ];
 
 const pokemonFireRed = {
@@ -158,13 +158,13 @@ const pfrTrophyGroups = ['STORY','MISSABLE','SIDE QUEST','COLLECTABLE','MINIGAME
 const pfrRoadmap = [
   ['Kanto Adventure: Eight Badges',
     'Siga a história pelas oito insígnias, derrotando a Equipe Rocket em Mt. Moon, no esconderijo de Celadon, na Pokémon Tower e na Silph Co. Pegue os presentes pelo caminho (Lapras, Eevee e o Pokémon do Dojô) e capture Articuno e Zapdos quando tiver Surf e Strength. Registre o máximo de espécies que puder.',
-    [1,2,11,3,12,4,13,14,15,5,18,6,16,17,7,19,8,20,32,22,23,9]],
+    [1,2,11,3,12,4,18,5,13,14,15,32,6,16,17,19,7,22,20,8,23,9]],
   ['Elite Four & Champion',
     'Atravesse a Victory Road e vença a Elite Four e o Campeão para entrar no Hall da Fama.',
     [10]],
   ['Sevii Islands Postgame',
     'Acompanhe Bill até One Island, pegue a Pokédex Nacional com o Oak e explore as Sevii Islands. Resgate Lostelle, pegue Rock Smash e Waterfall, capture Moltres e recupere o Ruby e o Sapphire para ativar a máquina de rede do Celio.',
-    [26,27,21,24,28,29,31]],
+    [24,27,26,21,28,29,31]],
   ['Mewtwo, Rematches & Collection',
     'Com a Cerulean Cave aberta, capture Mewtwo. Enfrente a Elite Four mais forte, complete a Pokédex de Kanto (com trocas), chegue a 200 espécies e leve um Pokémon ao nível 100.',
     [25,30,33,34,35,0]],

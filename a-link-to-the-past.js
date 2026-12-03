@@ -386,11 +386,10 @@ const alttpTrophyData = [
 }));
 
 const alttpTrophyOrder = [
-  0,
-  1,2,33,3,4,28,29,36,5,6,
-  7,8,9,10,26,30,32,22,34,35,37,
-  11,12,21,23,13,24,27,31,19,18,
-  25,14,16,17,20,15,
+  1,2,36,3,4,33,28,29,5,6,
+  7,26,35,8,9,37,34,10,30,32,22,
+  27,31,18,11,12,21,23,24,13,19,
+  17,16,20,25,14,15,0,
 ];
 
 const alttp = {
@@ -493,16 +492,16 @@ const alttpTrophyGroups = ['STORY','COLLECTABLE','SIDE QUEST','MINIGAME']
 const alttpRoadmap = [
   ['Light World & the Three Pendants',
     'Resgate Zelda e recolha o recipiente do Sanctuary. Faça o Eastern Palace para receber as Pegasus Boots, derrube o Book of Mudora na biblioteca e avance pelo Desert Palace e pela Tower of Hera, onde fica a Moon Pearl. Compre uma garrafa em Kakariko para ganhar o Bug-Catching Net, junte 500 rupees para as Flippers e pegue a Ice Rod em Lake Hylia. Retire a Master Sword em Lost Woods e derrote Agahnim no castelo.',
-    [1,2,33,3,4,28,29,36,5,6]],
+    [1,2,36,3,4,33,28,29,5,6]],
   ['Dark World: The First Crystals',
     'Faça Palace of Darkness, Swamp Palace, Skull Woods e Thieves’ Town para obter Hammer, Hookshot, Fire Rod e Titan’s Mitt. Com a luva, resgate o ferreiro para temperar a espada, pegue o Magic Cape no cemitério e desperte a Flute. Visite a Waterfall of Wishing e aproveite a Village of Outcasts para os três minigames.',
-    [7,8,9,10,26,30,32,22,34,35,37]],
+    [7,26,35,8,9,37,34,10,30,32,22]],
   ['Last Crystals, Golden Sword & Silver Arrows',
     'Complete Ice Palace e Misery Mire. Com os cristais 5 e 6, compre a Super Bomb e abra a fonte da pirâmide para receber a Golden Sword e as Silver Arrows. Termine Turtle Rock, onde fica o Mirror Shield, e feche os opcionais de magia, Cane of Byrna, capacidades máximas e medalhões.',
-    [11,12,21,23,13,24,27,31,19,18]],
+    [27,31,18,11,12,21,23,24,13,19]],
   ['Ganon’s Tower & Final Collection',
     'Entre em Ganon’s Tower com os sete cristais, pegue a Red Mail e derrote Agahnim. Antes de descer à pirâmide, confira os 24 fragmentos, as quatro garrafas e os 20 espaços do inventário. Salve antes de enfrentar Ganon com as Silver Arrows.',
-    [25,14,16,17,20,15,0]],
+    [17,16,20,25,14,15,0]],
 ];
 
 const alttpChecklists = {

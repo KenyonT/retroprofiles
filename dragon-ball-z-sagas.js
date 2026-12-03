@@ -75,10 +75,9 @@ const dbzTrophyData = [
 const dbzTrophyRecords = dbzTrophyData.map(([tier,title,portuguese,english,description,art,tags,walkthrough])=>({tier,title,portuguese,english,description,art,tags,walkthrough}));
 
 const dbzTrophyOrder = [
-  0,
-  1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,
+  26,1,25,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,
   20,21,22,23,
-  24,25,26,27,
+  24,27,0,
 ];
 
 const dbzSagas = {
@@ -156,7 +155,7 @@ const dbzTrophyGroups = ['STORY','UNLOCKABLE','COLLECTABLE','MULTIPLAYER ONLY','
 const dbzRoadmap = [
   ['Story Mode: All 19 Levels',
     'Jogue as 19 fases em ordem, da chegada de Raditz até o Cell Perfeito. Quebre o cenário com ataques de ki para juntar cápsulas, moedas e Esferas do Dragão, e equipe as melhorias entre as fases. Em The Mighty Nappa, encontre as sete Esferas para o troféu Wish Granted.',
-    [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,25,26]],
+    [26,1,25,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]],
   ['Pendulum Room: Hidden Characters',
     'O final libera a Sala do Pêndulo e os personagens secretos. Repita fases com Broly, Bardock, Kuririn, Tenshinhan e Yamcha.',
     [20,21,22,23]],

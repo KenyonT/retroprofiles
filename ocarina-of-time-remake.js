@@ -45,11 +45,11 @@ const ootrTrophyData = [
 ootrTrophyData[0] = {...ootrTrophyData[0],title:'Legend Reborn',portugueseTitle:'Lenda Renascida'};
 
 const ootrTrophyOrder = [
-  0,
-  45,46,47,17,18,19,20,21,22,33,23,24,31,26,25,30,27,32,28,9,34,29,1,
-  16,4,3,2,6,5,7,8,11,14,10,
-  12,13,15,35,36,37,38,39,40,41,42,43,44,
-  48,49,50,
+  45,17,18,46,47,42,38,36,41,19,13,39,20,8,21,22,
+  16,33,35,23,24,31,26,25,
+  30,27,32,12,11,28,9,34,
+  37,40,43,14,15,5,7,10,6,44,4,3,2,
+  29,1,48,49,50,0,
 ];
 
 const ootRemake = {
@@ -104,16 +104,16 @@ const ootrTrophyGroups = ['STORY','NEW IN REMAKE','COLLECTABLE','SIDE QUEST','MI
 const ootrRoadmap = [
   ['New Controls & the Three Spiritual Stones',
     'Comece como criança e experimente logo os recursos novos: pule, toque uma música pelo microfone e conclua a primeira missão do Threads of Time. Depois siga a mesma rota do N64: abra Death Mountain, obtenha as três pedras e recupere a Ocarina of Time. Aproveite a noite no Market e as visitas a Lake Hylia para os objetivos infantis e ensine uma melodia a Bonooru antes de avançar o tempo.',
-    [45,46,47,17,18,19,39,20,21,8,13,36,38,41,42,22]],
+    [45,17,18,46,47,42,38,36,41,19,13,39,20,8,21,22]],
   ['Forest, Fire & Water',
     'Já adulto, obtenha Epona e o Hookshot. Pegue o Fairy Bow no Forest Temple, o Megaton Hammer no Fire Temple e o Longshot no Water Temple. As Iron Boots da Ice Cavern abrem a rota de Morpha. Volte à tumba de Dampé para o desafio de tempo.',
-    [16,33,23,24,31,26,25,35]],
+    [16,33,35,23,24,31,26,25]],
   ['Shadow, Spirit & Gerudo',
     'Volte criança para obter a Lens of Truth antes do Shadow Temple. Liberte os carpinteiros, atravesse o deserto e complete o Spirit Temple nas duas idades para conseguir as Silver Gauntlets e o Mirror Shield. Reserve uma visita ao Gerudo Training Ground e duas pontuações no arco a cavalo. Receba as Light Arrows ao reunir os medalhões.',
-    [30,27,32,28,9,11,34,12]],
+    [30,27,32,12,11,28,9,34]],
   ['Collectibles & Side Quests',
     'Use a troca de idade para fechar corações, Skulltulas, músicas e recompensas das fadas. Complete a troca de Biggoron, reúna os dez Big Poes para a última garrafa e trate o Hylian Loach como uma pescaria separada da Golden Scale. Salve antes da reta final para poder voltar aos objetivos opcionais.',
-    [2,3,4,5,6,7,10,14,15,37,40,43,44]],
+    [37,40,43,14,15,5,7,10,6,44,4,3,2]],
   ['Ganon & the Hall of Fallen Foes',
     'Use as Light Arrows no castelo, derrote Ganondorf no topo da torre e fuja com Zelda. Recupere a Master Sword e acerte o golpe final em Ganon. Com o equipamento completo, visite o Hall of Fallen Foes, vença uma revanche e encare a maratona de chefes antes de conferir a platina.',
     [29,1,48,49,50,0]],
