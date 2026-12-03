@@ -1,5 +1,5 @@
 // Dragon Ball Z: Budokai (PS2, 2002) — trophy list that mirrors the RetroAchievements base set
-// (game 20444, 61 achievements by Delmaru) plus a platinum, with a RetroProfiles guide.
+// (game 20444 by Delmaru), condensed: Breakthroughs and Legend of Hercule tiers merged, plus a platinum.
 const dbbSagas = [
   ['Saiyan Saga','Saga Saiyajin',7],
   ['Namek Saga','Saga de Namekusei',10],
@@ -14,94 +14,79 @@ const dbbWhatIfEpisodes = [7,16,17,28,29];
 const dbbFighters = ['Goku','Kid Gohan','Teen Gohan','Vegeta','Krillin','Trunks','Piccolo','Tien','Yamcha','Raditz','Nappa','Ginyu','Recoome','Zarbon','Dodoria','Frieza','16','17','18','19','Cell','Hercule','Great Saiyaman'];
 const dbbFighterPt = {'Kid Gohan':'Gohan criança','Teen Gohan':'Gohan adolescente','Krillin':'Kuririn','Tien':'Tenshinhan','Raditz':'Raditz','Recoome':'Recoome','Frieza':'Freeza','16':'Androide 16','17':'Androide 17','18':'Androide 18','19':'Androide 19','Hercule':'Mr. Satan','Great Saiyaman':'Grande Saiyaman'};
 
-const dbbEpisodeTip = (index, extra = '') => {
-  let n = index, saga = 0;
-  while (n > dbbSagas[saga][2]) { n -= dbbSagas[saga][2]; saga++; }
-  const replay = dbbReplayEpisodes.includes(index);
-  const base = replay
-    ? `É o episódio ${n} da ${dbbSagas[saga][1]}, um dos que só aparecem depois de terminar o Story Mode uma vez: volte ao Story Mode, entre na saga e jogue os episódios marcados como novos.`
-    : `É o episódio ${n} da ${dbbSagas[saga][1]}, parte da primeira passada pelo Story Mode.`;
-  return `${base} Os episódios valem em qualquer dificuldade. Antes das lutas, equipe no Skill Edit as melhores cápsulas do personagem do episódio.${extra ? ' ' + extra : ''}`;
-};
+const dbbEpisodeTip = (index, extra = '') =>
+  (dbbReplayEpisodes.includes(index) ? 'Aparece depois de zerar o Story Mode uma vez.' : 'Primeira passada do Story Mode, qualquer dificuldade.') + (extra ? ' ' + extra : '');
 
-const dbbBreakthroughTip = name => `Junte as sete Esferas do Dragão e invoque Shenron no Skill Edit: ele oferece a cápsula Breakthrough de três personagens sorteados. Escolha ${dbbFighterPt[name] || name}. A cápsula libera todos os golpes especiais, transformações e golpes físicos do personagem, mas ocupa os sete espaços. Salve antes de invocar: se ${dbbFighterPt[name] || name} não aparecer entre as três opções, carregue o save e tente de novo. As esferas são gastas no desejo.`;
 
 const dbbTrophyData = [
   ['p','Legendary Fighter','Lutador Lendário','Earn every other trophy.','Obtenha todos os outros troféus.','platinum',[],
-    'Marque os outros 61 troféus conforme cumprir cada objetivo. A platina é liberada automaticamente pelo RetroProfiles.'],
+    'Liberada automaticamente ao marcar os outros 37.'],
   // Saiyan Saga (1–7)
   ['b','Mysterious Alien Attack!!','Ataque Alienígena Misterioso!!','Finish Episode 1 of Saiyan Story','Termine o Episódio 1 da Saga Saiyajin','saiyan-1',['STORY'],
-    dbbEpisodeTip(1,'É a chegada de Raditz e o primeiro episódio do jogo: aproveite para aprender combos, defesa e o lançamento de ki.')],
+    dbbEpisodeTip(1)],
   ['b','A Mutually Deadly Foe','Um Inimigo Mortal para Ambos','Finish Episode 2 of Saiyan Story','Termine o Episódio 2 da Saga Saiyajin','saiyan-2',['STORY','UNLOCKABLE'],dbbEpisodeTip(2)],
   ['b','Saiyan Attack!!','Ataque Saiyajin!!','Finish Episode 3 of Saiyan Story','Termine o Episódio 3 da Saga Saiyajin','saiyan-3',['STORY','UNLOCKABLE'],
-    dbbEpisodeTip(3,'Você joga com Piccolo contra Nappa. Segundo guias de jogadores, vencer este episódio também pode render cápsulas de Esfera do Dragão, então vale repetir para juntar esferas.')],
+    dbbEpisodeTip(3,'Piccolo contra Nappa. Pode render Esferas do Dragão: vale repetir.')],
   ['b','Goku’s Quiet Fury','A Fúria Silenciosa de Goku','Finish Episode 4 of Saiyan Story','Termine o Episódio 4 da Saga Saiyajin','saiyan-4',['STORY'],dbbEpisodeTip(4)],
   ['b','Super Duel!','Super Duelo!','Finish Episode 5 of Saiyan Story','Termine o Episódio 5 da Saga Saiyajin','saiyan-5',['STORY'],dbbEpisodeTip(5)],
   ['b','Show Gohan’s True Power','Mostre o Verdadeiro Poder de Gohan','Finish Episode 6 of Saiyan Story','Termine o Episódio 6 da Saga Saiyajin','saiyan-6',['STORY'],
-    dbbEpisodeTip(6,'Terminar a Saga Saiyajin libera Raditz, Nappa e Vegeta para os outros modos.')],
+    dbbEpisodeTip(6,'Libera Raditz, Nappa e Vegeta.')],
   ['b','Vegeta, Saiyan Prince','Vegeta, Príncipe dos Saiyajins','Finish Episode 7 of Saiyan Story','Termine o Episódio 7 da Saga Saiyajin','saiyan-7',['STORY','UNLOCKABLE'],
-    dbbEpisodeTip(7,'É o episódio “What If” da saga: você joga com Vegeta numa versão alternativa em que ele vence Goku, Kuririn e Gohan.')],
+    dbbEpisodeTip(7,'“What If” jogando com Vegeta.')],
   // Namek Saga (8–17)
   ['b','Let’s Go To Namek!','Vamos para Namekusei!','Finish Episode 1 of Namekian Story','Termine o Episódio 1 da Saga de Namekusei','namek-1',['STORY'],dbbEpisodeTip(8)],
   ['b','Vegeta’s Attack!','O Ataque de Vegeta!','Finish Episode 2 of Namekian Story','Termine o Episódio 2 da Saga de Namekusei','namek-2',['STORY','UNLOCKABLE'],
-    dbbEpisodeTip(9,'Terminar este episódio libera Zarbon.')],
+    dbbEpisodeTip(9,'Libera Zarbon.')],
   ['b','Goku’s Arrival','A Chegada de Goku','Finish Episode 3 of Namekian Story','Termine o Episódio 3 da Saga de Namekusei','namek-3',['STORY'],dbbEpisodeTip(10)],
   ['b','The Road to Super Saiyan','O Caminho para o Super Saiyajin','Finish Episode 4 of Namekian Story','Termine o Episódio 4 da Saga de Namekusei','namek-4',['STORY','UNLOCKABLE'],dbbEpisodeTip(11)],
   ['b','Frieza? Or Vegeta?','Freeza? Ou Vegeta?','Finish Episode 5 of Namekian Story','Termine o Episódio 5 da Saga de Namekusei','namek-5',['STORY','UNLOCKABLE'],dbbEpisodeTip(12)],
   ['b','Goku’s Revival','O Retorno de Goku','Finish Episode 6 of Namekian Story','Termine o Episódio 6 da Saga de Namekusei','namek-6',['STORY'],dbbEpisodeTip(13)],
   ['b','The Legendary Super Saiyan','O Lendário Super Saiyajin','Finish Episode 7 of Namekian Story','Termine o Episódio 7 da Saga de Namekusei','namek-7',['STORY'],dbbEpisodeTip(14)],
   ['b','A Quiet But Fierce Battle','Uma Batalha Silenciosa, mas Feroz','Finish Episode 8 of Namekian Story','Termine o Episódio 8 da Saga de Namekusei','namek-8',['STORY'],
-    dbbEpisodeTip(15,'Terminar a Saga de Namekusei libera Freeza, Ginyu e Recoome, além do Super Saiyajin do Goku.')],
+    dbbEpisodeTip(15,'Libera Freeza, Ginyu, Recoome e Goku Super Saiyajin.')],
   ['b','Raging Frieza','Freeza Furioso','Finish Episode 9 of Namekian Story','Termine o Episódio 9 da Saga de Namekusei','namek-9',['STORY','UNLOCKABLE'],
-    dbbEpisodeTip(16,'Começa o “What If” de Freeza: você joga com ele numa versão em que ele vence Goku, Piccolo, Vegeta, Kuririn e Gohan. Segundo guias de jogadores, este episódio dá três cápsulas por conclusão, então é bom para farmar.')],
+    dbbEpisodeTip(16,'“What If” jogando com Freeza. Bom para farmar cápsulas.')],
   ['b','The True Ruler','O Verdadeiro Soberano','Finish Episode 10 of Namekian Story','Termine o Episódio 10 da Saga de Namekusei','namek-10',['STORY','UNLOCKABLE'],
-    dbbEpisodeTip(17,'É o fim do “What If” de Freeza: ele faz o pedido às esferas e parte para a Terra.')],
+    dbbEpisodeTip(17,'Fim do “What If” de Freeza.')],
   // Android Saga (18–29)
   ['b','A New Threat','Uma Nova Ameaça','Finish Episode 1 of Android Story','Termine o Episódio 1 da Saga dos Androides','android-1',['STORY'],
-    dbbEpisodeTip(18,'Segundo guias de jogadores, este episódio dá a cápsula da jaqueta de Trunks (Mystery Fiber Jacket).')],
+    dbbEpisodeTip(18,'Dá a jaqueta de Trunks (cápsula verde).')],
   ['b','Super Saiyan Vegeta','Vegeta Super Saiyajin','Finish Episode 2 of Android Story','Termine o Episódio 2 da Saga dos Androides','android-2',['STORY','UNLOCKABLE'],
-    dbbEpisodeTip(19,'Terminar este episódio libera a Androide 18.')],
+    dbbEpisodeTip(19,'Libera a Androide 18.')],
   ['b','A Wicked Omen','Um Presságio Maligno','Finish Episode 3 of Android Story','Termine o Episódio 3 da Saga dos Androides','android-3',['STORY'],dbbEpisodeTip(20)],
   ['b','Sneaky Cell','Cell Traiçoeiro','Finish Episode 4 of Android Story','Termine o Episódio 4 da Saga dos Androides','android-4',['STORY'],dbbEpisodeTip(21)],
   ['b','Vegeta’s Confidence!','A Confiança de Vegeta!','Finish Episode 5 of Android Story','Termine o Episódio 5 da Saga dos Androides','android-5',['STORY','UNLOCKABLE'],
-    dbbEpisodeTip(22,'Terminar este episódio libera o Super Vegeta.')],
+    dbbEpisodeTip(22,'Libera o Super Vegeta.')],
   ['b','Perfect Form Cell Complete!!','Cell Perfeito Completo!!','Finish Episode 6 of Android Story','Termine o Episódio 6 da Saga dos Androides','android-6',['STORY','UNLOCKABLE'],
-    dbbEpisodeTip(23,'Terminar este episódio libera Trunks.')],
+    dbbEpisodeTip(23,'Libera Trunks.')],
   ['b','Cell’s Game Begins','Começam os Jogos de Cell','Finish Episode 7 of Android Story','Termine o Episódio 7 da Saga dos Androides','android-7',['STORY'],dbbEpisodeTip(24)],
   ['b','A Warrior Beyond Goku','Um Guerreiro Além de Goku','Finish Episode 8 of Android Story','Termine o Episódio 8 da Saga dos Androides','android-8',['STORY'],dbbEpisodeTip(25)],
   ['b','Gohan Explodes','Gohan Explode','Finish Episode 9 of Android Story','Termine o Episódio 9 da Saga dos Androides','android-9',['STORY'],dbbEpisodeTip(26)],
   ['b','The Final Battle!!','A Batalha Final!!','Finish Episode 10 of Android Story','Termine o Episódio 10 da Saga dos Androides','android-10',['STORY'],
-    dbbEpisodeTip(27,'É o fim da primeira passada pelo Story Mode. Terminar a Saga dos Androides libera Cell, o Androide 17 e o Gohan adolescente, e a partir daqui os episódios novos aparecem nas três sagas.')],
+    dbbEpisodeTip(27,'Libera Cell, Androide 17 e Gohan adolescente, e os episódios novos das três sagas.')],
   ['b','Aim For Perfect Form!','Rumo à Forma Perfeita!','Finish Episode 11 of Android Story','Termine o Episódio 11 da Saga dos Androides','android-11',['STORY','UNLOCKABLE'],
-    dbbEpisodeTip(28,'Começa o “What If” de Cell, com você no controle dele. Terminar este episódio libera o Androide 16 e Yamcha.')],
+    dbbEpisodeTip(28,'“What If” jogando com Cell. Libera Androide 16 e Yamcha.')],
   ['b','A Cold-Blooded Assassin','Um Assassino a Sangue-Frio','Finish Episode 12 of Android Story','Termine o Episódio 12 da Saga dos Androides','android-12',['STORY','UNLOCKABLE'],
-    dbbEpisodeTip(29,'É o fim do “What If” de Cell, o último episódio do jogo.')],
+    dbbEpisodeTip(29,'Fim do “What If” de Cell.')],
   // World Tournament (30–32)
   ['b','Tournament Winner - Novice','Campeão do Torneio - Novice','Win the Tournament at Novice level, any character','Vença o Torneio no nível Novice, com qualquer personagem','tournament-novice',['DIFFICULTY SPECIFIC'],
-    'O World Tournament é uma chave eliminatória: vença todas as lutas até a final. Jogar o lutador para fora do ringue também vale vitória. O nível Novice já vem liberado, e o prêmio em zeni é a principal fonte de dinheiro do jogo.'],
-  ['b','Tournament Winner - Adept','Campeão do Torneio - Adept','Win the Tournament at Adept level, any character','Vença o Torneio no nível Adept, com qualquer personagem','tournament-adept',['DIFFICULTY SPECIFIC'],
-    'Depois de vencer o Novice, compre a cápsula cinza do torneio Adept na loja do Mr. Popo (8.000 zeni). Vencer o Adept também libera o Mr. Satan. Use o lutador em que você tem mais cápsulas e capriche nas saídas de ringue.'],
-  ['b','Tournament Winner - Advanced','Campeão do Torneio - Advanced','Win the Tournament at Advanced level, any character','Vença o Torneio no nível Advanced, com qualquer personagem','tournament-advanced',['DIFFICULTY SPECIFIC'],
-    'Depois de vencer o Adept, compre a cápsula do torneio Advanced na loja do Mr. Popo (8.000 zeni). Os adversários são bem mais fortes: monte um personagem completo no Skill Edit antes. Vencer o Advanced libera o Grande Saiyaman e paga o maior prêmio do torneio.'],
-  // Breakthroughs (33–55)
-  ...dbbFighters.map(name => ['b',`Breakthrough - ${name}`,`Breakthrough - ${dbbFighterPt[name] || name}`,
-    `Obtain All 7 Dragon Balls and Wish for ${name === 'Trunks' ? 'Trunks’' : name + '’s'} Breakthrough`,
-    `Junte as 7 Esferas do Dragão e peça o Breakthrough de ${dbbFighterPt[name] || name}`,
-    'bt-' + name.toLowerCase().replace(/\s+/g,'-'),['COLLECTABLE','GRIND'],dbbBreakthroughTip(name)]),
-  // Legend of Hercule (56–58)
-  ['s','This Is The Legend of Hercule','Esta É a Lenda do Mr. Satan','Finish Legend of Hercule on Novice Difficulty or Higher','Termine a Lenda do Mr. Satan na dificuldade Novice ou maior','hercule-novice',['DIFFICULTY SPECIFIC','UNLOCKABLE'],
-    'The Legend of Hercule é um modo extra que recria a versão “oficial” dos Jogos de Cell, em que o Mr. Satan é o herói. Para liberar: vença o torneio Adept (libera o Mr. Satan), compre a cápsula do torneio Advanced na loja do Mr. Popo e a próxima cápsula oferecida é a do modo. Termine na dificuldade Advanced e os três troféus do modo saem juntos.'],
-  ['g','All About Hercule, Hear it Here','Tudo Sobre o Mr. Satan, Ouça Aqui','Finish Legend of Hercule on Adept Difficulty or Higher','Termine a Lenda do Mr. Satan na dificuldade Adept ou maior','hercule-adept',['DIFFICULTY SPECIFIC','UNLOCKABLE'],
-    'Mesmo modo do troféu anterior. Terminar na dificuldade Advanced também conta para este, então vá direto para a mais difícil se o seu Mr. Satan já estiver bem equipado.'],
+    'Já vem liberado. Ring out também vence. O prêmio é a melhor fonte de zeni.'],
+  ['s','Tournament Winner - Adept','Campeão do Torneio - Adept','Win the Tournament at Adept level, any character','Vença o Torneio no nível Adept, com qualquer personagem','tournament-adept',['DIFFICULTY SPECIFIC'],
+    'Compre a cápsula do Adept na loja do Mr. Popo (8.000 zeni). Vencer libera o Mr. Satan.'],
+  ['g','Tournament Winner - Advanced','Campeão do Torneio - Advanced','Win the Tournament at Advanced level, any character','Vença o Torneio no nível Advanced, com qualquer personagem','tournament-advanced',['DIFFICULTY SPECIFIC'],
+    'Compre a cápsula do Advanced (8.000 zeni) e leve um lutador bem equipado. Vencer libera o Grande Saiyaman.'],
+  // Legend of Hercule (33)
   ['g','Hercule IS The Absolute Legend','Mr. Satan É a Lenda Absoluta','Finish Legend of Hercule on Advanced Difficulty','Termine a Lenda do Mr. Satan na dificuldade Advanced','hercule-advanced',['DIFFICULTY SPECIFIC','UNLOCKABLE'],
-    'É o troféu mais difícil do set. O Mr. Satan é fraco por natureza: compre e equipe as melhores cápsulas dele (o Breakthrough do Mr. Satan resolve isso de uma vez) e use as saídas de ringue a seu favor. Terminar aqui também libera os dois troféus anteriores.'],
-  // Capsules (59–61)
+    'Com o Mr. Satan liberado (torneio Adept), a loja oferece a cápsula do modo depois da do torneio Advanced. É o troféu mais difícil: equipe o Breakthrough do Mr. Satan e abuse do ring out.'],
+  // Capsules & Breakthroughs (34–37)
   ['g','The Ultimate Move Collector','O Colecionador Supremo de Golpes','Obtain All Red and Blue Capsules in the Game','Obtenha todas as cápsulas vermelhas e azuis do jogo','capsules-red-blue',['COLLECTABLE','GRIND'],
-    'As cápsulas vermelhas são golpes especiais e as azuis são golpes físicos. Elas vêm da loja do Mr. Popo, dos prêmios do torneio e dos episódios do Story Mode. A seção “Recommended” da loja muda cada vez que você sai e entra de novo, então visite-a com frequência. Farme zeni vencendo o torneio no nível mais alto que você consegue.'],
-  ['g','Fashionista','Fashionista','Obtain All Green Capsules in the Game [No Breakthroughs Required]','Obtenha todas as cápsulas verdes do jogo [Breakthroughs não são necessários]','capsules-green',['COLLECTABLE','GRIND'],
-    'As cápsulas verdes são equipamentos e itens de apoio, como a jaqueta de Trunks e a nave de Freeza (12.000 zeni na seção “Recommended”, ocupa três espaços). Os Breakthroughs não contam para este troféu. Algumas cápsulas verdes vêm de episódios do Story Mode, o resto da loja do Mr. Popo.'],
+    'Vermelhas são golpes especiais, azuis são golpes físicos. Compre na loja do Mr. Popo: a seção “Recommended” muda sempre que você sai e entra.'],
+  ['s','Fashionista','Fashionista','Obtain All Green Capsules in the Game [No Breakthroughs Required]','Obtenha todas as cápsulas verdes do jogo [Breakthroughs não são necessários]','capsules-green',['COLLECTABLE','GRIND'],
+    'Verdes são equipamentos. Vêm da loja e de episódios (ex.: a jaqueta de Trunks). Breakthroughs não contam.'],
+  ['s','Eternal Dragon','Dragão Eterno','Obtain All 7 Dragon Balls and Wish for any Breakthrough','Junte as 7 Esferas do Dragão e peça qualquer Breakthrough','first-breakthrough',['COLLECTABLE'],
+    'Com as sete esferas, invoque Shenron no Skill Edit e escolha um dos três lutadores oferecidos. Esferas custam 8.000 zeni na loja ou saem no Gamble; “Saiyan Attack!!” também pode render algumas.'],
   ['g','Total Breakthrough','Breakthrough Total','Obtain All Breakthroughs','Obtenha todos os Breakthroughs','total-breakthrough',['COLLECTABLE','GRIND'],
-    'São 23 Breakthroughs, um para cada lutador, e cada um exige um novo conjunto de sete esferas: 161 Esferas do Dragão no total. Cada esfera custa 8.000 zeni na loja do Mr. Popo, mas também aparece nas cápsulas sorteadas (Gamble) por menos. Use o checklist para acompanhar quais personagens faltam e salve antes de cada invocação para escolher o que precisa.'],
+    '23 desejos, sete esferas cada (161 no total). Esferas custam 8.000 zeni ou saem no Gamble. Com as sete, invoque Shenron no Skill Edit: ele oferece três lutadores sorteados. Salve antes e recarregue se o que falta não aparecer.'],
 ];
 
 const dbbTrophyRecords = dbbTrophyData.map(([tier,title,portuguese,english,description,art,tags,walkthrough])=>({tier,title,portuguese,english,description,art,tags,walkthrough}));
@@ -109,8 +94,7 @@ const dbbTrophyRecords = dbbTrophyData.map(([tier,title,portuguese,english,descr
 const dbbTrophyOrder = [
   1,4,5,6, 8,10,13,14,15, 18,20,21,24,25,26,27,
   2,3,7, 9,11,12,16,17, 19,22,23,28,29,
-  30,31,32, 56,57,58,
-  59,60, ...dbbFighters.map((_,i) => 33 + i), 61, 0,
+  30,31,32, 33, 34,35, 36,37, 0,
 ];
 
 const dbzBudokai = {
@@ -126,7 +110,7 @@ const dbzBudokai = {
   difficulty: '4/10',
   playthroughs: 2,
   hours: 50,
-  storageKey: 'retroprofiles-dbb-v1',
+  storageKey: 'retroprofiles-dbb-v2',
   trophies: dbbTrophyRecords.map(({tier,title,description,walkthrough}) => [tier,title,description,walkthrough]),
 };
 
@@ -161,26 +145,20 @@ function dbbListEntry() {
   return `<div class="entry">${game.cover()}<div class="entrytext"><a ${dbbTrophyRoute}>${game.name}</a><br><span class="platform">${game.platform}</span></div>${guideTrophySummary(game.trophies)}</div>`;
 }
 
-const dbbTrophyGroups = ['STORY','UNLOCKABLE','DIFFICULTY SPECIFIC','COLLECTABLE']
+const dbbTrophyGroups = ['STORY','DIFFICULTY SPECIFIC','COLLECTABLE']
   .map(label => [label,dbbTrophyOrder.filter(i => dbbTrophyRecords[i].tags.includes(label))]);
 
 const dbbRoadmap = [
-  ['Story Mode: First Run',
-    'Jogue o Story Mode do começo ao fim, em qualquer dificuldade. Na primeira passada aparecem 16 episódios: 4 da Saga Saiyajin, 5 da de Namekusei e 7 da dos Androides. Cada saga concluída libera lutadores (os Saiyajins, as Forças Especiais Ginyu e Freeza, Cell e os Androides), e terminar tudo libera os episódios novos.',
-    [1,4,5,6,8,10,13,14,15,18,20,21,24,25,26,27]],
-  ['Story Mode: New Episodes & What If',
-    'Volte ao Story Mode: as três sagas ganham episódios novos, 13 no total, incluindo os “What If” em que você joga com Vegeta, Freeza e Cell. Vários deles liberam lutadores (Zarbon, Androide 18, Super Vegeta, Trunks, Androide 16 e Yamcha).',
-    [2,3,7,9,11,12,16,17,19,22,23,28,29]],
-  ['World Tournament & Legend of Hercule',
-    'Vença o torneio Novice, compre a cápsula do Adept na loja do Mr. Popo (8.000 zeni) e vença de novo, o que libera o Mr. Satan. Compre o Advanced e vença para liberar o Grande Saiyaman. A cápsula seguinte da loja é a do modo The Legend of Hercule: termine-o na dificuldade Advanced para levar os três troféus do modo de uma vez.',
-    [30,31,32,56,57,58]],
-  ['Capsules & Breakthroughs',
-    'O resto é farm de zeni: vença torneios, compre cápsulas na loja do Mr. Popo (a seção “Recommended” muda sempre que você sai e entra) e junte Esferas do Dragão. São 23 Breakthroughs, um por lutador, cada um com sete esferas. Salve antes de cada invocação de Shenron para poder escolher o personagem que falta.',
-    [59,60,...dbbFighters.map((_,i) => 33 + i),61,0]],
+  ['Story Mode','Zere a história em qualquer dificuldade (16 episódios). Depois volte: aparecem mais 13, incluindo os “What If” de Vegeta, Freeza e Cell.',
+    [1,4,5,6,8,10,13,14,15,18,20,21,24,25,26,27,2,3,7,9,11,12,16,17,19,22,23,28,29]],
+  ['Tournament & Hercule','Vença Novice, Adept e Advanced comprando cada cápsula na loja. Depois compre a Legend of Hercule e zere no Advanced.',
+    [30,31,32,33]],
+  ['Capsules & Breakthroughs','Farme zeni no torneio, complete as cápsulas e faça os 23 desejos a Shenron.',
+    [34,35,36,37,0]],
 ];
 
 const dbbChecklists = {
-  61: ['Breakthroughs', dbbFighters.map(name => dbbFighterPt[name] || name)],
+  37: ['Breakthroughs', dbbFighters.map(name => dbbFighterPt[name] || name)],
 };
 
 const dbbChecklistKey = 'retroprofiles-dbb-guide-v1';
@@ -251,7 +229,7 @@ function dbbGuideContent(earned) {
     <div class="guide-tags" lang="en">${dbbTrophyGroups.map(([label,ids]) =>
       `<div class="guide-tagrow">${guideTagBadge(label)}<div>${ids.map(i => dbbTrophyLink(i,earned)).join('')}</div></div>`
     ).join('')}</div>
-    <div class="guide-intro"><p>Lista espelhada no set base do RetroAchievements para o jogo de luta de PlayStation 2 (Dimps, 2002): os mesmos 61 objetivos, com os nomes e as descrições originais em inglês, mais uma platina. A história tem duas passadas: a primeira mostra 16 episódios e, ao terminar, aparecem mais 13, incluindo os “What If” de Vegeta, Freeza e Cell. Nada é perdível. O grosso do tempo vai no farm de zeni para as cápsulas e para as 161 Esferas do Dragão dos 23 Breakthroughs.</p></div>
+    <div class="guide-intro"><p>Set enxuto baseado no do RetroAchievements: os 29 episódios, torneios, Legend of Hercule e coleções, com os 23 Breakthroughs reduzidos a dois troféus. Nada é perdível: o tempo vai quase todo no farm de zeni para cápsulas e Esferas do Dragão.</p></div>
   </section>
   <section id="dbb-roadmap" tabindex="-1" class="guidebox" lang="pt-BR">
     <h2 class="heading" lang="en">Roadmap</h2>
@@ -268,8 +246,7 @@ function dbbGuideContent(earned) {
       <thead><tr><th scope="col">Lutador</th><th scope="col">Como liberar</th></tr></thead>
       <tbody>${dbbUnlocks.map(([who,how]) => `<tr><th scope="row">${esc(who)}</th><td>${esc(how)}</td></tr>`).join('')}</tbody>
     </table></div>
-    <div class="guide-intro"><h3 lang="en">Capsules</h3><p>Cada personagem tem uma bandeja de sete espaços no Skill Edit. Cápsulas vermelhas são golpes especiais, azuis são golpes físicos e verdes são equipamentos e itens de apoio. As cinzas da loja do Mr. Popo liberam modos (torneios Adept e Advanced e The Legend of Hercule) e as Esferas do Dragão. A seção “Recommended” da loja muda sempre que você sai e entra de novo; as cápsulas sorteadas (Gamble) são mais baratas e às vezes trazem esferas.</p></div>
-    <div class="guide-intro"><h3 lang="en">Shenron &amp; Breakthroughs</h3><p>Com as sete esferas, invoque Shenron no Skill Edit. Ele oferece o Breakthrough de três personagens sorteados; a cápsula libera todo o arsenal do lutador e ocupa a bandeja inteira. Salve antes de invocar para poder repetir o sorteio carregando o save. As fontes sobre o jogo são guias de jogadores da época, então os valores em zeni e as recompensas de cada episódio podem variar um pouco.</p></div>
+    <div class="guide-intro"><p>Cápsulas: vermelhas são golpes especiais, azuis golpes físicos, verdes equipamentos; cada lutador tem sete espaços no Skill Edit. Valores em zeni vêm de guias de jogadores e podem variar.</p></div>
   </section>`;
 }
 
