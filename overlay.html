@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RetroProfiles Overlay</title>
+<link rel="icon" href="assets/favicon.svg">
+<!--
+  RetroProfiles — achievement overlay for OBS (capture card / console streams).
+  Add this page as a Browser Source (1920×1080). Sign in once with "Interact", then every
+  trophy you mark on RetroProfiles pops up over the game. Options go in the URL:
+    pos=br|bl|tr|tl|tc|bc   corner/edge (default br)
+    scale=1.0               size multiplier
+    ms=6000                 how long each popup stays on screen
+    sound=0                 mute the chime (OBS can also control the source audio)
+-->
+<style>
+  :root{--scale:1;--edge-x:18px;--edge-y:30px}
+  html,body{margin:0;height:100%;background:transparent;overflow:hidden;font-family:Roboto,"Segoe UI",system-ui,sans-serif}
+  body.setup{background:#1a1626;color:#eee;overflow:auto}
+
+  /* ---------- popup (console-style card, sized for a 1920×1080 canvas) ---------- */
+  .stack{position:fixed;display:flex;flex-direction:column;align-items:flex-end;gap:12px;transform:scale(var(--scale));pointer-events:none}
+  .pos-tr{right:var(--edge-x);top:var(--edge-y);transform-origin:top right}
+  .pos-br{right:var(--edge-x);bottom:var(--edge-y);transform-origin:bottom right;flex-direction:column-reverse}
+  .pos-tl{align-items:flex-start;left:var(--edge-x);top:var(--edge-y);transform-origin:top left}
+  .pos-bl{align-items:flex-start;left:var(--edge-x);bottom:var(--edge-y);transform-origin:bottom left;flex-direction:column-reverse}
+  .pos-tc{align-items:center;left:50%;top:var(--edge-y);transform:translateX(-50%) scale(var(--scale));transform-origin:top center}
+  .pos-bc{align-items:center;left:50%;bottom:var(--edge-y);transform:translateX(-50%) scale(var(--scale));transform-origin:bottom center;flex-direction:column-reverse}
+
+  /* Measured from a 1080p console capture: 667×112 card, 30px from the top, 18px from the right. */
+  .pop{position:relative;display:flex;align-items:center;box-sizing:border-box;width:667px;height:112px;padding:0 28px 0 22px;border-radius:10px;
+       background:rgba(30,30,30,.96);color:#fff;box-shadow:0 4px 18px rgba(0,0,0,.35);
+       font-family:"SST","SST Roman","SST W55 Regular","Inter","Segoe UI",Roboto,system-ui,sans-serif;animation:pop-in .35s cubic-bezier(.22,.9,.3,1) both}
+  .pos-tl .pop,.pos-bl .pop{animation-name:pop-in-left}
+  .pos-tc .pop,.pos-bc .pop{animation-name:pop-in-center}
+  .pop.out{animation:pop-out .3s ease-in forwards}
+  .pop .art{width:64px;height:64px;flex-shrink:0;overflow:hidden;background:#121214;box-shadow:0 0 0 2px #3a3a3c}
+  .pop .art>img{width:100%;height:100%;object-fit:cover;display:block}
+  /* Trophy art frames — same rules as index.html */
+  .realbadge{display:block;width:100%;height:100%;position:relative;overflow:hidden;background:linear-gradient(145deg,#343c42,#161e25);border:1px solid #9a9a9a;box-sizing:border-box}
+  .realbadge img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;image-rendering:pixelated}
+  .oot-trophy-art img{image-rendering:auto}
+  .sh4-trophy-art{display:block;width:100%;height:100%;overflow:hidden;background:#171719}
+  .sh4-trophy-art img{display:block;width:100%;height:100%;object-fit:cover}
+  .sh4-trophy-art[data-art="ten-star-result"] img{object-position:left center}
+  .pop .txt{flex:1;min-width:0;margin-left:29px}
+  .pop .name{display:flex;align-items:center;gap:6px;font-size:28px;font-weight:400;line-height:1.15;letter-spacing:-.01em}
+  .pop .name svg{flex-shrink:0;margin-top:-2px}
+  .pop .name span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pop .sub{display:block;margin-top:4px;font-size:21px;color:#a3a3a3;line-height:1.2}
+
+  .pill{position:fixed;left:48px;top:48px;padding:8px 14px;border-radius:20px;background:rgba(30,30,32,.94);color:#ddd;font-size:14px;animation:pop-in-left .4s both}
+  .pill.out{animation:pop-out .35s forwards}
+  .pill i{display:inline-block;width:9px;height:9px;border-radius:50%;background:#6fd36f;margin-right:8px}
+  .pill.err i{background:#e06060}
+
+  @keyframes pop-in{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
+  @keyframes pop-in-left{from{opacity:0;transform:translateX(-48px)}to{opacity:1;transform:none}}
+  @keyframes pop-in-center{from{opacity:0;transform:translateY(-24px)}to{opacity:1;transform:none}}
+  @keyframes pop-out{to{opacity:0;transform:translateX(24px)}}
+
+  /* ---------- setup / sign-in screen (shown only while signed out) ---------- */
+  .setup-box{max-width:460px;margin:40px auto;padding:24px;background:#fff;color:#333;border-radius:6px;box-shadow:0 10px 40px #0008;font-size:14px}
+  .setup-box h1{margin:0 0 4px;font-size:20px;color:#5e4b8b}
+  .setup-box p{margin:8px 0;color:#555;line-height:1.45}
+  .setup-box form{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+  .setup-box input{padding:10px;border:1px solid #bbb;border-radius:3px;font:inherit}
+  .setup-box button{padding:10px;border:0;border-radius:3px;font:inherit;font-weight:700;cursor:pointer}
+  .setup-box .primary{background:#6a9a4f;color:#fff}
+  .setup-box .google{background:#fff;border:1px solid #bbb;color:#333}
+  .setup-box .msg{min-height:1em;color:#b23b3b;font-size:13px}
+  .setup-box ol{padding-left:18px;color:#555;line-height:1.5}
+  .setup-box code{background:#f1eef7;padding:1px 4px;border-radius:3px}
+</style>
+</head>
+<body>
+<div id="stack" class="stack"></div>
+
+<script src="firebase-config.js?v=2"></script>
+<script src="ocarina-of-time-guide.js?v=ord1"></script>
+<script src="ocarina-of-time-remake.js?v=ord1"></script>
+<script src="a-link-to-the-past.js?v=ord1"></script>
+<script src="silent-hill-4.js?v=ord1"></script>
+<script src="donkey-kong-country.js?v=ord1"></script>
+<script src="ghost-rider.js?v=ord1"></script>
+<script src="dragon-ball-z-sagas.js?v=ord1"></script>
+<script src="silent-hill.js?v=ord1"></script>
+<script src="pokemon-firered.js?v=ord1"></script>
+<script src="dragon-ball-z-buus-fury.js?v=ord1"></script>
+<script type="module">
+const SDK = 'https://www.gstatic.com/firebasejs/10.12.2/';
+const DATES_KEY = 'rp-unlock-times-v1';
+const TEST_KEY = 'rp-overlay-test-v1';
+const params = new URLSearchParams(location.search);
+const opt = {
+  pos: ['br','bl','tr','tl','tc','bc'].includes(params.get('pos')) ? params.get('pos') : 'tr',
+  scale: Math.min(3, Math.max(.4, Number(params.get('scale')) || 1)),
+  ms: Math.min(30000, Math.max(2000, Number(params.get('ms')) || 5000)),
+  sound: params.get('sound') !== '0',
+};
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tr = en => en; // the overlay is always in English
+
+const stack = $('stack');
+stack.classList.add('pos-' + opt.pos);
+document.documentElement.style.setProperty('--scale', opt.scale);
+
+// ---------- trophy catalog (same data files as the site) ----------
+const games = {
+  oot: { name: 'The Legend of Zelda: Ocarina of Time', cover: 'assets/covers/ocarina-of-time-cover.webp',
+         trophy: i => ootTrophyData[i] && { tier: ootTrophyData[i].tier, title: ootTrophyData[i].title, art: `<span class="realbadge oot-trophy-art"><img src="assets/oot-trophy-art/${ootTrophyData[i].art}" alt=""></span>` } },
+};
+const modules = [
+  [alttp, alttpTrophyBadge, 'assets/covers/a-link-to-the-past-cover.webp'],
+  [ootRemake, ootrTrophyBadge], [silentHill4, sh4TrophyBadge], [donkeyKongCountry, dkcTrophyBadge],
+  [ghostRider, grTrophyBadge], [dbzSagas, dbzTrophyBadge], [silentHill1, sh1TrophyBadge],
+  [pokemonFireRed, pfrTrophyBadge], [dbzBuusFury, dbfTrophyBadge],
+];
+for (const [g, badge, cover] of modules) {
+  games[g.id] = { name: g.name, cover: g.coverPath || cover,
+    trophy: i => g.trophies[i] && { tier: g.trophies[i][0], title: g.trophies[i][1], art: badge(i) } };
+}
+// Mirror of trophyDateKey() in ocarina-of-time-guide.js: "<game>:<index>", with versioned ids for three games.
+const PREFIX = { 'oot-45': 'oot', 'sh4-40': 'sh4', 'alttp-38': 'alttp' };
+function describe(key) {
+  const m = /^(.+):(\d+)$/.exec(key);
+  if (!m) return null;
+  const id = PREFIX[m[1]] || m[1], g = games[id], t = g && g.trophy(Number(m[2]));
+  return t ? { ...t, game: g.name, cover: g.cover, index: Number(m[2]) } : null;
+}
+
+// ---------- chime ----------
+let audio = null;
+function chime(tier) {
+  if (!opt.sound) return;
+  try {
+    audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+    if (audio.state === 'suspended') audio.resume();
+    const notes = tier === 'p' ? [523.25, 659.25, 783.99, 1046.5, 1318.5] : tier === 'g' ? [659.25, 880, 1174.66] : [783.99, 1174.66];
+    const t0 = audio.currentTime;
+    notes.forEach((f, i) => {
+      const o = audio.createOscillator(), g = audio.createGain(), s = t0 + i * .1;
+      o.type = 'triangle'; o.frequency.value = f;
+      g.gain.setValueAtTime(.0001, s);
+      g.gain.exponentialRampToValueAtTime(.18, s + .02);
+      g.gain.exponentialRampToValueAtTime(.0001, s + .6);
+      o.connect(g).connect(audio.destination); o.start(s); o.stop(s + .65);
+    });
+  } catch {}
+}
+
+// ---------- popups ----------
+const TIER = { p: 'Platinum', g: 'Gold', s: 'Silver', b: 'Bronze' };
+// Pixel trophy cups — copied from cup() in index.html so the overlay uses the site's own icons.
+function cup(k, size = 28) {
+  const base=["................","...XXXXXXXXXX...",".XXXHHLLLLLMXXX.","X..XHLLLLLLMX..X","X..XHLLLLLLMX..X","X..XHLLLLLLMX..X",".X.XHLLLLLLMX.X.","..XXXHLLLLMXXX..","....XXHLLMXX....","......XLMX......","......XLMX......",".....XHLLMX.....","....XXXXXXXX....","....XHLLLLMX....","....XXXXXXXX....","................"];
+  const plat=["..............S.","...XXXXXXXXXX...",".XXXHHLLLLLMXXX.","X..XHLLWGLLMX..X","X..XHLWGGGLMX..X","X..XHLLGGLLMX..X",".X.XHLLLLLLMX.X.","..XXXHLLLLMXXX..","....XXHLLMXX....","......XLMX......","......XLMX......",".S...XHLLMX.....","SSS.XXXXXXXX....",".S..XHLLLLMX..S.","....XXXXXXXX.SSS","..............S."];
+  const pal={p:{X:'#2a2160',H:'#ffffff',L:'#9fe3ff',M:'#8b72f0',G:'#e046c8',W:'#ffd2f4',S:'#45b8ec'},g:{X:'#6b4708',H:'#fff2b8',L:'#f0c14b',M:'#b07d17'},s:{X:'#4b4f57',H:'#ffffff',L:'#cfd3da',M:'#8b9099'},b:{X:'#55270f',H:'#ffd9bd',L:'#d98a55',M:'#8f4a22'}}[k]||{X:'#4b4f57',H:'#fff',L:'#cfd3da',M:'#8b9099'};
+  let r='';(k==='p'?plat:base).forEach((row,y)=>{let x=0;while(x<16){const c=row[x];if(pal[c]){let w=1;while(row[x+w]===c)w++;r+=`<rect x="${x}" y="${y}" width="${w}" height="1" fill="${pal[c]}"/>`;x+=w}else x++}});
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-label="${TIER[k] || ''}">${r}</svg>`;
+}
+const queue = [];
+const MAX_VISIBLE = 1; // one card at a time, like a console notification
+function pump() { while (queue.length && stack.children.length < MAX_VISIBLE) show(queue.shift()); }
+function show(n) {
+  const el = document.createElement('div');
+  el.className = 'pop t-' + n.tier;
+    el.title = n.game || '';
+  el.innerHTML = `<div class="art">${n.art || (n.cover ? `<img src="${esc(n.cover)}" alt="">` : '')}</div>
+    <div class="txt"><div class="name">${cup(n.tier)}<span>${esc(n.title)}</span></div><span class="sub">${n.test ? 'Overlay test' : 'Trophy earned!'}</span></div>`;
+  stack.appendChild(el);
+  chime(n.tier);
+  setTimeout(() => { el.classList.add('out'); setTimeout(() => { el.remove(); setTimeout(pump, 250); }, 320); }, opt.ms);
+}
+function enqueue(list) {
+  // Oldest first; a platinum always comes after the trophy that completed the list.
+  list.sort((a, b) => (a.tier === 'p') - (b.tier === 'p') || a.time - b.time);
+  queue.push(...list);
+  pump();
+}
+function pill(text, error) {
+  const p = document.createElement('div');
+  p.className = 'pill' + (error ? ' err' : '');
+  p.innerHTML = '<i></i>' + esc(text);
+  document.body.appendChild(p);
+  setTimeout(() => { p.classList.add('out'); setTimeout(() => p.remove(), 350); }, 4000);
+}
+
+// ---------- watching the account ----------
+const parse = v => { try { return JSON.parse(v) || {}; } catch { return {}; } };
+let known = null, lastTest = 0;
+function onDoc(doc) {
+  const data = (doc && doc.data) || {};
+  const dates = parse(data[DATES_KEY]);
+  const test = Number(data[TEST_KEY]) || 0;
+  if (known === null) {          // first snapshot: remember what was already earned
+    known = new Set(Object.keys(dates));
+    lastTest = test;
+    return;
+  }
+  const fresh = [];
+  for (const [key, time] of Object.entries(dates)) {
+    if (known.has(key)) continue;
+    known.add(key);
+    const d = describe(key);
+    if (d) fresh.push({ ...d, time: Number(time) || Date.now() });
+  }
+  for (const key of known) if (!(key in dates)) known.delete(key); // unmarked → can pop again if re-marked
+  if (fresh.length) enqueue(fresh);
+  if (test > lastTest) { lastTest = test; testPopup(); }
+}
+function testPopup() {
+  const d = describe('oot-45:1') || { tier: 'g', title: 'Hero of Time', game: 'RetroProfiles' };
+  enqueue([{ ...d, tier: 'g', test: true, time: Date.now() }]);
+}
+
+// ---------- sign-in screen (OBS: right-click the source → Interact) ----------
+function setupScreen(auth, A) {
+  document.body.classList.add('setup');
+  const box = document.createElement('div');
+  box.className = 'setup-box';
+  box.innerHTML = `<h1>RetroProfiles Overlay</h1>
+    <p>Entre com a mesma conta do RetroProfiles. Depois disso esta tela fica transparente e os troféus que você marcar no site aparecem por cima do jogo.</p>
+    <ol><li>No OBS, clique com o botão direito na fonte → <b>Interagir</b>.</li><li>Faça login abaixo (só na primeira vez).</li><li>Marque os troféus pelo celular ou PC enquanto joga.</li></ol>
+    <button class="google" type="button" data-google>Entrar com Google</button>
+    <form><input type="email" name="email" placeholder="E-mail" required autocomplete="email"><input type="password" name="password" placeholder="Senha" required autocomplete="current-password"><button class="primary">Entrar</button></form>
+    <div class="msg"></div>
+    <p style="font-size:12px;color:#888">Se o login com Google não abrir dentro do OBS, use e-mail e senha (dá para criar uma senha em "Forgot password?" no site).</p>`;
+  document.body.appendChild(box);
+  const msg = box.querySelector('.msg');
+  const go = async fn => { msg.textContent = ''; try { await fn(); } catch (e) { msg.textContent = e.code === 'auth/invalid-credential' ? 'E-mail ou senha incorretos.' : (e.message || 'Erro ao entrar.'); } };
+  box.querySelector('[data-google]').onclick = () => go(() => A.signInWithPopup(auth, new A.GoogleAuthProvider()));
+  box.querySelector('form').onsubmit = e => { e.preventDefault(); const f = e.target; go(() => A.signInWithEmailAndPassword(auth, f.email.value.trim(), f.password.value)); };
+  return box;
+}
+
+// Demo mode for previews without an account: overlay.html?demo=1
+if (params.get('demo') === '1') {
+  const keys = Object.keys(games).flatMap(id => [1, 2].map(i => (Object.entries(PREFIX).find(([, v]) => v === id)?.[0] || id) + ':' + i));
+  enqueue([describe(keys[4]), describe(keys[9]), { ...describe('oot-45:0'), tier: 'p' }].filter(Boolean).map((d, i) => ({ ...d, time: i })));
+} else if (!window.RP_FIREBASE_CONFIG) {
+  pill('Firebase is not configured', true);
+} else {
+  const [{ initializeApp }, A, F] = await Promise.all([import(SDK + 'firebase-app.js'), import(SDK + 'firebase-auth.js'), import(SDK + 'firebase-firestore.js')]);
+  const app = initializeApp(window.RP_FIREBASE_CONFIG), auth = A.getAuth(app), db = F.getFirestore(app);
+  let unwatch = null, box = null;
+  A.onAuthStateChanged(auth, user => {
+    unwatch?.(); unwatch = null; known = null;
+    if (!user) { box = box || setupScreen(auth, A); return; }
+    box?.remove(); box = null; document.body.classList.remove('setup');
+    unwatch = F.onSnapshot(F.doc(db, 'users', user.uid),
+      s => onDoc(s.exists() ? s.data() : null),
+      e => pill(tr('Connection error: ', 'Erro de conexão: ') + (e.code || e.message), true));
+    pill(tr('Connected as ', 'Conectado como ') + (user.email || user.displayName || 'RetroProfiles'));
+  });
+}
+</script>
+</body>
+</html>

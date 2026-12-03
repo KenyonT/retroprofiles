@@ -107,3 +107,14 @@ service cloud.firestore {
 ```
 
 5. Em **Project settings → Your apps**, registre um app Web (`</>`) e copie o objeto `firebaseConfig` para `firebase-config.js`, no lugar de `null`. Esses valores identificam o projeto e não são segredos. Quem protege os dados são as regras acima.
+
+## Overlay de conquistas para OBS
+
+O arquivo `overlay.html` mostra um popup por cima do jogo sempre que você marca um troféu no RetroProfiles. Ele foi pensado para consoles jogados por placa de captura: você marca o troféu no celular ou no PC e o popup aparece na transmissão ou na gravação.
+
+1. No site, entre na conta e abra **Stream Overlay** no menu do perfil. Escolha posição, tamanho, duração, idioma e som e copie o endereço.
+2. No OBS, adicione uma fonte **Navegador** de 1920×1080 com esse endereço.
+3. Clique com o botão direito na fonte → **Interagir** e entre com a mesma conta (só na primeira vez). Se o login com Google não abrir dentro do OBS, use e-mail e senha.
+4. O botão **Send test pop-up** do site manda um popup de teste para conferir a configuração.
+
+O overlay não guarda progresso próprio. Ele acompanha em tempo real o documento `users/{uid}` que o `account-sync.js` já sincroniza e mostra os troféus que aparecem como novos em `rp-unlock-times-v1`. O popup segue as medidas de uma notificação de troféu do PS5, tiradas de uma captura em 1080p: card escuro de 667×112 px, a 30 px do topo e 18 px da direita. À esquerda fica a arte do troféu, no mesmo formato dos ícones do site. Ao lado aparecem o trofeuzinho pixelado do site, na cor da categoria, o nome do troféu e, embaixo, “Trophy earned!”. Aparece um por vez, por 5 segundos. A platina aparece depois do troféu que completou a lista. O teste usa a chave `rp-overlay-test-v1`. Parâmetros de URL: `pos` (`tr` por padrão, ou `br`, `bl`, `tl`, `tc`, `bc`), `scale`, `ms` e `sound=0`. Os textos do popup ficam sempre em inglês. `overlay.html?demo=1` mostra três popups de exemplo sem precisar de conta. As artes e os nomes dos troféus vêm dos mesmos arquivos de jogo do site. Um jogo novo entra no overlay quando é adicionado à lista `modules` dentro de `overlay.html`.
