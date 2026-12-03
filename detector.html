@@ -55,7 +55,7 @@ code{background:#0004;padding:1px 5px;border-radius:3px}
       </div>
       <video id="video" muted playsinline></video>
       <div class="state"><span class="dot" id="dot"></span><span id="state">Stopped</span></div>
-      <div class="meter" title="How much the current frame looks like a green menu or results screen"><i id="meter"></i></div>
+      <div class="meter" title="Full and green: a menu or results panel is on screen. Grey: how green the frame is (gameplay)"><i id="meter"></i></div>
       <p class="note" id="flow" style="margin:8px 0 0"></p>
       <div class="row" style="margin-top:12px">
         <label class="btn ghost" style="cursor:pointer">Test with a screenshot… <input id="file" type="file" accept="image/*" hidden></label>
@@ -70,7 +70,7 @@ code{background:#0004;padding:1px 5px;border-radius:3px}
   <div>
     <section>
       <h2>Automatic trophies</h2>
-      <p class="note">Detected from the green results screen at the end of each level, plus the menus for Pendulum and Two Players. The other trophies stay manual on the site.</p>
+      <p class="note">Read from the results screen at the end of each level (level name, characters and stats) and from the main menu for the Pendulum Room. The other trophies stay manual on the site.</p>
       <ul class="list" id="auto"></ul>
     </section>
   </div>
@@ -89,7 +89,7 @@ const DBZ = {
   game: dbzSagas,
   levels: dbzLevels.map(l => l[1]),
   characters: ['Goku','Gohan','Vegeta','Piccolo','Trunks','Krillin','Tien','Yamcha','Broly','Bardock'],
-  pendulum: 20, broly: 21, bardock: 22, friends: 23, coop: 24, dragonBalls: 25, capsule: 26,
+  pendulum: 20, broly: 21, bardock: 22, friends: 23, coop: 24, dragonBalls: 25,
   statsWords: ['Enemies Defeated', 'Objects Destroyed', 'Melee Ratio', 'Ki Attack Ratio', 'Continue'],
   menuItems: ['Play Sagas', 'Tutorial', 'Pendulum', 'Options', 'Load Game', 'Extras'],
   dragonBallLevels: [2, 4], // the only levels with Dragon Balls; all seven are required to finish them
@@ -118,75 +118,72 @@ function award(index, why) {
 }
 
 // Text → trophies. Returns a summary of what was read.
+// Results screen, as captured from the game:
+//   The Arrival                         (level name, above the panel)
+//   Goku                                (one player)   or   Goku   …   Piccolo   (two players)
+//   Enemies Defeated 19 · Health Capsules 10/10 · Z Coins 4/4 · Senzu Beans 2/2 ·
+//   Objects Destroyed 16 · Melee Ratio 86% · Ki Attack Ratio 14% · Continue
+// Health Capsules are health pick-ups, not the upgrade capsules of Capsule Corp., which stays manual.
 function applyResults(text) {
   const lines = text.split('\n').map(s => s.trim()).filter(Boolean);
-  const level = bestMatch(lines, DBZ.levels, 0.72);
-  const character = bestMatch(lines, DBZ.characters, 0.75, true);
-  // The chapter list is also green and shows level names, so the stats block is required.
+  // The level list in Select Saga also shows level names, so the stats block is required.
   const stats = bestMatch(lines, DBZ.statsWords, 0.7, false, true);
-  if (!level || !stats) return { ok: false, results: !!stats, lines };
-  const n = DBZ.levels.indexOf(level.value) + 1;
-  const before = earned();
-  const storyDone = before.has(19);
-  award(n, `level “${level.value}” completed`);
+  const levelAt = lines.findIndex(l => bestMatch([l], DBZ.levels, 0.72));
+  if (levelAt < 0 || !stats) return { ok: false, results: !!stats, lines };
+  const level = bestMatch([lines[levelAt]], DBZ.levels, 0.72).value;
+  // Players: the character names between the level name and the first stats line. Level names
+  // such as “Super Saiyan Goku” also contain names, so the level line itself is skipped.
+  const players = [];
+  for (const l of lines.slice(levelAt + 1)) {
+    if (bestMatch([l], DBZ.statsWords, 0.7, false, true)) break;
+    for (const w of norm(l).split(' ')) {
+      const c = DBZ.characters.find(c => similarity(w, c) >= 0.8);
+      if (c && !players.includes(c)) players.push(c);
+    }
+  }
+  const n = DBZ.levels.indexOf(level) + 1;
+  const storyDone = earned().has(19);
+  award(n, `level “${level}” completed`);
   if (storyDone || flow.mode === 'pendulum') award(DBZ.pendulum, flow.mode === 'pendulum' ? 'level completed in the Pendulum Room' : 'level replayed after the story');
-  const names = new Set(lines.flatMap(l => norm(l).split(' ')).map(w => DBZ.characters.find(c => similarity(w, c) >= 0.8)).filter(Boolean));
-  if (flow.coop === 'mode' && names.size >= 2) setFlow({ coop: 'confirmed' }, 'two characters on the results screen');
-  if (flow.coop === 'confirmed') award(DBZ.coop, 'level completed in Two Players mode');
-  if (DBZ.dragonBallLevels.includes(n)) award(DBZ.dragonBalls, `all seven Dragon Balls (required in “${level.value}”)`);
-  const who = character && character.value;
-  if (who === 'Broly') award(DBZ.broly, 'level completed as Broly');
-  if (who === 'Bardock') award(DBZ.bardock, 'level completed as Bardock');
-  if (DBZ.friendNames.includes(who)) {
+  if (players.length >= 2) award(DBZ.coop, `level completed in two-player co-op (${players.join(' + ')})`);
+  if (DBZ.dragonBallLevels.includes(n)) award(DBZ.dragonBalls, `all seven Dragon Balls (required in “${level}”)`);
+  if (players.includes('Broly')) award(DBZ.broly, 'level completed as Broly');
+  if (players.includes('Bardock')) award(DBZ.bardock, 'level completed as Bardock');
+  const friends = players.filter(p => DBZ.friendNames.includes(p));
+  if (friends.length) {
     let seen = [];
     try { seen = JSON.parse(localStorage.getItem(DBZ.extraKey) || '{}').friends || []; } catch {}
-    if (!seen.includes(who)) { seen.push(who); localStorage.setItem(DBZ.extraKey, JSON.stringify({ friends: seen })); log(`${who} counted for Old Friends (${seen.length}/3)`); }
+    for (const who of friends) if (!seen.includes(who)) { seen.push(who); log(`${who} counted for Old Friends (${seen.length}/3)`); }
+    localStorage.setItem(DBZ.extraKey, JSON.stringify({ friends: seen }));
     if (DBZ.friendNames.every(f => seen.includes(f))) award(DBZ.friends, 'levels completed as Krillin, Tien and Yamcha');
   }
-  for (const l of lines) {
-    const m = /capsul\w*\D{0,6}(\d)\s*[\/l|]\s*(\d)/i.exec(l);
-    if (m && +m[1] >= 1) { award(DBZ.capsule, `capsule collected (${m[1]}/${m[2]})`); break; }
-  }
-  return { ok: true, level: level.value, character: who };
+  return { ok: true, level, players };
 }
 
-// ---------- menu state machine ----------
-// Manual: Play Sagas or Pendulum → One Player / Two Players → Select Saga → Select Character,
-// where player 2 presses START. Highlighted menu text is white; the rest is dim green, so the
-// white-only OCR image mostly contains the selected option.
-// coop: null → 'mode' (Two Players chosen) → 'confirmed' (player 2 joined) → trophy at the results screen.
-let flow = { mode: null, coop: null, until: 0 };
-try { const f = JSON.parse(localStorage.getItem('detector-flow') || 'null'); if (f && f.until > Date.now()) flow = f; } catch {}
+// ---------- menus ----------
+// Only the selected menu item is drawn in white; the others are green and drop out of the
+// white-only OCR image. The character screen after it is titled with the mode: PLAY SAGAS or PENDULUM.
+let flow = { mode: null, until: 0 };
+try { const f = JSON.parse(localStorage.getItem('detector-flow') || 'null'); if (f && f.until > Date.now()) flow = { mode: f.mode, until: f.until }; } catch {}
 function setFlow(patch, why) {
-  const before = JSON.stringify(flow);
-  if (patch.coop === 'mode' && flow.coop !== 'mode') flowSince = Date.now();
+  const before = flow.mode;
   flow = { ...flow, ...patch, until: Date.now() + 3 * 3600e3 };
   try { localStorage.setItem('detector-flow', JSON.stringify(flow)); } catch {}
-  if (JSON.stringify({ ...flow, until: 0 }) !== JSON.stringify({ ...JSON.parse(before), until: 0 })) log(`Mode: ${flow.mode || '—'} · co-op: ${flow.coop === 'confirmed' ? 'player 2 joined' : flow.coop === 'mode' ? 'Two Players chosen, waiting for player 2' : 'off'} (${why})`);
+  if (flow.mode !== before) log(`Mode: ${flow.mode === 'pendulum' ? 'Pendulum' : 'Play Sagas'} (${why})`);
   drawFlow();
 }
 function applyMenu(text) {
-  const t = norm(text), lines = text.split('\n').map(s => s.trim()).filter(Boolean);
-  const has = re => re.test(t);
-  // Main menu: the one item read in white is the selected one.
+  const lines = text.split('\n').map(s => s.trim()).filter(Boolean);
   const items = DBZ.menuItems.filter(m => bestMatch(lines, [m], 0.75, false, true));
   if (items.length === 1 && (items[0] === 'Play Sagas' || items[0] === 'Pendulum')) {
-    setFlow({ mode: items[0] === 'Pendulum' ? 'pendulum' : 'sagas' }, `“${items[0]}” selected`);
+    setFlow({ mode: items[0] === 'Pendulum' ? 'pendulum' : 'sagas' }, `“${items[0]}” on screen`);
     return 'menu';
   }
-  const one = has(/\b(one|1) ?players?\b/), two = has(/\b(two|2) ?players?\b/);
-  if (two && !one) { setFlow({ coop: 'mode' }, '“Two Players” selected'); return 'players'; }
-  if (one && !two) { setFlow({ coop: null }, '“One Player” selected'); return 'players'; }
-  if (has(/select ?(a )?character|character ?select/) || (flow.coop === 'mode' && has(/player ?2|\b2p\b|\bp2\b/))) {
-    // Before joining, player 2's side asks for START; once it is gone and player 2 is named, they joined.
-    if (flow.coop === 'mode' && has(/player ?2|\b2p\b|\bp2\b/) && !has(/press ?start|start ?to ?join/)) setFlow({ coop: 'confirmed' }, 'player 2 joined at Select Character');
-    return 'characters';
-  }
-  return null;
+  return items.length ? 'menu' : null;
 }
 function drawFlow() {
   const el = document.getElementById('flow'); if (!el) return;
-  el.textContent = `Mode: ${flow.mode === 'pendulum' ? 'Pendulum' : flow.mode === 'sagas' ? 'Play Sagas' : 'not seen yet'} · Co-op: ${flow.coop === 'confirmed' ? 'on (player 2 joined)' : flow.coop === 'mode' ? 'waiting for player 2' : 'off'}`;
+  el.textContent = `Mode: ${flow.mode === 'pendulum' ? 'Pendulum' : flow.mode === 'sagas' ? 'Play Sagas' : 'not seen yet'} · Co-op is read from the results screen (two character names).`;
 }
 
 // ---------- fuzzy matching ----------
@@ -212,26 +209,34 @@ function bestMatch(lines, options, min, wholeWord, inside) {
 }
 
 // ---------- screen detection ----------
-// The results panel is a large, fairly uniform dark green area with white text.
-const small = document.createElement('canvas'); small.width = 160; small.height = 90;
+// Every menu and results screen is a dark green panel framed by two thin, bright green lines that
+// cross the whole panel: one near the top (about 13–16% of the height) and one near the bottom
+// (about 83–87%). Measured on GameCube (4:3, pillarboxed) and PS2 (stretched 16:9) captures.
+// Grass levels are just as green overall, but never have those lines.
+const SW = 320, SH = 180;
+const small = document.createElement('canvas'); small.width = SW; small.height = SH;
 const sctx = small.getContext('2d', { willReadFrequently: true });
-function greenScore(src) {
-  sctx.drawImage(src, 0, 0, 160, 90);
-  const d = sctx.getImageData(0, 0, 160, 90).data;
-  let lit = 0, green = 0, white = 0, band = 0, bandGreen = 0;
-  for (let i = 0; i < d.length; i += 4) {
-    const y = (i >> 2) / 160 | 0, mid = y > 36 && y < 58; // centre band of the frame
-    const r = d[i], g = d[i+1], b = d[i+2];
-    if (r + g + b < 45) continue; // letterbox / black bars
-    lit++; if (mid) band++;
-    if (r > 190 && g > 190 && b > 190) white++;
-    else if (g > 40 && g < 135 && g > r * 1.35 && g > b * 1.25) { green++; if (mid) bandGreen++; } // the panel is a dark green
+function screenInfo(src) {
+  sctx.drawImage(src, 0, 0, SW, SH);
+  const d = sctx.getImageData(0, 0, SW, SH).data;
+  const line = new Array(SH).fill(false);
+  let lit = 0, green = 0;
+  for (let y = 0; y < SH; y++) {
+    let l = 0, bright = 0;
+    for (let x = 0; x < SW; x++) {
+      const i = (y * SW + x) * 4, r = d[i], g = d[i+1], b = d[i+2];
+      if (r + g + b < 45) continue; // letterbox / black bars
+      l++;
+      if (g > 90 && g > r * 1.4 && g > b * 1.4) bright++;
+      if (g > 40 && g < 135 && g > r * 1.35 && g > b * 1.25) green++;
+    }
+    lit += l;
+    line[y] = l > SW * 0.4 && bright / l > 0.6;
   }
-  if (lit < 2000) return 0;
-  // Mostly green, with a little white text: grass levels have too little green, the Time Chamber too much white.
-  const w = white / lit;
-  // The panel crosses the whole middle of the screen, so the centre band must be almost all green.
-  return w < 0.004 || w > 0.25 || band < 500 ? 0 : Math.min(green / lit, bandGreen / band * 0.9);
+  // A frame line is thin: a big bright green area (a ki blast, the Capsule Corp. logo) is not.
+  const thin = y => line[y] && !line[y - 3] && !line[y + 3];
+  const any = (a, b) => { for (let y = Math.ceil(SH * a); y < SH * b; y++) if (thin(y)) return true; return false; };
+  return { panel: any(0.08, 0.25) && any(0.75, 0.92), green: lit ? green / lit : 0 };
 }
 
 // White text → black on white, upscaled, for OCR.
@@ -260,19 +265,15 @@ async function ocr(src) {
 
 // ---------- loop ----------
 const video = document.getElementById('video');
-let stream = null, timer = null, busy = false, onScreen = false, lastHandled = 0, hits = 0, cooldown = 0, lastScan = 0, flowSince = 0;
-const THRESHOLD = 0.65;
+let stream = null, timer = null, busy = false, onScreen = false, lastHandled = 0, hits = 0, cooldown = 0;
 async function tick() {
   if (busy || !video.videoWidth) return;
-  const score = greenScore(video);
-  document.getElementById('meter').style.width = Math.min(100, score * 100 / THRESHOLD) + '%';
-  if (score < THRESHOLD) {
+  const s = screenInfo(video);
+  const meter = document.getElementById('meter');
+  meter.style.width = (s.panel ? 100 : Math.min(90, s.green * 100)) + '%';
+  meter.style.background = s.panel ? 'var(--ok)' : 'var(--muted)';
+  if (!s.panel) {
     hits = 0; if (onScreen && Date.now() - lastHandled > 1500) onScreen = false;
-    // Waiting for player 2: Select Character may not be green, so read the screen every 2 s for a while.
-    if (flow.coop === 'mode' && Date.now() - lastScan > 2000 && Date.now() - flowSince < 180e3) {
-      lastScan = Date.now(); busy = true;
-      try { await read(video, true, true); } finally { busy = false; }
-    }
     return;
   }
   if (onScreen || Date.now() < cooldown) return; // already read, or a failed read just now
@@ -280,15 +281,15 @@ async function tick() {
   busy = true;
   try { await read(video, true); } finally { busy = false; }
 }
-async function read(src, live, scan) {
-  if (!scan) setState('Reading screen…', 'busy');
+async function read(src, live) {
+  setState('Reading screen…', 'busy');
   const text = await ocr(src);
   const r = applyResults(text);
-  if (r.ok) { onScreen = true; lastHandled = Date.now(); log(`Results: ${r.level}${r.character ? ' · ' + r.character : ''}`); }
+  if (r.ok) { onScreen = true; lastHandled = Date.now(); log(`Results: ${r.level} · ${r.players.join(' + ') || 'character not read'}`); }
   else {
     r.menu = applyMenu(text);
     cooldown = Date.now() + (r.menu ? 1500 : 4000); // menus are re-read as the selection moves
-    if (!r.menu && !scan) log(r.results ? 'Results screen seen, but the level name could not be read' + (live ? ' (will retry)' : '') + ': ' + r.lines.slice(0, 3).join(' | ') : 'Green screen that is not a results screen or a known menu: ' + (r.lines.slice(0, 3).join(' | ') || 'no text'), r.results ? 'err' : '');
+    if (!r.menu) log(r.results ? 'Results screen seen, but the level name could not be read' + (live ? ' (will retry)' : '') + ': ' + r.lines.slice(0, 3).join(' | ') : 'Menu screen not used for trophies: ' + (r.lines.slice(0, 3).join(' | ') || 'no text'), r.results ? 'err' : '');
   }
   setState(live ? 'Watching' : 'Stopped', live ? 'on' : '');
   return r;
@@ -337,7 +338,7 @@ function log(text, cls) {
 }
 function drawList() {
   const set = earned(), t = DBZ.game.trophies;
-  const auto = [...DBZ.levels.map((_, i) => i + 1), DBZ.pendulum, DBZ.broly, DBZ.bardock, DBZ.friends, DBZ.coop, DBZ.dragonBalls, DBZ.capsule];
+  const auto = [...DBZ.levels.map((_, i) => i + 1), DBZ.pendulum, DBZ.broly, DBZ.bardock, DBZ.friends, DBZ.coop, DBZ.dragonBalls];
   document.getElementById('auto').innerHTML = auto.map(i => `<li class="${set.has(i) ? 'done' : ''}"><span>${set.has(i) ? '✓ ' : ''}${t[i][1]}</span><span>${i <= 19 ? 'Level ' + i : ''}</span></li>`).join('');
 }
 document.getElementById('start').onclick = start;
@@ -345,15 +346,15 @@ document.getElementById('stop').onclick = stop;
 document.getElementById('file').onchange = async e => {
   const f = e.target.files[0]; if (!f) return;
   const img = new Image(); img.src = URL.createObjectURL(f); await img.decode();
-  const score = greenScore(img);
-  log(`Screenshot “${f.name}”: results-screen score ${(score * 100).toFixed(0)}% (needs ${THRESHOLD * 100}%)`);
-  if (score >= THRESHOLD) await read(img, !!timer);
+  const s = screenInfo(img);
+  log(`Screenshot “${f.name}”: ${s.panel ? 'menu or results panel found' : 'no menu or results panel (the two green frame lines were not found)'}`);
+  if (s.panel) await read(img, !!timer);
   e.target.value = '';
 };
 window.addEventListener('storage', drawList);
 drawList(); drawFlow();
 listCams().then(() => { if (localStorage.getItem('detector-running')) start(); }); // resume after a sync reload
-window.rpDetector = { greenScore, read, applyResults, applyMenu, ocrCanvas, get flow() { return flow; } };
+window.rpDetector = { screenInfo, read, applyResults, applyMenu, ocrCanvas, get flow() { return flow; } };
 </script>
 <script src="js/firebase-config.js?v=3"></script>
 <script src="js/account-sync.js?v=5"></script>

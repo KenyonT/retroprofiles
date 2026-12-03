@@ -82,18 +82,19 @@ As artes e os nomes dos troféus vêm dos mesmos arquivos de jogo do site. Um jo
 
 O `detector.html` marca troféus sozinho olhando a imagem da placa de captura. No OBS, clique em **Iniciar câmera virtual**. Depois abra `detector.html` no navegador do PC, entre na conta, escolha **OBS Virtual Camera** e clique em **Start**. A aba pode ficar aberta atrás das outras janelas. Quando a página reconhece uma conquista, ela marca o troféu na conta e o overlay do OBS mostra o popup.
 
-Por enquanto só funciona com Dragon Ball Z: Sagas. A página reconhece a tela verde de resultados do fim de cada fase e lê o texto dela com OCR ([tesseract.js](https://github.com/naptha/tesseract.js)):
+Por enquanto só funciona com Dragon Ball Z: Sagas. Todos os menus e a tela de resultados do jogo são um painel verde escuro emoldurado por duas linhas finas de verde vivo, uma perto do topo e outra perto da base. A página procura essas duas linhas em cada quadro. As fases de grama são tão verdes quanto os menus, mas nunca têm as linhas. Quando o painel aparece, a página lê o texto branco dele com OCR ([tesseract.js](https://github.com/naptha/tesseract.js)).
+
+A tela de resultados do fim de cada fase mostra o nome da fase, o personagem (ou os dois, no cooperativo) e as estatísticas:
 
 - nome da fase → troféu daquela fase (as 19 fases da história);
+- dois personagens no resultado → Melhor em Dupla;
 - personagem → Broly, Bardock e Velhos Amigos (Kuririn, Tenshinhan e Yamcha, guardados em `rp-detector-dbz-v1`);
 - fase 2 ou 4 concluída → Desejo Realizado (as sete Esferas do Dragão são obrigatórias nessas fases);
-- `Capsules N/5` com N ≥ 1 → Corporação Cápsula;
-- **Pendulum** selecionado no menu principal, ou resultado depois de a história estar completa → Sala do Pêndulo;
-- **Two Players** selecionado e o jogador 2 entrando na tela Select Character (ou dois personagens no resultado) → Melhor em Dupla.
+- **Pendulum** selecionado no menu principal, ou resultado depois de a história estar completa → Sala do Pêndulo.
 
-A tela de resultados só conta se tiver o bloco de estatísticas (Enemies Defeated, Melee Ratio, Continue…), porque os menus e a lista de capítulos também são verdes. O estado dos menus (modo e cooperativo) fica em `detector-flow`, só neste navegador.
+A tela de resultados só conta se tiver o bloco de estatísticas (Enemies Defeated, Melee Ratio…), porque a seleção de saga também mostra nomes de fases. O modo escolhido no menu fica em `detector-flow`, só neste navegador. Corporação Cápsula continua manual: as Health Capsules e Ki Capsules do resultado são itens de vida e de ki, não cápsulas de melhoria.
 
-Os outros troféus continuam manuais. O botão **Test with a screenshot…** testa a leitura com um print, sem câmera. Um jogo novo precisa das próprias regras: qual tela indica a conquista e como o texto vira troféu (veja o objeto `DBZ` no `detector.html`).
+As regras foram calibradas com quadros reais de longplays de GameCube (4:3 com faixas pretas) e de PS2 (esticado em 16:9), incluindo o cooperativo. Os outros troféus continuam manuais. O botão **Test with a screenshot…** testa a leitura com um print, sem câmera. Um jogo novo precisa das próprias regras: qual tela indica a conquista e como o texto vira troféu (veja o objeto `DBZ` no `detector.html`).
 
 ## Login e sincronização
 
