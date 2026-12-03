@@ -92,17 +92,17 @@
   })();
 </script>
 
-<script src="firebase-config.js?v=2"></script>
-<script src="ocarina-of-time-guide.js?v=ord1"></script>
-<script src="ocarina-of-time-remake.js?v=ord1"></script>
-<script src="a-link-to-the-past.js?v=ord1"></script>
-<script src="silent-hill-4.js?v=ord1"></script>
-<script src="donkey-kong-country.js?v=ord1"></script>
-<script src="ghost-rider.js?v=ord1"></script>
-<script src="dragon-ball-z-sagas.js?v=ord1"></script>
-<script src="silent-hill.js?v=ord1"></script>
-<script src="pokemon-firered.js?v=ord1"></script>
-<script src="dragon-ball-z-buus-fury.js?v=ord1"></script>
+<script src="js/firebase-config.js?v=3"></script>
+<script src="js/games/ocarina-of-time-guide.js?v=org1"></script>
+<script src="js/games/ocarina-of-time-remake.js?v=org1"></script>
+<script src="js/games/a-link-to-the-past.js?v=org1"></script>
+<script src="js/games/silent-hill-4.js?v=org1"></script>
+<script src="js/games/donkey-kong-country.js?v=org1"></script>
+<script src="js/games/ghost-rider.js?v=org1"></script>
+<script src="js/games/dragon-ball-z-sagas.js?v=org1"></script>
+<script src="js/games/silent-hill.js?v=org1"></script>
+<script src="js/games/pokemon-firered.js?v=org1"></script>
+<script src="js/games/dragon-ball-z-buus-fury.js?v=org1"></script>
 <script type="module">
 const SDK = 'https://www.gstatic.com/firebasejs/10.12.2/';
 const DATES_KEY = 'rp-unlock-times-v1';
@@ -137,7 +137,7 @@ for (const [g, badge, cover] of modules) {
   games[g.id] = { name: g.name, cover: g.coverPath || cover,
     trophy: i => g.trophies[i] && { tier: g.trophies[i][0], title: g.trophies[i][1], art: badge(i) } };
 }
-// Mirror of trophyDateKey() in ocarina-of-time-guide.js: "<game>:<index>", with versioned ids for three games.
+// Mirror of trophyDateKey() in js/games/ocarina-of-time-guide.js: "<game>:<index>", with versioned ids for three games.
 const PREFIX = { 'oot-45': 'oot', 'sh4-40': 'sh4', 'alttp-38': 'alttp' };
 function describe(key) {
   const m = /^(.+):(\d+)$/.exec(key);
