@@ -104,7 +104,7 @@
 <script src="js/games/pokemon-firered.js?v=org1"></script>
 <script src="js/games/dragon-ball-z-buus-fury.js?v=org1"></script>
 <script src="js/games/dragon-ball-z-budokai.js?v=dbb3"></script>
-<script src="js/games/pokemon-legends-arceus.js?v=pla4"></script>
+<script src="js/games/pokemon-legends-arceus.js?v=pla4"></script><script src="js/games/mega-man-x.js?v=2547953927"></script>
 <script type="module">
 const SDK = 'https://www.gstatic.com/firebasejs/10.12.2/';
 const DATES_KEY = 'rp-unlock-times-v1';
@@ -133,7 +133,7 @@ const modules = [
   [alttp, alttpTrophyBadge, 'assets/covers/a-link-to-the-past-cover.webp'],
   [ootRemake, ootrTrophyBadge], [silentHill4, sh4TrophyBadge], [donkeyKongCountry, dkcTrophyBadge],
   [ghostRider, grTrophyBadge], [dbzSagas, dbzTrophyBadge], [silentHill1, sh1TrophyBadge],
-  [pokemonFireRed, pfrTrophyBadge], [dbzBuusFury, dbfTrophyBadge], [dbzBudokai, dbbTrophyBadge], [pokemonLegendsArceus, plaTrophyBadge],
+  [pokemonFireRed, pfrTrophyBadge], [dbzBuusFury, dbfTrophyBadge], [dbzBudokai, dbbTrophyBadge], [pokemonLegendsArceus, plaTrophyBadge], [megaManX, mmxTrophyBadge],
 ];
 for (const [g, badge, cover] of modules) {
   games[g.id] = { name: g.name, cover: g.coverPath || cover,
