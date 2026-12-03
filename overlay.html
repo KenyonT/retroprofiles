@@ -152,16 +152,24 @@ function chime(tier) {
   try {
     audio = audio || new (window.AudioContext || window.webkitAudioContext)();
     if (audio.state === 'suspended') audio.resume();
-    const notes = tier === 'p' ? [523.25, 659.25, 783.99, 1046.5, 1318.5] : tier === 'g' ? [659.25, 880, 1174.66] : [783.99, 1174.66];
+    // [start s, frequency Hz, length s, peak gain, wave]
+    const C = tier === 'p'
+      ? [ // platinum: quick rising arpeggio that lands on a warm, ringing C major chord
+          [0, 523.25, .45, .16, 'triangle'], [.09, 659.25, .45, .16, 'triangle'], [.18, 783.99, .45, .16, 'triangle'],
+          [.30, 261.63, 1.7, .14, 'sine'],
+          [.30, 1046.5, 1.6, .10, 'triangle'], [.30, 1318.5, 1.6, .08, 'triangle'], [.30, 1567.98, 1.6, .07, 'triangle'],
+          [.34, 2093.0, 1.2, .025, 'sine'],
+        ]
+      : [[0, 659.25, .6, .18, 'triangle'], [.1, 880, .6, .18, 'triangle'], [.2, 1174.66, .6, .18, 'triangle']]; // bronze, silver and gold share one sound
     const t0 = audio.currentTime;
-    notes.forEach((f, i) => {
-      const o = audio.createOscillator(), g = audio.createGain(), s = t0 + i * .1;
-      o.type = 'triangle'; o.frequency.value = f;
+    for (const [at, f, len, peak, wave] of C) {
+      const o = audio.createOscillator(), g = audio.createGain(), s = t0 + at;
+      o.type = wave; o.frequency.value = f;
       g.gain.setValueAtTime(.0001, s);
-      g.gain.exponentialRampToValueAtTime(.18, s + .02);
-      g.gain.exponentialRampToValueAtTime(.0001, s + .6);
-      o.connect(g).connect(audio.destination); o.start(s); o.stop(s + .65);
-    });
+      g.gain.exponentialRampToValueAtTime(peak, s + .02);
+      g.gain.exponentialRampToValueAtTime(.0001, s + len);
+      o.connect(g).connect(audio.destination); o.start(s); o.stop(s + len + .05);
+    }
   } catch {}
 }
 
