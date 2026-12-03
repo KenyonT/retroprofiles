@@ -13,18 +13,18 @@ const plaTrophyData = [
     'Liberada automaticamente ao marcar os outros 32.'],
   // Story (1–10)
   ['b','Welcome to Hisui','Bem-vindo a Hisui','Join the Survey Corps and choose your first Pokémon.','Entre no Survey Corps e escolha seu primeiro Pokémon.','story-start',['STORY'],
-    'Acontece no começo da história. Rowlet, Cyndaquil ou Oshawott: a escolha não afeta nenhum troféu.'],
+    'Acontece no começo da história. Rowlet, Cyndaquil ou Oshawott: a escolha não afeta nenhum troféu, e as evoluções finais dos três são formas de Hisui.'],
   ...plaNobles.map(([noble,area]) => ['b',`Calm ${noble}`,`Acalme ${noble}`,`Quell the frenzied Noble ${noble} in the ${area}.`,`Acalme o Nobre ${noble} em ${area}.`,
     'noble-' + noble.toLowerCase(),['STORY'],
-    `Batalha de Nobre obrigatória da história em ${area}. Desvie dos ataques com a esquiva e jogue Balms quando a barra estiver vulnerável; atordoe o Nobre com uma batalha Pokémon para abrir espaço.`]),
+    `Batalha obrigatória da história em ${area}. Desvie dos ataques e jogue Balms para esvaziar a barra de frenesi. Quando o Nobre ficar atordoado, mande um Pokémon batalhar: vencer baixa a guarda dele e os Balms rendem mais. Se perder, o jogo volta do último trecho da barra.`]),
   ['g','Master of Mount Coronet','Senhor do Monte Coronet','Finish the main story.','Termine a história principal.','story-end',['STORY'],
-    'É a batalha final no topo do Monte Coronet. Os créditos sobem logo depois e o pós-jogo começa.'],
+    'É o clímax da história no Templo de Sinnoh, no alto do Monte Coronet. O clã escolhido (Adaman ou Irida) decide se você enfrenta Dialga ou Palkia primeiro. Os créditos sobem logo depois.'],
   ['g','Face Volo','Enfrente Volo','Defeat Volo after the credits.','Derrote Volo depois dos créditos.','volo',['STORY'],
-    'Batalha do pós-jogo, a mais difícil do jogo. Leve um time em nível alto e itens de cura; o time dele inclui Giratina.'],
+    'Volo te espera no Templo de Sinnoh no fim da missão 26, “Seeking the Remaining Plates”, depois de você juntar as placas dos lendários. Time: Spiritomb, Roserade, Togekiss, Arcanine, Lucario e Garchomp (nível 68) e Giratina (nível 70), que volta em Forma Origem quando é derrotado. Leve itens de cura e um time perto do nível 70.'],
   ['g','The Renegade','O Renegado','Catch Giratina.','Capture Giratina.','giratina',['STORY'],
-    'Logo depois de vencer Volo. Salve antes da luta.'],
+    'Depois de vencer Volo, Laventon abre o pedido 91, “On the Trail of Giratina”: siga a pista em Cobalt Coastlands e capture Giratina, que vem em Forma Origem com o Griseous Core.'],
   ['g','The Original One','O Original','Meet and catch Arceus.','Encontre e capture Arceus.','arceus',['STORY','GRIND'],
-    'O último objetivo do jogo: depois de Giratina, capture todos os Pokémon da Pokédex de Hisui e volte ao Templo de Sinnoh. Faça por último.'],
+    'Após a luta com Volo, a Celestica Flute vira Azure Flute. Capture todos os Pokémon de Hisui, exceto Phione, Manaphy, Darkrai, Shaymin e o próprio Arceus, e toque a flauta no altar do Templo de Sinnoh (missão 27, “The Deified Pokémon”). Arceus está no nível 75; depois de vencer, você o captura e recebe a Legend Plate.'],
   // Survey Corps (11–16)
   ['b','Rising Star','Estrela em Ascensão','Reach star rank 5★ in the Survey Corps.','Chegue ao rank 5★ no Survey Corps.','rank-5',['GRIND'],
     'Os pontos de pesquisa sobem o rank. Sai naturalmente durante a história.'],
@@ -35,31 +35,31 @@ const plaTrophyData = [
   ['s','Hisui Pokédex','Pokédex de Hisui','Register 150 Pokémon in the Pokédex.','Registre 150 Pokémon na Pokédex.','dex-150',['GRIND'],
     'Use as evoluções: cada estágio conta como uma entrada.'],
   ['g','Shining Research','Pesquisa Brilhante','Reach research level 10 on every Pokédex entry.','Chegue ao nível de pesquisa 10 em todas as entradas da Pokédex.','dex-level10',['GRIND'],
-    'O Professor Laventon dá o Shiny Charm como recompensa. Faça antes do troféu de shiny: o charm aumenta bastante as chances.'],
+    'Leve todas as entradas da Pokédex de Hisui ao nível de pesquisa 10 e fale com o Professor Laventon na Galaxy Hall: ele dá o Shiny Charm. Os guias divergem sobre os míticos; Darkrai e Shaymin com certeza não contam. Faça antes do troféu de shiny.'],
   ['g','Perfect Pokédex','Pokédex Perfeita','Complete every research task of every Pokédex entry.','Complete todas as tarefas de pesquisa de todas as entradas.','dex-perfect',['GRIND'],
     'O troféu mais longo. Tarefas raras (ver golpes específicos, derrotar com certo tipo) ficam fáceis com um time variado. Faça junto do farm para Arceus.'],
   // Legendaries & collectables (17–25)
   ['s','The Wisps of Hisui','Os Espíritos de Hisui','Find all 107 wisps and catch Spiritomb.','Encontre os 107 wisps e capture Spiritomb.','wisps',['COLLECTABLE','SIDE QUEST'],
-    'Os wisps ficam espalhados pelas cinco áreas e por Jubilife. Siga um mapa de localizações; eles brilham à noite e aparecem no mapa do jogo depois de coletados.'],
+    'Pedido 22, “Eerie Apparitions in the Night”. Os 107 wisps ficam espalhados pelas cinco áreas e por Jubilife; use um mapa de localizações. Vessa dá recompensas a cada 10 e, no fim, o último espírito aparece nas Shrouded Ruins (Crimson Mirelands) à noite: lá você captura Spiritomb.'],
   ['s','Unown Report','Relatório Unown','Catch all 28 forms of Unown.','Capture as 28 formas de Unown.','unown',['COLLECTABLE','SIDE QUEST'],
-    'De A a Z, mais ! e ?. Ficam escondidos em ruínas, cavernas e cantos de todas as áreas.'],
+    'De A a Z, mais ! e ?. Depois da visita às Solaceon Ruins, Laventon adiciona as Unown Notes à Pokédex para acompanhar as formas. Eles ficam escondidos em ruínas, cavernas e cantos de todas as áreas: siga um mapa de localizações.'],
   ['s','Lake Guardians','Guardiões dos Lagos','Catch Uxie, Mesprit and Azelf.','Capture Uxie, Mesprit e Azelf.','lake-trio',['COLLECTABLE','SIDE QUEST'],
-    'Pós-jogo, nas cavernas dos Lagos Verity, Valor e Acuity. Siga os pedidos que aparecem depois dos créditos.'],
+    'Pós-jogo, na missão “Plates of the Lakes”: Uxie no Lago Acuity, Mesprit no Lago Verity e Azelf no Lago Valor, nas cavernas de cada lago. Você batalha e depois captura.'],
   ['s','Heatran','Heatran','Catch Heatran.','Capture Heatran.','heatran',['COLLECTABLE','SIDE QUEST'],
-    'Pós-jogo, na Firespit Island (Cobalt Coastlands).'],
+    'Missão “The Plate of Firespit Island”, depois da história. Heatran fica dentro do vulcão da Firespit Island (Cobalt Coastlands); derrube o escudo de fogo com Mud Balls antes da batalha.'],
   ['s','Lunar Wing','Asa Lunar','Catch Cresselia.','Capture Cresselia.','cresselia',['COLLECTABLE','SIDE QUEST'],
-    'Liberado por um pedido do pós-jogo.'],
+    'Missão 23, “The Plate of Moonview Arena”, depois da história: suba até a Moonview Arena, em Coronet Highlands. Perto de Cresselia os controles invertem; ande para trás em direção a ela para chegar perto e jogar a bola.'],
   ['s','Prince of the Sea','Príncipe do Mar','Catch Manaphy.','Capture Manaphy.','manaphy',['COLLECTABLE','SIDE QUEST'],
-    'Liberado por um pedido do pós-jogo.'],
+    'Pedido 66, “The Sea’s Legend”, depois dos créditos. Leve Buizel, Mantyke e Overqwil no time (Overqwil vem de Qwilfish de Hisui que usou Barb Barrage em Strong Style 20 vezes), vá a nado pelo portão de Cobalt Coastlands ao entardecer até a Seaside Hollow. Manaphy está no nível 50 junto de três Phione.'],
   ['s','Forces of Nature','Forças da Natureza','Catch Tornadus, Thundurus, Landorus and Enamorus.','Capture Tornadus, Thundurus, Landorus e Enamorus.','forces',['COLLECTABLE','SIDE QUEST'],
-    'Pós-jogo. Siga os pedidos ligados aos três primeiros; Enamorus vem depois deles.'],
-  ['s','The Colossal','O Colossal','Catch Regirock, Regice, Registeel and Regigigas.','Capture Regirock, Regice, Registeel e Regigigas.','regis',['COLLECTABLE','SIDE QUEST'],
-    'Pós-jogo. Os três Regis vêm primeiro; Regigigas só aparece depois deles.'],
+    'Pedido 94, “Incarnate Forces of Hisui”, do Cogita, depois da missão 26. Tornadus aparece em Alabaster Icelands durante nevasca, Thundurus em Cobalt Coastlands durante tempestade e Landorus na Ramanas Island (Obsidian Fieldlands). Com os três registrados, volte ao Cogita: Enamorus aparece no Scarlet Bog (Crimson Mirelands). A recompensa é a Reveal Glass.'],
+  ['s','The Colossal','O Colossal','Catch Regigigas.','Capture Regigigas.','regis',['COLLECTABLE','SIDE QUEST'],
+    'Missão 24, “The Plate of Snowpoint Temple”, depois da história. A porta do Snowpoint Temple (Alabaster Icelands) pede as placas Iron, Icicle e Stone, que vêm das missões de placas. Regigigas espera no fundo do templo. Regirock, Regice e Registeel não existem neste jogo.'],
   ['g','Requested','Pedidos Atendidos','Complete every request.','Complete todos os pedidos (requests).','requests',['SIDE QUEST','GRIND'],
-    'Os pedidos aparecem no mapa com um “!”. Muitos só liberam depois da história ou do rank no Survey Corps. Confira a lista no menu e faça junto dos lendários. Pedidos que dependem de save de outros jogos (Darkrai, Shaymin) não contam.'],
+    'O jogo base tem 94 pedidos, e a atualização gratuita Daybreak adicionou mais 28 (até o 122). Os pedidos aparecem no mapa com um “!”. Os de Shaymin (92, “A Token of Gratitude”) e Darkrai (93, “The Darksome Nightmare”) exigem save de Sword/Shield e de Brilliant Diamond/Shining Pearl e não contam para este troféu.'],
   // Misc (26–32)
   ['b','Alpha Hunter','Caçador de Alfa','Catch an Alpha Pokémon.','Capture um Pokémon Alfa.','alpha',['UNMISSABLE'],
-    'Alfas têm olhos vermelhos e são maiores. Chegue por trás, agachado, e use Heavy Balls ou batalhe antes de jogar.'],
+    'Alfas têm olhos vermelhos e são bem maiores que o normal. Chegue agachado pelas costas e use Heavy Balls, ou enfraqueça na batalha antes de jogar.'],
   ['b','Rift Runner','Atravessador de Fendas','Catch a Pokémon inside a space-time distortion.','Capture um Pokémon dentro de uma distorção espaço-temporal.','distortion',['UNMISSABLE'],
     'As distorções surgem de vez em quando nas áreas. Entre, capture qualquer Pokémon e saia antes de ela sumir.'],
   ['b','Outbreak!','Surto!','Catch a Pokémon from a mass outbreak.','Capture um Pokémon de um surto em massa.','outbreak',['UNMISSABLE'],
@@ -145,7 +145,6 @@ const plaRoadmap = [
 const plaChecklists = {
   18: ['Unown', [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ','!','?']],
   23: ['Forces of Nature', ['Tornadus','Thundurus','Landorus','Enamorus']],
-  24: ['Regis', ['Regirock','Regice','Registeel','Regigigas']],
 };
 
 const plaChecklistKey = 'retroprofiles-pla-guide-v1';
@@ -221,7 +220,7 @@ function plaGuideContent(earned) {
       <thead><tr><th scope="col">Nobre</th><th scope="col">Área</th></tr></thead>
       <tbody>${plaUnlocks.map(([who,how]) => `<tr><th scope="row">${esc(who)}</th><td>${esc(how)}</td></tr>`).join('')}</tbody>
     </table></div>
-    <div class="guide-intro"><p>Darkrai e Shaymin ficaram de fora porque exigem save de Brilliant Diamond/Shining Pearl e de Sword/Shield. Antes do shiny, pegue o Shiny Charm.</p></div>
+    <div class="guide-intro"><p>Darkrai e Shaymin ficaram de fora porque exigem save de Brilliant Diamond/Shining Pearl e de Sword/Shield. Antes do shiny, pegue o Shiny Charm. Fontes: <a href="https://www.serebii.net/legendsarceus/legendary.shtml" target="_blank" rel="noopener">Serebii</a>, <a href="https://www.pokemondb.net/legends-arceus/missions-requests" target="_blank" rel="noopener">PokémonDB</a> e <a href="https://game8.co/games/Pokemon-Legends-Arceus" target="_blank" rel="noopener">Game8</a>.</p></div>
   </section>`;
 }
 
