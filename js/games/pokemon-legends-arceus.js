@@ -90,7 +90,7 @@ const pokemonLegendsArceus = {
   platformName: 'Nintendo Switch',
   route: 'data-page="pla-guide"',
   hash: 'pokemon-legends-arceus-guide',
-  coverPath: 'assets/covers/pokemon-legends-arceus-cover.svg',
+  coverPath: 'assets/covers/pokemon-legends-arceus-cover.webp',
   cover: () => `<div class="cover pla-cover"><img src="${pokemonLegendsArceus.coverPath}" alt=""></div>`,
   difficulty: '3/10',
   playthroughs: 1,
