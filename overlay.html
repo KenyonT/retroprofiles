@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -13,7 +13,6 @@
     scale=1.0               size multiplier
     ms=6000                 how long each popup stays on screen
     sound=0                 mute the chime (OBS can also control the source audio)
-    lang=en|pt              popup language (default: the language chosen on the site)
 -->
 <style>
   :root{--scale:1;--edge-x:56px;--edge-y:48px}
@@ -36,7 +35,14 @@
   .pos-tc .pop,.pos-bc .pop{animation-name:pop-in-center}
   .pop.out{animation:pop-out .32s ease-in forwards}
   .pop .art{width:64px;height:64px;flex-shrink:0;border-radius:8px;overflow:hidden;background:#121214}
-  .pop .art img{width:100%;height:100%;object-fit:cover;display:block}
+  .pop .art>img{width:100%;height:100%;object-fit:cover;display:block}
+  /* Trophy art frames — same rules as index.html */
+  .realbadge{display:block;width:100%;height:100%;position:relative;overflow:hidden;background:linear-gradient(145deg,#343c42,#161e25);border:1px solid #9a9a9a;box-sizing:border-box;border-radius:inherit}
+  .realbadge img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;image-rendering:pixelated}
+  .oot-trophy-art img{image-rendering:auto}
+  .sh4-trophy-art{display:block;width:100%;height:100%;overflow:hidden;background:#171719}
+  .sh4-trophy-art img{display:block;width:100%;height:100%;object-fit:cover}
+  .sh4-trophy-art[data-art="ten-star-result"] img{object-position:left center}
   .pop .txt{flex:1;min-width:0;padding-right:20px}
   .pop b{display:block;font-size:19px;font-weight:600;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .pop .sub{display:flex;align-items:center;gap:6px;margin-top:5px;font-size:15px;color:#c8c8cc}
@@ -91,23 +97,19 @@ const opt = {
   scale: Math.min(3, Math.max(.4, Number(params.get('scale')) || 1)),
   ms: Math.min(30000, Math.max(2000, Number(params.get('ms')) || 5000)),
   sound: params.get('sound') !== '0',
-  lang: params.get('lang'),
 };
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let siteLang = 'en';
-const lang = () => opt.lang === 'pt' || opt.lang === 'en' ? opt.lang : siteLang;
-const tr = (en, pt) => lang() === 'pt' ? pt : en;
+const tr = en => en; // the overlay is always in English
 
 const stack = $('stack');
 stack.classList.add('pos-' + opt.pos);
 document.documentElement.style.setProperty('--scale', opt.scale);
 
 // ---------- trophy catalog (same data files as the site) ----------
-const imgOf = html => (/src="([^"]+)"/.exec(html || '') || [])[1] || '';
 const games = {
   oot: { name: 'The Legend of Zelda: Ocarina of Time', cover: 'assets/covers/ocarina-of-time-cover.webp',
-         trophy: i => ootTrophyData[i] && { tier: ootTrophyData[i].tier, title: ootTrophyData[i].title, pt: ootTrophyData[i].portugueseTitle, img: 'assets/oot-trophy-art/' + ootTrophyData[i].art } },
+         trophy: i => ootTrophyData[i] && { tier: ootTrophyData[i].tier, title: ootTrophyData[i].title, art: `<span class="realbadge oot-trophy-art"><img src="assets/oot-trophy-art/${ootTrophyData[i].art}" alt=""></span>` } },
 };
 const modules = [
   [alttp, alttpTrophyBadge, 'assets/covers/a-link-to-the-past-cover.webp'],
@@ -117,7 +119,7 @@ const modules = [
 ];
 for (const [g, badge, cover] of modules) {
   games[g.id] = { name: g.name, cover: g.coverPath || cover,
-    trophy: i => g.trophies[i] && { tier: g.trophies[i][0], title: g.trophies[i][1], img: imgOf(badge(i)) } };
+    trophy: i => g.trophies[i] && { tier: g.trophies[i][0], title: g.trophies[i][1], art: badge(i) } };
 }
 // Mirror of trophyDateKey() in ocarina-of-time-guide.js: "<game>:<index>", with versioned ids for three games.
 const PREFIX = { 'oot-45': 'oot', 'sh4-40': 'sh4', 'alttp-38': 'alttp' };
@@ -159,9 +161,9 @@ function show(n) {
   const el = document.createElement('div');
   el.className = 'pop t-' + n.tier;
     const sub = n.test ? tr('Overlay test', 'Teste do overlay') : tr('You earned a trophy', 'Você conquistou um troféu');
-  const title = lang() === 'pt' && n.pt ? n.pt : n.title;
+  const title = n.title;
   el.title = n.game || '';
-  el.innerHTML = `<div class="art">${n.img || n.cover ? `<img src="${esc(n.img || n.cover)}" alt="">` : ''}</div>
+  el.innerHTML = `<div class="art">${n.art || (n.cover ? `<img src="${esc(n.cover)}" alt="">` : '')}</div>
     <div class="txt"><b>${esc(title)}</b><span class="sub">${cupSvg(n.tier)}${sub}</span></div>
     <img class="logo" src="assets/favicon.svg" alt="RetroProfiles">`;
   stack.appendChild(el);
@@ -187,7 +189,6 @@ const parse = v => { try { return JSON.parse(v) || {}; } catch { return {}; } };
 let known = null, lastTest = 0;
 function onDoc(doc) {
   const data = (doc && doc.data) || {};
-  siteLang = data['rp-trophy-language'] === 'pt' ? 'pt' : 'en';
   const dates = parse(data[DATES_KEY]);
   const test = Number(data[TEST_KEY]) || 0;
   if (known === null) {          // first snapshot: remember what was already earned
