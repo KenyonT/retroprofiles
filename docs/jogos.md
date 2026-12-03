@@ -50,6 +50,8 @@ Roadmap em quatro etapas para o RPG de ação de Game Boy Advance (Webfoot Techn
 
 **Dragon Ball Z: Budokai (PS2).** A lista parte do set base do RetroAchievements criado por Delmaru ([jogo 20444](https://retroachievements.org/game/20444)), em versão enxuta: os 29 episódios, os três torneios e as coleções de cápsulas ficam como no RA; os 23 Breakthroughs viraram dois troféus (o primeiro desejo e todos) e os três da Legend of Hercule, que saem juntos, viraram um só. São 38 troféus com a platina. Os textos do guia se apoiam na [Wikipedia](https://en.wikipedia.org/wiki/Dragon_Ball_Z:_Budokai_(video_game)), em [AbsolutCheats](https://m.absolutcheats.com/) e em [Cheat Advice](https://cheatadvice.wordpress.com/); valores em zeni e recompensas de episódios vêm de guias de jogadores e podem variar.
 
+**Pokémon Legends: Arceus (Switch).** O jogo não tem set no RetroAchievements, então a lista de 33 troféus é própria do RetroProfiles: história, Nobres, lendários do pós-jogo, Pokédex, ranks do Survey Corps e colecionáveis (107 wisps, 28 Unown). Darkrai e Shaymin ficaram de fora porque exigem save de outros jogos.
+
 ## Créditos das artes
 
 **Ocarina of Time.** Os chefes e os itens usam os modelos e ícones do Nintendo 64 da galeria de [chefes](https://www.zeldadungeon.net/wiki/Gallery:Ocarina_of_Time_Bosses) e de [itens](https://www.zeldadungeon.net/wiki/Gallery:Ocarina_of_Time_Items) da Zelda Dungeon Wiki. A arte de [Link e Epona](https://www.zeldadungeon.net/wiki/Epona) e o modelo da [Great Fairy](https://www.zeldadungeon.net/wiki/Great_Fairy) vêm da mesma wiki. A Triforce da platina é a imagem que já estava no RetroProfiles. A capa `assets/covers/ocarina-of-time-cover.webp` foi fornecida para o RetroProfiles e é um recorte quadrado em volta do logo. The Legend of Zelda é da Nintendo.
@@ -73,5 +75,7 @@ Roadmap em quatro etapas para o RPG de ação de Game Boy Advance (Webfoot Techn
 **Dragon Ball Z: Buu’s Fury.** Os ícones WebP da pasta `assets/dbf-trophy-art` combinam retratos do jogo, extraídos por Omega e disponíveis no [Sprite Database](https://spritedatabase.net/file/21488), e desenhos pixel art de itens e locais feitos para o RetroProfiles. A capa `assets/covers/dragon-ball-z-buus-fury-cover.webp` foi fornecida pelo usuário.
 
 **Dragon Ball Z: Budokai.** Os ícones SVG da pasta `assets/dbb-trophy-art` são arte original simples, feita para o RetroProfiles. A capa `assets/covers/dragon-ball-z-budokai-cover.webp` foi fornecida pelo usuário.
+
+**Pokémon Legends: Arceus.** Os ícones SVG da pasta `assets/pla-trophy-art` e a capa provisória `assets/covers/pokemon-legends-arceus-cover.svg` são arte original simples, feita para o RetroProfiles.
 
 Os jogos e personagens pertencem aos seus respectivos donos (Nintendo, Konami, Atari, 2K Games, Game Freak e outros). O RetroProfiles é um projeto de fã sem fins comerciais.
