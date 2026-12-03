@@ -46,7 +46,8 @@
   .pop .txt{flex:1;min-width:0;padding-right:20px}
   .pop b{display:block;font-size:19px;font-weight:600;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .pop .sub{display:flex;align-items:center;gap:6px;margin-top:5px;font-size:15px;color:#c8c8cc}
-  .pop .sub svg{width:17px;height:17px;flex-shrink:0}
+  .pop .sub svg{width:22px;height:22px;flex-shrink:0}
+  .pop .sub em{font-style:normal;font-weight:700}
   .pop .logo{position:absolute;top:12px;right:14px;width:18px;height:18px;opacity:.9}
 
   .pill{position:fixed;left:48px;top:48px;padding:8px 14px;border-radius:20px;background:rgba(30,30,32,.94);color:#ddd;font-size:14px;animation:pop-in-left .4s both}
@@ -160,7 +161,8 @@ function pump() { while (queue.length && stack.children.length < MAX_VISIBLE) sh
 function show(n) {
   const el = document.createElement('div');
   el.className = 'pop t-' + n.tier;
-    const sub = n.test ? tr('Overlay test', 'Teste do overlay') : tr('You earned a trophy', 'Você conquistou um troféu');
+    const tierName = (TIER[n.tier] || TIER.b)[0];
+  const sub = `${n.test ? 'Overlay test · ' : ''}<em style="color:${CUP[n.tier] || CUP.b}">${tierName}</em> trophy earned`;
   const title = n.title;
   el.title = n.game || '';
   el.innerHTML = `<div class="art">${n.art || (n.cover ? `<img src="${esc(n.cover)}" alt="">` : '')}</div>
