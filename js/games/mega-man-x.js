@@ -52,7 +52,7 @@ const megaManX = {
   id:'mmx', name:'Mega Man X', title:'Mega Man X Trophy Guide',
   platform:'SNES', platformName:'Super Nintendo',
   route:'data-page="mmx-guide"', hash:'mmx-guide',
-  coverPath:'assets/covers/mega-man-x-cover.webp',
+  coverPath:'assets/covers/mega-man-x-cover.webp?v=328ae612e8',
   cover:()=>`<div class="cover tag-cover"><img src="${megaManX.coverPath}" alt=""></div>`,
   difficulty:'4/10', playthroughs:1, hours:8,
   storageKey:'retroprofiles-mmx-v1',
