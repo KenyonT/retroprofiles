@@ -8,6 +8,7 @@ Perfil de troféus para jogos retrô, no estilo PlayStation. Marque as conquista
 
 - [Estrutura do repositório](#estrutura-do-repositório)
 - [Overlay de conquistas para OBS](#overlay-de-conquistas-para-obs)
+- [Detecção automática de troféus (beta)](#detecção-automática-de-troféus-beta)
 - [Login e sincronização](#login-e-sincronização)
 - [Configuração do Firebase](#configuração-do-firebase)
 - [Como contribuir](#como-contribuir)
@@ -19,6 +20,7 @@ Perfil de troféus para jogos retrô, no estilo PlayStation. Marque as conquista
 retroprofiles/
 ├── index.html              # o site: perfil, lista de jogos, guias e menu da conta
 ├── overlay.html            # popup de troféu para o OBS (fonte Navegador)
+├── detector.html           # detecção automática de troféus pela imagem da captura (beta)
 ├── js/
 │   ├── firebase-config.js  # configuração pública do projeto Firebase
 │   ├── account-sync.js     # login e sincronização com o Firestore
@@ -75,6 +77,19 @@ O popup segue as medidas de uma notificação de troféu do PS5, tiradas de uma 
 Aparece um popup por vez, por 5 segundos. A platina aparece depois do troféu que completou a lista. Bronze, prata e ouro tocam o mesmo som curto. A platina toca um coral sintetizado de cerca de 1,5 s com uma batida leve em 8 bits que passa por 16 e 32 bits. Os sons são gerados com Web Audio, sem arquivos de áudio.
 
 As artes e os nomes dos troféus vêm dos mesmos arquivos de jogo do site. Um jogo novo entra no overlay quando o script dele é adicionado em `overlay.html` e o jogo entra na lista `modules` do mesmo arquivo.
+
+## Detecção automática de troféus (beta)
+
+O `detector.html` marca troféus sozinho olhando a imagem da placa de captura. No OBS, clique em **Iniciar câmera virtual**. Depois abra `detector.html` no navegador do PC, entre na conta, escolha **OBS Virtual Camera** e clique em **Start**. A aba pode ficar aberta atrás das outras janelas. Quando a página reconhece uma conquista, ela marca o troféu na conta e o overlay do OBS mostra o popup.
+
+Por enquanto só funciona com Dragon Ball Z: Sagas. A página reconhece a tela verde de resultados do fim de cada fase e lê o texto dela com OCR ([tesseract.js](https://github.com/naptha/tesseract.js)):
+
+- nome da fase → troféu daquela fase (as 19 fases da história);
+- personagem → Broly, Bardock e Velhos Amigos (Kuririn, Tenshinhan e Yamcha, guardados em `rp-detector-dbz-v1`);
+- `Capsules N/5` com N ≥ 1 → Corporação Cápsula;
+- resultado depois de a história estar completa → Sala do Pêndulo.
+
+Os outros troféus continuam manuais. O botão **Test with a screenshot…** testa a leitura com um print, sem câmera. Um jogo novo precisa das próprias regras: qual tela indica a conquista e como o texto vira troféu (veja o objeto `DBZ` no `detector.html`).
 
 ## Login e sincronização
 
