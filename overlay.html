@@ -146,8 +146,7 @@ function describe(key) {
 }
 
 // ---------- chime ----------
-// Bronze, silver and gold share one short chime. The platinum blends soft 8-bit pings with a
-// choir "aah" on C major that carries a square-wave layer of its own.
+// Bronze, silver and gold share one short chime. The platinum is a full choir "aah" on C major.
 // playChime() takes any AudioContext, so an OfflineAudioContext can render it to a file.
 function playChime(ctx, tier, t0, out = ctx.destination) {
   const env = (g, at, peak, len, attack = .02) => {
@@ -169,23 +168,14 @@ function playChime(ctx, tier, t0, out = ctx.destination) {
     });
     return;
   }
-  // One blended sound: the choir swells in under the first ping, the 8-bit pings ring on top of it,
-  // and a soft square-wave layer inside the choir gives it the same chiptune grain.
-  const start = t0, end = start + 2.5;
+  // Full choir "aah" on C major: low C to high G, swelling in, holding, then fading out.
+  const start = t0, end = start + 3;
   const voice = ctx.createGain();
   voice.gain.value = .0001;
   voice.gain.setValueAtTime(.0001, start);
-  voice.gain.exponentialRampToValueAtTime(1, start + .55);
-  voice.gain.setValueAtTime(1, start + 1.3);
+  voice.gain.exponentialRampToValueAtTime(1, start + .45);
+  voice.gain.setValueAtTime(1, start + 1.7);
   voice.gain.exponentialRampToValueAtTime(.0001, end);
-  // 8-bit pings over the choir, rising, then two quieter echoes as it fades
-  [[0, 1046.5, .11], [.16, 1318.5, .11], [.32, 1567.98, .11], [.48, 2093, .08], [1.05, 1567.98, .045], [1.25, 2093, .035]]
-    .forEach(([at, f, peak]) => tone('square', f, at, .45, peak));
-  // chiptune layer inside the choir: square waves on the chord, softened by a low-pass and following the choir's swell
-  const chip = ctx.createBiquadFilter();
-  chip.type = 'lowpass'; chip.frequency.value = 1600; chip.Q.value = .5;
-  const chipLevel = ctx.createGain(); chipLevel.gain.value = .045;
-  voice.connect(chip).connect(chipLevel).connect(out);
   // vowel "ah" formants
   [[800, 5, 1], [1150, 7, .55], [2900, 9, .22]].forEach(([f, q, level]) => {
     const bp = ctx.createBiquadFilter(), g = ctx.createGain();
@@ -194,7 +184,7 @@ function playChime(ctx, tier, t0, out = ctx.destination) {
   });
   const vib = ctx.createOscillator(), vibDepth = ctx.createGain();
   vib.frequency.value = 5.2; vibDepth.gain.value = 9; vib.connect(vibDepth); vib.start(start); vib.stop(end + .05);
-  [261.63, 392, 523.25, 659.25].forEach(f => {
+  [130.81, 261.63, 392, 523.25, 659.25, 783.99].forEach(f => {
     [-7, 0, 7].forEach(cents => { // three slightly detuned singers per note
       const o = ctx.createOscillator(), g = ctx.createGain();
       o.type = 'sawtooth'; o.frequency.value = f; o.detune.value = cents;
@@ -202,9 +192,6 @@ function playChime(ctx, tier, t0, out = ctx.destination) {
       g.gain.value = .13;
       o.connect(g).connect(voice); o.start(start); o.stop(end + .05);
     });
-    const q = ctx.createOscillator(), qg = ctx.createGain(); // matching square-wave voice
-    q.type = 'square'; q.frequency.value = f; qg.gain.value = .07;
-    q.connect(qg).connect(voice); q.start(start); q.stop(end + .05);
   });
 }
 let audio = null;
