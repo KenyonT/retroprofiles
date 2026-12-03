@@ -146,32 +146,80 @@ function describe(key) {
 }
 
 // ---------- chime ----------
+// Bronze, silver and gold share one short chime. The platinum is an 8-bit intro (square-wave
+// arpeggio with chiptune drum hits) that opens into a choir "aah" on the final chord.
+// playChime() takes any AudioContext, so an OfflineAudioContext can render it to a file.
+function playChime(ctx, tier, t0, out = ctx.destination) {
+  const env = (g, at, peak, len, attack = .02) => {
+    g.gain.value = .0001; // start silent: otherwise the first sample can pass at the default gain of 1
+    g.gain.setValueAtTime(.0001, at);
+    g.gain.exponentialRampToValueAtTime(peak, at + attack);
+    g.gain.exponentialRampToValueAtTime(.0001, at + len);
+  };
+  const tone = (type, f, at, len, peak) => {
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = type; o.frequency.value = f; env(g, t0 + at, peak, len, .005);
+    o.connect(g).connect(out); o.start(t0 + at); o.stop(t0 + at + len + .05);
+  };
+  if (tier !== 'p') {
+    [[0, 659.25], [.1, 880], [.2, 1174.66]].forEach(([at, f]) => {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'triangle'; o.frequency.value = f; env(g, t0 + at, .18, .6);
+      o.connect(g).connect(out); o.start(t0 + at); o.stop(t0 + at + .65);
+    });
+    return;
+  }
+  // --- 8-bit intro ---
+  const kick = at => { // square-wave pitch drop, like an NES kick
+    const o = ctx.createOscillator(), g = ctx.createGain(), s = t0 + at;
+    o.type = 'square'; o.frequency.setValueAtTime(180, s); o.frequency.exponentialRampToValueAtTime(45, s + .12);
+    env(g, s, .15, .14, .003); o.connect(g).connect(out); o.start(s); o.stop(s + .16);
+  };
+  const snare = at => { // short noise burst
+    const len = .09, buf = ctx.createBuffer(1, Math.ceil(ctx.sampleRate * len), ctx.sampleRate), d = buf.getChannelData(0);
+    let v = 0; for (let i = 0; i < d.length; i++) { if (i % 4 === 0) v = Math.random() * 2 - 1; d[i] = v; } // sample-and-hold = crunchy 8-bit noise
+    const n = ctx.createBufferSource(), g = ctx.createGain(), s = t0 + at;
+    n.buffer = buf; env(g, s, .09, len, .002); n.connect(g).connect(out); n.start(s);
+  };
+  kick(0); snare(.14); kick(.28);
+  [[0, 523.25], [.07, 659.25], [.14, 783.99], [.21, 1046.5]].forEach(([at, f]) => tone('square', f, at, .11, .06));
+  tone('square', 1046.5, .28, .2, .05); tone('square', 1567.98, .28, .2, .035);
+  // --- choir "aah" on C major ---
+  const start = t0 + .3, end = start + 2.1;
+  const voice = ctx.createGain();
+  voice.gain.value = .0001;
+  voice.gain.setValueAtTime(.0001, start);
+  voice.gain.exponentialRampToValueAtTime(1, start + .35);
+  voice.gain.setValueAtTime(1, start + 1.1);
+  voice.gain.exponentialRampToValueAtTime(.0001, end);
+  // vowel "ah" formants
+  [[800, 5, 1], [1150, 7, .55], [2900, 9, .22]].forEach(([f, q, level]) => {
+    const bp = ctx.createBiquadFilter(), g = ctx.createGain();
+    bp.type = 'bandpass'; bp.frequency.value = f; bp.Q.value = q; g.gain.value = level;
+    voice.connect(bp).connect(g).connect(out);
+  });
+  const vib = ctx.createOscillator(), vibDepth = ctx.createGain();
+  vib.frequency.value = 5.2; vibDepth.gain.value = 9; vib.connect(vibDepth); vib.start(start); vib.stop(end + .05);
+  [261.63, 392, 523.25, 659.25].forEach(f => {
+    [-7, 0, 7].forEach(cents => { // three slightly detuned singers per note
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'sawtooth'; o.frequency.value = f; o.detune.value = cents;
+      vibDepth.connect(o.detune);
+      g.gain.value = .13;
+      o.connect(g).connect(voice); o.start(start); o.stop(end + .05);
+    });
+  });
+}
 let audio = null;
 function chime(tier) {
   if (!opt.sound) return;
   try {
     audio = audio || new (window.AudioContext || window.webkitAudioContext)();
     if (audio.state === 'suspended') audio.resume();
-    // [start s, frequency Hz, length s, peak gain, wave]
-    const C = tier === 'p'
-      ? [ // platinum: quick rising arpeggio that lands on a warm, ringing C major chord
-          [0, 523.25, .45, .16, 'triangle'], [.09, 659.25, .45, .16, 'triangle'], [.18, 783.99, .45, .16, 'triangle'],
-          [.30, 261.63, 1.7, .14, 'sine'],
-          [.30, 1046.5, 1.6, .10, 'triangle'], [.30, 1318.5, 1.6, .08, 'triangle'], [.30, 1567.98, 1.6, .07, 'triangle'],
-          [.34, 2093.0, 1.2, .025, 'sine'],
-        ]
-      : [[0, 659.25, .6, .18, 'triangle'], [.1, 880, .6, .18, 'triangle'], [.2, 1174.66, .6, .18, 'triangle']]; // bronze, silver and gold share one sound
-    const t0 = audio.currentTime;
-    for (const [at, f, len, peak, wave] of C) {
-      const o = audio.createOscillator(), g = audio.createGain(), s = t0 + at;
-      o.type = wave; o.frequency.value = f;
-      g.gain.setValueAtTime(.0001, s);
-      g.gain.exponentialRampToValueAtTime(peak, s + .02);
-      g.gain.exponentialRampToValueAtTime(.0001, s + len);
-      o.connect(g).connect(audio.destination); o.start(s); o.stop(s + len + .05);
-    }
+    playChime(audio, tier, audio.currentTime + .02);
   } catch {}
 }
+window.rpOverlayChime = playChime; // used to render sound previews
 
 // ---------- popups ----------
 const TIER = { p: 'Platinum', g: 'Gold', s: 'Silver', b: 'Bronze' };
