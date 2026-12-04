@@ -81,7 +81,7 @@ Lista própria para o GBA com os principais marcos da campanha, as sete Esferas 
 
 **Ghost Rider.** Os 30 ícones WebP em `assets/gr-trophy-art` usam a arte da capa, recortes da edição de PS2 e composições próprias para os troféus da loja. As imagens do jogo vêm dos vídeos de [Riptide Longplays](https://www.youtube.com/watch?v=5KQhDJmTvSk), [LongplayArchive](https://www.youtube.com/watch?v=pPYxVtqKMgc), [AcidGlow](https://www.youtube.com/watch?v=HR-iLcKBKpE), [Aubue](https://www.youtube.com/watch?v=mKQatTzRhHI) e [Mirauder’s Gaming](https://www.youtube.com/watch?v=Ju0UYpp4Zsg). A capa `assets/covers/ghost-rider-cover.webp` foi fornecida pelo usuário.
 
-**Dragon Ball Z: Sagas.** Os 28 ícones WebP em `assets/dbz-trophy-art` combinam capturas e telas do jogo, retratos de referência e desenhos próprios para os itens. As capturas e os retratos têm como referência a [Dragon Ball Wiki](https://dragon-ballwiki.com/wiki/dragon-ball-z-sagas/) e os vídeos de PlayGamesLK, LongplayArchive, Longplay Legends, Marcanine e ReaperEvolution. A capa `assets/covers/dragon-ball-z-sagas-cover.webp` foi fornecida pelo usuário e recortada no formato quadrado.
+**Dragon Ball Z: Sagas.** Os 28 ícones WebP em `assets/dbz-trophy-art/v2` são ilustrações originais para o RetroProfiles, inspiradas nos personagens, fases e objetivos do jogo. A capa `assets/covers/dragon-ball-z-sagas-cover.webp` foi fornecida pelo usuário e recortada no formato quadrado.
 
 **Pokémon FireRed.** Os ícones da pasta `assets/pfr-trophy-art` são arte original simples, feita para o RetroProfiles. A capa `assets/covers/pokemon-firered-cover.webp` foi fornecida pelo usuário e recortada sem as bordas.
 
