@@ -83,7 +83,8 @@ const pfrTrophyData = [
 ];
 
 const pfrNationalDexIndex = pfrTrophyData.length;
-const pfrNationalDexArt = 'assets/pfr-trophy-art/pokedex-gold.svg';
+const pfrNationalDexArt = 'assets/pfr-trophy-art/v2/national-dex-diploma.webp';
+const pfrNationalDexCover = 'assets/pfr-trophy-art/v2/national-dex-pack.webp';
 const pfrNationalDexTrophy = [
   'g','National Pokédex Diploma','Diploma da Pokédex Nacional',
   'Register all 380 required species as caught and receive the National Pokédex Diploma.',
@@ -146,7 +147,7 @@ const pfrPortraitLayouts = {
 
 function pfrTrophyBadge(i) {
   if (i === pfrNationalDexIndex) {
-    return `<span class="sh4-trophy-art pfr-trophy-art" data-art="pokedex-gold"><img src="${pfrNationalDexArt}" alt="" loading="lazy"></span>`;
+    return `<span class="sh4-trophy-art pfr-trophy-art" data-art="national-dex-diploma"><img src="${pfrNationalDexArt}" alt="" loading="lazy"></span>`;
   }
   return pokemonTrophyArt(pfrTrophyRecords[i].art);
 }
@@ -452,7 +453,7 @@ function pfrPackHeader(name,cover,ids,earned) {
   const trophies = ids.map(i=>pokemonFireRed.trophies[i]);
   const count = ids.filter(i=>earned.has(i)).length;
   const percent = Math.floor(100*count/ids.length);
-  return `<header class="pfr-pack-header">
+  return `<div class="pfr-pack-header">
     <img src="${cover}" alt="">
     <div><h3>${name}</h3><small>${count} of ${ids.length} Trophies</small></div>
     <div class="pfr-pack-progress">${medals(false,trophies)}
@@ -460,7 +461,7 @@ function pfrPackHeader(name,cover,ids,earned) {
         <div class="fill" style="width:${percent}%"></div><span>${percent}%</span>
       </div>
     </div>
-  </header>`;
+  </div>`;
 }
 
 function renderPokemonFireRed(main) {
@@ -510,7 +511,7 @@ function renderPokemonFireRed(main) {
           </section>
           <section data-trophy-pack="bonus" class="pfr-trophy-pack">
             <h3 class="heading">Bonus Trophy Pack 1</h3>
-            ${pfrPackHeader('National Pokédex',pfrNationalDexArt,[pfrNationalDexIndex],earned)}
+            ${pfrPackHeader('National Pokédex',pfrNationalDexCover,[pfrNationalDexIndex],earned)}
             ${row(pfrNationalDexIndex)}
           </section>
         </div>
