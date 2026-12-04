@@ -133,7 +133,7 @@ const dkcTrophyRoute = 'data-page="dkc-trophies"';
 
 function dkcTrophyBadge(i) {
   const {art} = dkcTrophyRecords[i];
-  return `<span class="sh4-trophy-art dkc-trophy-art" data-art="${art}"><img src="assets/dkc-trophy-art/${art}.svg" alt="" loading="lazy"></span>`;
+  return `<span class="sh4-trophy-art dkc-trophy-art" data-art="${art}"><img src="assets/dkc-trophy-art/${art}.webp" alt="" loading="lazy"></span>`;
 }
 
 const dkcTrophyListText = {

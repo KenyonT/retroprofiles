@@ -73,7 +73,7 @@ Lista própria para o GBA com os principais marcos da campanha, as sete Esferas 
 
 **A Link to the Past.** Os sprites de personagens, chefes e itens do SNES vêm das galerias de [Zelda](https://www.zeldadungeon.net/wiki/Gallery:Zelda), [chefes](https://www.zeldadungeon.net/wiki/Gallery:A_Link_to_the_Past_Bosses) e [itens](https://www.zeldadungeon.net/wiki/Gallery:A_Link_to_the_Past_Items) da Zelda Dungeon Wiki. A captura do segundo confronto com Agahnim vem do [guia da Ganon’s Tower](https://www.zeldadungeon.net/a-link-to-the-past-walkthrough/ganons-tower/). O ícone de Half Magic usa a [barra de magia de A Link to the Past](https://www.zeldadungeon.net/wiki/Magic_Meter). Como a Zelda Dungeon não estava acessível ao montar os doze troféus novos, eles reaproveitam os sprites da pasta `assets/alttp-trophy-art`. A platina (`assets/alttp-trophy-art/platinum-v2.png`) usa uma Triforce em pixel art criada para o RetroProfiles. A capa `assets/covers/a-link-to-the-past-cover.webp` foi fornecida para o RetroProfiles.
 
-**Donkey Kong Country.** Os ícones da pasta `assets/dkc-trophy-art` são arte original simples, feita para o RetroProfiles. A capa `assets/covers/donkey-kong-country-cover.webp` foi fornecida pelo usuário.
+**Donkey Kong Country.** Os 25 ícones WebP de `assets/dkc-trophy-art` são ilustrações originais inspiradas nos chefes, mundos, animais e desafios da versão de SNES. A capa `assets/covers/donkey-kong-country-cover.webp` foi fornecida pelo usuário.
 
 **Silent Hill.** Os ícones da pasta `assets/sh1-trophy-art` são arte original simples, feita para o RetroProfiles. A capa `assets/covers/silent-hill-cover.webp` foi fornecida pelo usuário.
 
