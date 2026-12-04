@@ -85,7 +85,7 @@ Lista própria para o GBA com os principais marcos da campanha, as sete Esferas 
 
 **Dragon Ball Z: Sagas.** Os ícones WebP em `assets/dbz-trophy-art/v2` são ilustrações originais para o RetroProfiles, inspiradas nos personagens, fases e objetivos do jogo. A capa `assets/covers/dragon-ball-z-sagas-cover.webp` foi fornecida pelo usuário e recortada no formato quadrado.
 
-**Pokémon FireRed.** As 36 ilustrações em `assets/pfr-trophy-art/v2` foram criadas para os objetivos do RetroProfiles. As cenas representam insígnias, Pokémon, itens e lugares da versão de GBA. A capa `assets/covers/pokemon-firered-cover.webp` foi fornecida pelo usuário e recortada sem as bordas.
+**Pokémon FireRed.** As miniaturas usam artes oficiais de Pokémon e itens do [acervo PokéAPI](https://github.com/PokeAPI/sprites), com fundos montados para cada objetivo. Insígnias, cenários e outros itens mantêm as ilustrações originais em `assets/pfr-trophy-art/v2`. A capa `assets/covers/pokemon-firered-cover.webp` foi fornecida pelo usuário e recortada sem as bordas.
 
 **Dragon Ball Z: Buu’s Fury.** Os ícones WebP da pasta `assets/dbf-trophy-art` combinam retratos do jogo, extraídos por Omega e disponíveis no [Sprite Database](https://spritedatabase.net/file/21488), e desenhos pixel art de itens e locais feitos para o RetroProfiles. A capa `assets/covers/dragon-ball-z-buus-fury-cover.webp` foi fornecida pelo usuário.
 

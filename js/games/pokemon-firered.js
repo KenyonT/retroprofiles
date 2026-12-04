@@ -107,9 +107,46 @@ const pokemonFireRed = {
 
 const pfrTrophyRoute = 'data-page="pfr-trophies"';
 
+const pfrTrophyPortraits = {
+  'pokeball-gold':['#687e9c',['poke-ball']],
+  starter:['#3f6255',['bulbasaur','squirtle','charmander']],
+  ghost:['#4d3d77',['marowak']],
+  snorlax:['#3d644e',['snorlax']],
+  'master-ball':['#583268',['master-ball']],
+  lapras:['#247381',['lapras']],
+  eevee:['#815238',['eevee']],
+  dojo:['#87452d',['hitmonlee','hitmonchan']],
+  lab:['#575777',['aerodactyl']],
+  articuno:['#2c6589',['articuno']],
+  zapdos:['#806020',['zapdos']],
+  moltres:['#902e27',['moltres']],
+  mewtwo:['#67438d',['mewtwo']],
+  berry:['#4d6135',['hypno']],
+  'elite-rematch':['#324f83',['dragonite']],
+  safari:['#6b7032',['tauros']],
+  'tanoby-unown':['#79613d',['unown']],
+  'roaming-legend':['#3e506f',['raikou','suicune','entei']],
+};
+
+const pfrPortraitLayouts = {
+  1: [[86,0,0]],
+  2: [[64,-25,-8],[64,25,8]],
+  3: [[55,-38,-16],[55,38,-16],[64,0,18]],
+};
+
 function pfrTrophyBadge(i) {
   const {art} = pfrTrophyRecords[i];
-  return `<span class="sh4-trophy-art pfr-trophy-art" data-art="${art}"><img src="assets/pfr-trophy-art/v2/${art}.webp" alt="" loading="lazy"></span>`;
+  const portrait = pfrTrophyPortraits[art];
+  const badge = `class="sh4-trophy-art pfr-trophy-art" data-art="${art}"`;
+  if (!portrait) return `<span ${badge}><img src="assets/pfr-trophy-art/v2/${art}.webp" alt="" loading="lazy"></span>`;
+
+  const [color,subjects] = portrait;
+  const illustrations = subjects.map((subject,index) => {
+    const [size,x,y] = pfrPortraitLayouts[subjects.length][index];
+    const pixel = subject.endsWith('-ball') ? 'image-rendering:pixelated;' : '';
+    return `<img src="assets/pfr-trophy-art/portraits/${subject}.webp" alt="" loading="lazy" style="position:absolute;inset:0;margin:auto;width:${size}%;height:${size}%;object-fit:contain;transform:translate(${x}%,${y}%);filter:drop-shadow(0 1px 2px #101019);${pixel}">`;
+  }).join('');
+  return `<span ${badge} style="position:relative;background:radial-gradient(ellipse at 50% 44%,${color},#111827 79%)">${illustrations}</span>`;
 }
 
 const pfrTrophyListText = {
