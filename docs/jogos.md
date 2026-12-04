@@ -33,9 +33,9 @@ Define os troféus bilíngues, as quatro etapas do roadmap, os checklists e os v
 
 Os doze troféus novos cobrem Ice Rod, Magic Cape, Cane of Byrna, Magical Boomerang, Bug-Catching Net, Zora’s Flippers, a Tempered Sword, o inventário completo e os quatro minigames da Village of Outcasts e de Kakariko.
 
-### Donkey Kong Country (36 troféus)
+### Donkey Kong Country (25 troféus)
 
-Roadmap em três etapas para o jogo de Super Nintendo (1994). Os troféus cobrem os sete chefes, as salas bônus de cada mundo, o 101%, as letras KONG, os animais (Rambi, Expresso, Enguarde, Winky e Squawks), as fases bônus de fichas, os serviços da família Kong, fases marcantes, King K. Rool sem levar dano e o código BARRAL. Algumas dicas, como a fase em que Expresso aparece pela primeira vez, foram escritas de forma genérica porque não puderam ser conferidas em fonte confiável. Progresso em `retroprofiles-dkc-v1`, checklists em `retroprofiles-dkc-guide-v1`.
+Lista própria para o SNES em quatro etapas. A rota cobre os sete chefes, as 67 salas bônus da contagem de 101%, as letras KONG em Kongo Jungle, os amigos animais, os quatro minigames de fichas e a luta final sem dano. Cada entrada da lista de salas tem um link com o tempo correspondente no [vídeo de Dark Lord Chaos](https://www.youtube.com/watch?v=EXLsfqxVIh0). A contagem segue o [FAQ de CStassen](https://gamefaqs.gamespot.com/snes/588282-donkey-kong-country/faqs/5450) e distingue as duas passagens extras registradas no [Speed Demos Archive](https://speeddemosarchive.com/DonkeyKongCountry.html). Progresso em `retroprofiles-dkc-v2` e checklists em `retroprofiles-dkc-guide-v2`.
 
 ### Silent Hill (29 troféus)
 

@@ -1,28 +1,79 @@
 // Donkey Kong Country (SNES, 1994) — custom trophy list and guide.
-const dkcWorlds = [
-  ['Kongo Jungle','Very Gnawty',['Jungle Hijinxs','Ropey Rampage','Reptile Rumble','Coral Capers','Barrel Cannon Canyon']],
-  ['Monkey Mines','Master Necky',['Winky’s Walkway','Mine Cart Carnage','Bouncy Bonanza','Stop & Go Station','Millstone Mayhem']],
-  ['Vine Valley','Queen B.',['Vulture Culture','Tree Top Town','Forest Frenzy','Temple Tempest','Orang-utan Gang','Clam City']],
-  ['Gorilla Glacier','Really Gnawty',['Snow Barrel Blast','Slipslide Ride','Ice Age Alley','Croctopus Chase','Torchlight Trouble','Rope Bridge Rumble']],
-  ['Kremkroc Industries Inc.','Dumb Drum',['Oil Drum Alley','Trick Track Trek','Elevator Antics','Poison Pond','Mine Cart Madness','Blackout Basement']],
-  ['Chimp Caverns','Master Necky Snr.',['Tanked Up Trouble','Manic Mincers','Misty Mine','Loopy Lights','Platform Perils']],
+const dkcFullVideo = '_8P8tRdM1s0';
+const dkcBonusVideo = 'EXLsfqxVIh0';
+const dkcBonusWorlds = [
+  ['Kongo Jungle',[
+    ['Jungle Hijinxs',68,[[9,'Parede depois da letra N, no trecho de Rambi'],[22,'Parede abaixo da letra G']]],
+    ['Ropey Rampage',172,[[41],[63]]],
+    ['Reptile Rumble',303,[[85],[105],[120]]],
+    ['Coral Capers',397,[]],
+    ['Barrel Cannon Canyon',627,[[140],[149]]],
+  ]],
+  ['Monkey Mines',[
+    ['Winky’s Walkway',779,[[170,'Salte do Necky para o canhão acima dele']]],
+    ['Mine Cart Carnage',836,[]],
+    ['Bouncy Bonanza',931,[[180,'Parede direita abaixo do par de Zingers'],[231,'Canhão alto depois da letra G, alcançável com Winky ou pneu']]],
+    ['Stop & Go Station',1048,[[244,'Use o barril depois do checkpoint na parede direita'],[266,'Empurre o pneu para a coluna de três bananas']]],
+    ['Millstone Mayhem',1169,[[280,'Canhão acima da entrada, usando o pneu'],[294,'Canhão por cima da terceira roda de pedra'],[317,'Parede quebrável adiante nas ruínas']]],
+  ]],
+  ['Vine Valley',[
+    ['Vulture Culture',1494,[[343],[370],[387]]],
+    ['Tree Top Town',1627,[[403],[427]]],
+    ['Forest Frenzy',1753,[[442],[472]]],
+    ['Temple Tempest',1903,[[514],[524]]],
+    ['Orang-utan Gang',2112,[[564],[613],[635],[649],[665]]],
+    ['Clam City',2445,[]],
+  ]],
+  ['Gorilla Glacier',[
+    ['Snow Barrel Blast',2609,[[679],[705],[730]]],
+    ['Slipslide Ride',2761,[[744],[769],[789]]],
+    ['Ice Age Alley',3097,[[812],[833]]],
+    ['Croctopus Chase',3197,[]],
+    ['Torchlight Trouble',3472,[[851],[868]]],
+    ['Rope Bridge Rumble',3650,[[904,'Desça no canhão visível no segundo vão'],[919,'Use o segundo pneu depois da placa para alcançar a banana alta']]],
+  ]],
+  ['Kremkroc Industries, Inc.',[
+    ['Oil Drum Alley',3795,[[935,'Revele a TNT abaixo da corda inicial e exploda o primeiro tambor'],[957,'Revele a TNT no chão abaixo do desnível e abra a parede esquerda'],[975,'No segundo bônus, alinhe três bananas simples e salte junto à parede direita com o barril'],[1025,'Depois do checkpoint, use Rambi ou um barril na parede perto do tambor suspenso']]],
+    ['Trick Track Trek',3982,[[1038,'Salte para o canhão depois de a primeira plataforma parar'],[1059,'Procure a abertura acima do trecho da segunda plataforma'],[1093,'Desça para a plataforma perto do último Manky Kong']]],
+    ['Elevator Antics',4241,[[1109,'Use a segunda corda para saltar de volta para cima à esquerda'],[1135,'Salte da última corda do trio para a plataforma alta à direita'],[1147,'Desça no último elevador abaixo do piso da saída']]],
+    ['Poison Pond',4424,[]],
+    ['Mine Cart Madness',4622,[[1164,'Acesse o trilho alto pela corda e salte no intervalo entre bananas'],[1178,'Depois da letra N, salte do carrinho para o pneu e depois para o canhão'],[1193,'Use os pneus abaixo da última descida para chegar ao barril']]],
+    ['Blackout Basement',4754,[[1210],[1228]]],
+  ]],
+  ['Chimp Caverns',[
+    ['Tanked Up Trouble',4953,[[1265,'Ignore o primeiro combustível e caia junto à primeira subida do trilho']]],
+    ['Manic Mincers',5134,[[1290,'Depois do checkpoint, abra a parede direita do poço com Krusha'],[1311,'Use a TNT que fica acima da passagem da letra G para abrir a parede adiante']]],
+    ['Misty Mine',5281,[[1337,'Na última corda, desça até a abertura junto à parede direita'],[1355,'Depois dos tambores, leve a TNT para abrir a parede do desvio']]],
+    ['Loopy Lights',5398,[[1374,'Caia no primeiro vão para alcançar o barril'],[1385,'Pegue o barril depois do Necky e abra a parede direita']]],
+    ['Platform Perils',5538,[[1411,'Na primeira plataforma com seta, caia à esquerda para achar outra abaixo'],[1440,'No fim, volte pela plataforma abaixo da saída para alcançar o barril']]],
+  ]],
 ];
 
-const dkcSecretsTip = world => `Use o checklist de ${world}. Uma fase só ganha o “!” no mapa quando não restam salas bônus a descobrir nela. Fases sem salas bônus recebem o “!” assim que você as termina. Procure barris que disparam para fora da tela, paredes falsas (role ou jogue um barril nelas) e buracos com bananas apontando o caminho. O vídeo de todas as salas bônus mostra cada entrada.`;
+const dkcBossVideos = [
+  ['Very Gnawty’s Lair',748],['Necky’s Nuts',1455],['Bumble B. Rumble',2547],
+  ['Really Gnawty Rampage',3754],['Boss Dumb Drum',4885],['Necky’s Revenge',5811],
+  ['Gang-Plank Galleon',5857],
+];
+
+function dkcVideoLink(id,start,label,description=label) {
+  return `<a href="https://www.youtube.com/watch?v=${id}&amp;t=${start}s" target="_blank" rel="noopener" aria-label="${esc(description)}">${esc(label)}</a>`;
+}
+
+const dkcSecretsTip = world => `Abra o checklist de ${world} e acompanhe cada entrada pelo trecho de vídeo. Basta entrar na sala para somar ao save. Ao sair da fase, confira a exclamação no mapa, depois grave em Candy.`;
 
 const dkcTrophyData = [
   ['p','Kong of the Jungle','Rei da Selva','Earn every other trophy.','Obtenha todos os outros troféus.','crown-gold',[],
-    'Marque os outros 35 troféus conforme cumprir cada objetivo. A platina é liberada automaticamente pelo RetroProfiles.'],
+    'A platina aparece automaticamente ao marcar os outros 24 troféus. Confira o arquivo de 101% e os desafios adicionais da lista.'],
   ['b','Gnawty Problem','Problema Roedor','Defeat Very Gnawty, the boss of Kongo Jungle.','Derrote Very Gnawty, o chefe de Kongo Jungle.','boss-gnawty',['STORY'],
     'O castor gigante pula pela arena e fica vulnerável ao aterrissar. Pule na cabeça dele quando ele parar. Cada acerto o deixa mais rápido; espere o pulo terminar antes de atacar.'],
   ['b','Beak Breaker','Bico Quebrado','Defeat Master Necky, the boss of Monkey Mines.','Derrote Master Necky, o chefe de Monkey Mines.','boss-necky',['STORY'],
     'A cabeça do abutre sai da parede e cospe nozes. Use o pneu para alcançar a altura dela e pule na cabeça quando ela se esticar para fora. Desvie das nozes entre um ataque e outro.'],
   ['b','Queen of the Hive','Rainha da Colmeia','Defeat Queen B., the boss of Vine Valley.','Derrote Queen B., a chefe de Vine Valley.','boss-queen-b',['STORY'],
-    'A abelha gigante só pode ser atingida com barris. Pegue os barris que caem na arena e jogue nela quando estiver ao alcance. Ela fica mais rápida e agressiva a cada acerto.'],
+    'Jogue um barril quando Queen B. estiver amarela. Depois do impacto, desvie dela enquanto estiver vermelha e volte a atirar quando a cor normal retornar.'],
   ['b','Thin Ice','Gelo Fino','Defeat Really Gnawty, the boss of Gorilla Glacier.','Derrote Really Gnawty, o chefe de Gorilla Glacier.','boss-gnawty-ice',['STORY'],
-    'É uma versão mais forte de Very Gnawty, com pulos mais altos e estalactites caindo quando ele bate no chão. Fique fora da área do pouso e pule na cabeça dele logo depois que ele aterrissa.'],
+    'Depois de cada acerto, afaste-se e espere a série de saltos altos terminar. Ele aumenta a sequência conforme a luta avança. Acerte a cabeça quando Really Gnawty voltar aos saltos baixos.'],
   ['b','Drum Solo','Solo de Tambor','Defeat Dumb Drum, the boss of Kremkroc Industries Inc.','Derrote Dumb Drum, o chefe de Kremkroc Industries Inc.','boss-drum',['STORY'],
-    'O tambor tenta esmagar você e solta inimigos em ondas. Derrote cada onda para causar dano ao tambor. Fique longe da sombra dele quando ele subir.'],
+    'O tambor tenta esmagar você e solta inimigos em ondas. Desvie das batidas e elimine as cinco duplas de inimigos. Use Donkey Kong para pisar nos Klumps e ataque os Armys quando eles saírem da posição enrolada. No SNES, o tambor cai sozinho depois da última dupla.'],
   ['b','Old Bird','Ave Veterana','Defeat Master Necky Snr., the boss of Chimp Caverns.','Derrote Master Necky Snr., o chefe de Chimp Caverns.','boss-necky-snr',['STORY'],
     'Funciona como Master Necky, mas o abutre cospe nozes em sequência mais rápida e em ângulos diferentes. Pule na cabeça dele quando ela sair da parede e espere a rajada de nozes passar.'],
   ['g','Banana Hoard','Tesouro de Bananas','Defeat King K. Rool aboard Gang-Plank Galleon.','Derrote King K. Rool a bordo do Gang-Plank Galleon.','boss-krool',['STORY'],
@@ -34,35 +85,15 @@ const dkcTrophyData = [
   ['b','Factory Secrets','Segredos da Fábrica','Find every bonus room in Kremkroc Industries Inc.','Encontre todas as salas bônus de Kremkroc Industries Inc.','map-5',['COLLECTABLE'],dkcSecretsTip('Kremkroc Industries Inc.')],
   ['b','Cavern Secrets','Segredos da Caverna','Find every bonus room in Chimp Caverns.','Encontre todas as salas bônus de Chimp Caverns.','map-6',['COLLECTABLE'],dkcSecretsTip('Chimp Caverns')],
   ['g','One Hundred and One','Cento e Um','Reach 101% completion on a save file.','Alcance 101% de conclusão num arquivo de save.','percent-101',['COLLECTABLE'],
-    'Termine todas as fases, derrote os sete chefes e encontre todas as salas bônus. A porcentagem aparece ao lado do arquivo na tela de seleção. Use a viagem de Funky para voltar aos mundos anteriores e confira se todas as fases mostram o “!” no mapa.'],
-  ['b','Spell It Out','Soletrando','Collect K, O, N and G in a single level.','Colete K, O, N e G numa mesma fase.','kong-letters',['COLLECTABLE'],
-    'As quatro letras ficam espalhadas pela fase em ordem. Juntar todas dá uma vida extra. Jungle Hijinxs, a primeira fase, é um bom lugar para isso: vá devagar e olhe acima das plataformas.'],
-  ['s','Letter Perfect','Letra por Letra','Collect all four KONG letters in every level of one world.','Colete as quatro letras KONG em todas as fases de um mesmo mundo.','kong-letters-gold',['COLLECTABLE'],
-    'Escolha um mundo curto, como Kongo Jungle, e repita cada fase até pegar as quatro letras. Não precisa ser numa mesma visita: marque no checklist conforme completar cada fase. Algumas letras ficam dentro de salas bônus ou atrás de barris escondidos.'],
-  ['b','Rhino Rush','Investida de Rinoceronte','Ride Rambi the rhino.','Monte em Rambi, o rinoceronte.','token-rambi',['SIDE QUEST'],
-    'Na primeira fase, Jungle Hijinxs, quebre a caixa com o desenho do rinoceronte e monte nele. Rambi derruba a maioria dos inimigos e abre passagens nas paredes.'],
-  ['b','Ostrich Dash','Corrida de Avestruz','Ride Expresso the ostrich.','Monte em Expresso, o avestruz.','token-expresso',['SIDE QUEST'],
-    'Procure a caixa de animal com o desenho do avestruz em fases mais adiante no jogo. Expresso corre rápido e plana com batidas de asa, mas não derrota inimigos grandes pulando neles.'],
-  ['b','Swordfish Strike','Golpe de Espadarte','Ride Enguarde the swordfish.','Monte em Enguarde, o peixe-espada.','token-enguarde',['SIDE QUEST'],
-    'Nas fases aquáticas, como Coral Capers em Kongo Jungle, quebre a caixa com o desenho do peixe-espada. Enguarde ataca com o bico e derrota inimigos que os Kongs não conseguem enfrentar na água.'],
-  ['b','Leap Frog','Pulo de Sapo','Ride Winky the frog.','Monte em Winky, o sapo.','token-winky',['SIDE QUEST'],
-    'Em Winky’s Walkway, a primeira fase de Monkey Mines, quebre a caixa com o desenho do sapo. Winky pula muito alto e derrota até os inimigos que resistem a pulos comuns.'],
+    'O total vem de 33 fases, 67 bônus e da vitória contra K. Rool. Confira “!” nas fases com bônus e grave em Candy antes de verificar o arquivo. As fichas de animais e as letras KONG rendem vidas e têm troféus próprios.'],
+  ['s','The KONG Route','A Rota de KONG','Collect all four KONG letters in each of Kongo Jungle’s five stages.','Colete as quatro letras KONG em cada uma das cinco fases de Kongo Jungle.','kong-letters-gold',['COLLECTABLE'],
+    'Pegue as quatro letras na mesma passagem por cada fase e marque no checklist. Use os vídeos de Kongo Jungle abaixo para conferir a rota. Coral Capers tem quatro letras mesmo sem bônus de fase.'],
+  ['b','Friends of the Jungle','Amigos da Selva','Ride Rambi, Enguarde, Winky and Expresso.','Monte em Rambi, Enguarde, Winky e Expresso.','token-rambi',['SIDE QUEST'],
+    'Abra as caixas de Rambi em Jungle Hijinxs, de Enguarde em Coral Capers e de Winky em Winky’s Walkway. A caixa de Expresso fica em um bônus de Temple Tempest.'],
   ['b','Light Bearer','Luz no Escuro','Finish Torchlight Trouble with Squawks lighting the way.','Termine Torchlight Trouble com Squawks iluminando o caminho.','token-squawks',['SIDE QUEST'],
     'Em Gorilla Glacier, abra a caixa de Squawks no começo de Torchlight Trouble. O papagaio segue os Kongs segurando uma lanterna. Mantenha-se perto da luz e chegue ao fim da fase com ele.'],
-  ['s','Animal Kingdom','Reino Animal','Enter an animal bonus stage by collecting three matching animal tokens.','Entre numa fase bônus de animal ao juntar três fichas iguais.','tokens',['MINIGAME'],
-    'As fichas douradas de animal ficam espalhadas pelas fases. Ao juntar três do mesmo animal, você vai para a fase bônus dele, onde coleta fichas pequenas por vidas extras. As fichas acumuladas ficam salvas entre as fases.'],
   ['s','Full Menagerie','Zoológico Completo','Enter the animal bonus stages of Rambi, Expresso, Enguarde and Winky.','Entre nas fases bônus de animal de Rambi, Expresso, Enguarde e Winky.','tokens-all',['MINIGAME'],
-    'Junte três fichas de cada um dos quatro animais ao longo da campanha. Use o checklist para registrar cada fase bônus visitada. Fichas aparecem com frequência perto de caminhos secundários e dentro de salas bônus.'],
-  ['b','Saved Progress','Progresso Salvo','Save your game at Candy’s Save Point.','Salve o jogo no Candy’s Save Point.','candy',['STORY'],
-    'Entre no prédio de Candy Kong no mapa de Kongo Jungle e escolha salvar. O jogo só grava aí, então salve sempre que passar por um.'],
-  ['b','Frequent Flyer','Passageiro Frequente','Travel to another world with Funky’s Flights.','Viaje para outro mundo com o Funky’s Flights.','funky',['STORY'],
-    'Funky leva os Kongs no barril-avião para qualquer mundo já visitado. Entre na cabana dele no mapa e escolha um destino. É o jeito mais rápido de voltar às fases com salas bônus pendentes.'],
-  ['b','Old-Timer’s Advice','Conselho do Veterano','Visit Cranky’s Cabin.','Visite a cabana de Cranky Kong.','cranky',['STORY'],
-    'Entre na cabana de Cranky no mapa. Ele reclama dos jogos modernos, mas também dá dicas de salas bônus e segredos. As dicas mudam de mundo para mundo.'],
-  ['b','Tag Team','Dupla Kong','Break a DK Barrel to free your partner.','Quebre um barril DK para libertar seu parceiro.','dk-barrel',['STORY'],
-    'Quando um dos Kongs leva dano, o outro continua sozinho. Quebre um barril com as letras DK (pulando nele ou jogando-o) para trazer o parceiro de volta. Use Select para trocar quem vai na frente.'],
-  ['b','Hundred Bananas','Cem Bananas','Collect 100 bananas to earn an extra life.','Junte 100 bananas para ganhar uma vida extra.','bananas',['COLLECTABLE'],
-    'Cada banana soma 1 e cada cacho soma 10. A contagem continua entre as fases. Ao passar de 100, você ganha uma vida e o contador volta a zero.'],
+    'Ao pegar a terceira ficha do mesmo animal, você é levado ao minigame correspondente. Registre as quatro visitas no checklist. Procure as fichas nos percursos alternativos e nos prêmios dos bônus.'],
   ['b','Barrel Blaster','Canhão de Barril','Clear Barrel Cannon Canyon.','Conclua Barrel Cannon Canyon.','barrel-cannon',['STORY'],
     'A última fase de Kongo Jungle exige pulos de barril em barril. Os barris com estrela disparam sozinhos; nos demais, aperte o botão quando o barril apontar para o próximo.'],
   ['b','Off the Rails','Fora dos Trilhos','Clear Mine Cart Carnage.','Conclua Mine Cart Carnage.','mine-cart',['STORY'],
@@ -74,18 +105,12 @@ const dkcTrophyData = [
   ['s','Perilous Platforms','Plataformas Perigosas','Clear Platform Perils.','Conclua Platform Perils.','platform',['STORY'],
     'A última fase de Chimp Caverns usa plataformas que caem pouco depois de você subir. Mantenha o movimento constante e pule logo para a próxima.'],
   ['g','Untouchable','Intocável','Defeat King K. Rool without getting hit.','Derrote King K. Rool sem levar nenhum acerto.','shield',['DIFFICULTY SPECIFIC'],
-    'Entre na luta com os dois Kongs e vença sem perder nenhum deles. Aprenda o padrão das corridas, dos saltos e das balas de canhão da fase final da luta. Se levar um acerto, saia pelo mapa e tente de novo.'],
-  ['b','Banana Code','Código Banana','Start a game with 50 lives using the BARRAL code.','Comece uma partida com 50 vidas usando o código BARRAL.','code',['SECRET'],
-    'Na tela de seleção de arquivo, deixe “Erase Game” destacado e aperte B, A, R, R, A, L. Depois escolha um arquivo: você começa com 50 vidas. Confira o número de vidas no topo da tela ao entrar na primeira fase.'],
+    'Entre na luta com os dois Kongs e vença sem perder nenhum deles. Aprenda o padrão das corridas, dos saltos e das balas de canhão da fase final da luta. Se levar um acerto, reinicie a tentativa ou volte à luta pelo mapa assim que ela estiver disponível. Os créditos falsos ainda fazem parte da tentativa.'],
 ];
 
 const dkcTrophyRecords = dkcTrophyData.map(([tier,title,portuguese,english,description,art,tags,walkthrough])=>({tier,title,portuguese,english,description,art,tags,walkthrough}));
 
-const dkcTrophyOrder = [
-  35,26,27,17,15,24,28,19,29,1,25,20,30,32,2,18,3,21,4,31,5,33,6,7,
-  22,23,8,9,10,11,12,13,16,14,
-  34,0,
-];
+const dkcTrophyOrder = [0,16,19,1,8,15,20,22,2,9,3,10,17,4,11,21,5,12,23,6,13,18,7,14,24];
 
 const donkeyKongCountry = {
   id: 'dkc',
@@ -100,7 +125,7 @@ const donkeyKongCountry = {
   difficulty: '5/10',
   playthroughs: 1,
   hours: 15,
-  storageKey: 'retroprofiles-dkc-v1',
+  storageKey: 'retroprofiles-dkc-v2',
   trophies: dkcTrophyRecords.map(({tier,title,description,walkthrough}) => [tier,title,description,walkthrough]),
 };
 
@@ -114,16 +139,17 @@ function dkcTrophyBadge(i) {
 const dkcTrophyListText = {
   en: dkcTrophyRecords.map(({english}) => english),
   pt: dkcTrophyRecords.map(({portuguese}) => portuguese),
-  secrets: [7,35],
+  secrets: [7,24],
 };
 
-const dkcTrophyVideos = {
-  7: {id:'iDr2--LUy-U',title:'King K. Rool sem levar dano',credit:'Japancommercials4U2'},
-  13: {id:'JO10V2cruso',title:'Chimp Caverns 101% — todas as salas bônus',credit:'Nostalgic Nintendo 64'},
-  14: {id:'GvD2idlFEqY',title:'Todas as salas bônus do SNES',credit:'YTSunny'},
-  23: {id:'EnZa0njj69g',title:'Todas as fases bônus de animais',credit:'KWep!c90 The Speedrunner'},
-  34: {id:'iDr2--LUy-U',title:'King K. Rool sem levar dano',credit:'Japancommercials4U2'},
-};
+const dkcTrophyVideos = Object.fromEntries(dkcBossVideos.map(([title,start],i)=>[
+  i+1,{id:dkcFullVideo,start,title,credit:'ModernXP (SNES)'},
+]));
+Object.assign(dkcTrophyVideos,{
+  12:{id:dkcBonusVideo,start:975,title:'Oil Drum Alley — a sala dentro da sala',credit:'Dark Lord Chaos'},
+  14:{id:dkcBonusVideo,title:'As entradas dos bônus',credit:'Dark Lord Chaos'},
+  24:{id:dkcFullVideo,start:5857,title:'King K. Rool sem dano',credit:'ModernXP'},
+});
 
 function dkcProgress() {
   let saved = [];
@@ -141,29 +167,35 @@ function dkcListEntry() {
   return `<div class="entry">${game.cover()}<div class="entrytext"><a ${dkcTrophyRoute}>${game.name}</a><br><span class="platform">${game.platform}</span></div>${guideTrophySummary(game.trophies)}</div>`;
 }
 
-const dkcTrophyGroups = ['STORY','COLLECTABLE','SIDE QUEST','MINIGAME','DIFFICULTY SPECIFIC','SECRET']
+const dkcTrophyGroups = ['STORY','COLLECTABLE','SIDE QUEST','MINIGAME','DIFFICULTY SPECIFIC']
   .map(label => [label,dkcTrophyOrder.filter(i => dkcTrophyRecords[i].tags.includes(label))]);
 
 const dkcRoadmap = [
-  ['Campaign: All Seven Worlds',
-    'Antes de começar, use o código BARRAL na seleção de arquivo para ter 50 vidas. Jogue os mundos em ordem, salvando em Candy e visitando Cranky e Funky ao passar por eles. Monte nos animais quando aparecerem, junte KONG e bananas e entre nas salas bônus que encontrar pelo caminho, sem se prender a elas ainda. Termine derrotando King K. Rool.',
-    [35,26,27,17,15,24,28,19,29,1,25,20,30,32,2,18,3,21,4,31,5,33,6,7]],
-  ['Cleanup: 101% & Collectibles',
-    'Use Funky’s Flights para voltar a cada mundo. Siga o checklist de salas bônus mundo a mundo, até o mapa mostrar “!” em todas as fases. No caminho, complete as letras KONG de um mundo inteiro e junte fichas de animal até visitar as quatro fases bônus. Confira o 101% na seleção de arquivo.',
-    [22,23,8,9,10,11,12,13,16,14]],
-  ['Challenge: Flawless King K. Rool',
-    'Volte a Gang-Plank Galleon com os dois Kongs e repita a luta final até vencer sem levar nenhum acerto. Treinar os padrões com bastante vida ajuda: o código BARRAL serve para isso também.',
-    [34,0]],
+  ['Kongo Jungle and Monkey Mines',
+    'Pegue Rambi e Enguarde em Kongo Jungle e procure Winky no começo de Monkey Mines. Se quiser pegar as letras sem revisitar Kongo Jungle, use o checklist desde Jungle Hijinxs. Em Bouncy Bonanza, a sala da caixa de Winky ajuda a alcançar o último canhão. Anote as entradas feitas e salve em Candy.',
+    [16,19,8,15,1,20,22,9,2]],
+  ['Vine Valley and Gorilla Glacier',
+    'Use Expresso para alcançar os desvios de Orang-utan Gang e abra a caixa de Squawks em Torchlight Trouble. Nas fases de neve, espere o canhão apontar antes de disparar e use os vídeos para identificar os atalhos que pulam salas.',
+    [10,3,17,11,4]],
+  ['Kremkroc Industries and Chimp Caverns',
+    'Em Oil Drum Alley, prepare Diddy e faça a sequência das três bananas simples. Em Tanked Up Trouble, deixe a primeira plataforma cair de propósito para a sala escondida. Termine os bônus pendentes dos mundos e registre as quatro salas especiais de animais.',
+    [12,21,5,13,23,6,18]],
+  ['Gang-Plank Galleon and 101%',
+    'Vença King K. Rool, mantendo o controle durante os créditos falsos. Dá para combinar a vitória inicial e a luta sem dano. Se faltar algum bônus, volte de Funky, confira o “!” nas fases com salas e salve em Candy antes de confirmar o 101%.',
+    [7,24,14,0]],
 ];
 
 const dkcChecklists = Object.fromEntries([
-  ...dkcWorlds.map(([world,,levels],w) => [8+w,[`Fases de ${world} com “!” no mapa`,levels]]),
-  [14,['Mundos com todas as fases marcadas por “!”',dkcWorlds.map(([world,boss]) => `${world} (chefe: ${boss})`)]],
-  [16,['Letras KONG em Kongo Jungle (o mundo mais curto)',dkcWorlds[0][2]]],
-  [23,['Fases bônus de animais visitadas',['Rambi','Expresso','Enguarde','Winky']]],
+  ...dkcBonusWorlds.map(([world,levels],i)=>[8+i,[world,levels.flatMap(([level,,rooms])=>
+    rooms.map(([start,landmark],j)=>[`${level} · Bônus ${j+1}${landmark?' — '+landmark:''}`,dkcBonusVideo,start])
+  )]]),
+  [14,['Contagem do arquivo', ['33 fases normais concluídas','67 salas bônus visitadas','King K. Rool derrotado','101% confirmado após salvar em Candy']]],
+  [15,['As cinco fases de Kongo Jungle',dkcBonusWorlds[0][1].map(([level,start])=>[level,dkcFullVideo,start])]],
+  [16,['Amigos encontrados',['Rambi — Jungle Hijinxs','Enguarde — Coral Capers','Winky — Winky’s Walkway','Expresso — Temple Tempest']]],
+  [18,['Minigames de animais visitados',['Rambi','Expresso','Enguarde','Winky']]],
 ]);
 
-const dkcChecklistKey = 'retroprofiles-dkc-guide-v1';
+const dkcChecklistKey = 'retroprofiles-dkc-guide-v2';
 
 function dkcChecklistState() {
   try {
@@ -180,8 +212,10 @@ function dkcChecklist(i) {
   return `<details class="guide-checklist" lang="pt-BR">
     <summary>${esc(label)}</summary>
     ${items.map((item,index) => {
+      const [text,id,start] = Array.isArray(item)?item:[item];
       const key = `${i}-${index}`;
-      return `<label class="guide-check"><input type="checkbox" data-dkc-check="${key}" ${saved[key]?'checked':''}> ${esc(item)}</label>`;
+      const checkbox = `<label class="guide-check"><input type="checkbox" data-dkc-check="${key}" ${saved[key]?'checked':''}> ${esc(text)}</label>`;
+      return id ? `<div class="dkc-check-with-video">${checkbox}${dkcVideoLink(id,start,'Vídeo',`Ver no vídeo: ${text}`)}</div>` : checkbox;
     }).join('')}
   </details>`;
 }
@@ -217,7 +251,7 @@ function dkcGuideContent(earned) {
     <div class="guide-tags" lang="en">${dkcTrophyGroups.map(([label,ids]) =>
       `<div class="guide-tagrow">${guideTagBadge(label)}<div>${ids.map(i => dkcTrophyLink(i,earned)).join('')}</div></div>`
     ).join('')}</div>
-    <div class="guide-intro"><p>Platina personalizada para a versão original de Super Nintendo. Uma única campanha cobre tudo: nada fica perdido, porque todas as fases podem ser revisitadas pelo mapa ou pelo Funky’s Flights. O tempo é uma estimativa e inclui a caça às salas bônus para o 101%.</p></div>
+    <div class="guide-intro"><p>Platina personalizada para o SNES em uma campanha. Os 101% correspondem às 33 fases, às 67 salas bônus e à vitória final. Use o checklist de cada mundo para abrir o vídeo na entrada de cada sala.</p></div>
   </section>
   <section id="dkc-roadmap" tabindex="-1" class="guidebox" lang="pt-BR">
     <h2 class="heading" lang="en">Roadmap</h2>
@@ -229,14 +263,27 @@ function dkcGuideContent(earned) {
   </section>
   <section id="dkc-strategies" tabindex="-1" class="guidebox" lang="pt-BR">
     <h2 class="heading" lang="en">Tips &amp; Strategies</h2>
-    <div class="guide-intro"><h3 lang="en">Worlds &amp; Levels</h3></div>
-    <div class="guide-intro sh4-endings"><table lang="en">
-      <thead><tr><th scope="col">World</th><th scope="col">Levels</th><th scope="col">Boss</th></tr></thead>
-      <tbody>${dkcWorlds.map(([world,boss,levels]) => `<tr><th scope="row">${esc(world)}</th><td>${levels.map(esc).join(' · ')}</td><td>${esc(boss)}</td></tr>`).join('')}
-      <tr><th scope="row">Gang-Plank Galleon</th><td>—</td><td>King K. Rool</td></tr></tbody>
-    </table></div>
-    <div class="guide-intro"><p>Para achar salas bônus, desconfie de bananas formando setas, de barris em lugares estranhos e de paredes no fim de corredores. Rolar com DK ou jogar um barril numa parede suspeita costuma abrir a passagem. Cranky dá dicas sobre os segredos do mundo atual.</p></div>
-    ${guideVideo(dkcTrophyVideos[14])}
+    <div class="guide-intro">
+      <p><strong>Como o jogo conta os bônus.</strong> Entre na sala e use o mapa para conferir o “!” nas fases que têm bônus. Você pode sair sem ganhar o prêmio. A sala da caixa de Winky em Bouncy Bonanza e a passagem aberta da letra G em Manic Mincers ficam fora da contagem.</p>
+      <p><strong>Oil Drum Alley.</strong> No segundo bônus, alinhe três bananas individuais, evitando os cachos. Pegue o barril de madeira com Diddy e pule encostado à parede direita segurando-o à frente. Se o jogo devolver você à fase antes da entrada, volte e tente de novo.</p>
+      <p><strong>Revisitas e salvamento.</strong> Use Funky para voltar a mundos anteriores e Candy para guardar o progresso. Nas fases já concluídas, Start seguido de Select retorna ao mapa. Ter os dois Kongs ajuda nas revisitas, pois Diddy carrega barris à frente e Rambi quebra algumas paredes.</p>
+      <p><strong>Salto de rolamento.</strong> Comece o rolamento na plataforma e pule logo depois de sair da beirada. Isso dá alcance extra para atravessar vãos ou voltar depois de pegar itens abaixo.</p>
+    </div>
+    <div class="guide-intro sh4-endings">
+      <table>
+        <thead><tr><th scope="col">World</th><th scope="col">Stages</th><th scope="col">Bonus Rooms</th><th scope="col">Video</th></tr></thead>
+        <tbody>${dkcBonusWorlds.map(([world,levels],i)=>`<tr><th scope="row">${esc(world)}</th><td>${levels.length}</td><td>${levels.reduce((count,[,,rooms])=>count+rooms.length,0)}</td><td>${dkcVideoLink(dkcFullVideo,levels[0][1],'Watch',world)} · ${dkcVideoLink(dkcFullVideo,dkcBossVideos[i][1],'Boss',dkcBossVideos[i][0])}</td></tr>`).join('')}</tbody>
+      </table>
+    </div>
+    <div class="guide-intro">
+      <details class="guide-checklist">
+        <summary>Vídeos das 33 fases</summary>
+        ${dkcBonusWorlds.map(([world,levels])=>`<section><h4>${esc(world)}</h4>
+          <ul>${levels.map(([level,start,rooms])=>`<li>${dkcVideoLink(dkcFullVideo,start,level)} · ${rooms.length===1?'1 bônus':rooms.length+' bônus'}</li>`).join('')}</ul>
+        </section>`).join('')}
+      </details>
+    </div>
+    <div class="guide-intro"><p><a href="https://gamefaqs.gamespot.com/snes/588282-donkey-kong-country/faqs/5450" target="_blank" rel="noopener">FAQ de salas bônus</a> · <a href="https://speeddemosarchive.com/DonkeyKongCountry.html" target="_blank" rel="noopener">Contagem dos 101%</a> · <a href="https://www.youtube.com/watch?v=${dkcFullVideo}" target="_blank" rel="noopener">Longplay SNES por ModernXP</a></p></div>
   </section>`;
 }
 
@@ -338,14 +385,14 @@ function renderDonkeyKongCountry(main) {
     </article>`;
   }).join('');
   main.innerHTML = `<div class="gamebar">
-    <div class="crumb"><a href="#guides" data-page="guide-catalog">Guides</a> ❯ ${game.name}${guide?' ❯ Trophy Guide':''}</div>
+    <div class="crumb">${guide?'<a href="#guide-catalog" data-page="guide-catalog">Guides</a>':'<a href="#games" data-page="games">Games</a>'} ❯ ${game.name}${guide?' ❯ Trophy Guide':''}</div>
     <div class="tabs"><button ${dkcTrophyRoute} class="${guide?'':'active'}">Trophies</button><button ${game.route} class="${guide?'active':''}">Trophy Guide</button></div>
   </div>
   <div class="gamegrid ${guide?'guide-layout sh4-guide-layout':''}">
     <div class="sh4-main">
       ${guide?dkcGuideContent(earned):gameGuideShortcut('dkc')}
       <section class="guidebox">
-        <h2 class="heading">${guide?'Trophy Guide':game.name+' · Trophies'}</h2>
+        <h2 class="heading">${guide?'Trophy Details':game.name+' · Trophies'}</h2>
         ${guide?'':`<div class="tools">
           <input id="dkc-search" type="search" aria-label="Search trophies" placeholder="Search trophies">
           <select id="dkc-filter" aria-label="Filter trophies">${[
