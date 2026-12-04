@@ -221,11 +221,13 @@ body.pfr-view .hero{background-image:linear-gradient(0deg,#1a0303,#b0201a 70%,#4
 .pfr-view .heading{margin:0}
 .pfr-trophy-art{background:#4a0505}
 .pfr-trophy-art img{object-fit:contain}
-.pfr-rarity-number{position:relative;display:inline-block;font-weight:700;font-variant-numeric:tabular-nums}
+.pfr-view .pfr-rarity{font-family:Roboto,Arial,sans-serif;font-size:20px;line-height:1.15}
+.pfr-view .pfr-rarity small{font-size:11px;line-height:1.25}
+.pfr-rarity-number{position:relative;display:inline-block;font-weight:500;font-variant-numeric:tabular-nums}
 .pfr-rarity-symbol{position:absolute;right:100%;top:50%;margin-right:4px;width:17px;height:15px;clip-path:polygon(50% 0,100% 100%,0 100%);background:repeating-linear-gradient(to bottom,currentColor 0 3px,#9ea4a7 3px 4px,transparent 4px 5px);opacity:0;transform:translateY(-50%)}
 .pfr-view .trophy:hover .pfr-rarity-number,.pfr-view .trophy:focus-within .pfr-rarity-number{transform:translateX(8px)}
 .pfr-view .trophy:hover .pfr-rarity-symbol,.pfr-view .trophy:focus-within .pfr-rarity-symbol{opacity:1}
-@media(max-width:560px){.pfr-rarity-symbol{width:12px;height:10px;margin-right:2px}.pfr-view .trophy:hover .pfr-rarity-number,.pfr-view .trophy:focus-within .pfr-rarity-number{transform:translateX(5px)}}
+@media(max-width:560px){.pfr-view .pfr-rarity{font-size:15px}.pfr-view .pfr-rarity small{font-size:10px}.pfr-rarity-symbol{width:12px;height:10px;margin-right:2px}.pfr-view .trophy:hover .pfr-rarity-number,.pfr-view .trophy:focus-within .pfr-rarity-number{transform:translateX(5px)}}
 .pfr-trophy-pack[hidden]{display:none}
 .pfr-trophy-pack+.pfr-trophy-pack{border-top:8px solid #f0edf3}
 .pfr-pack-header{display:grid;grid-template-columns:82px minmax(0,1fr) auto;gap:12px;align-items:center;padding:6px;background:#ebe7f1;border-bottom:1px solid #d8d1e0;color:#3d3648}
