@@ -93,13 +93,13 @@
 </script>
 
 <script src="js/firebase-config.js?v=3"></script>
-<script src="js/games/ocarina-of-time-guide.js?v=org1"></script>
+<script src="js/games/ocarina-of-time-guide.js?v=org2"></script>
 <script src="js/games/ocarina-of-time-remake.js?v=7f84b9c5e9"></script>
 <script src="js/games/a-link-to-the-past.js?v=org1"></script>
 <script src="js/games/silent-hill-4.js?v=org1"></script>
 <script src="js/games/donkey-kong-country.js?v=69a8630cc8"></script>
 <script src="js/games/ghost-rider.js?v=ab10c2f0c5"></script>
-<script src="js/games/dragon-ball-z-sagas.js?v=b37cc380ce"></script>
+<script src="js/games/dragon-ball-z-sagas.js?v=sagas23"></script>
 <script src="js/games/silent-hill.js?v=org1"></script>
 <script src="js/games/pokemon-firered.js?v=org1"></script>
 <script src="js/games/dragon-ball-z-buus-fury.js?v=f079fae18f"></script>
@@ -139,13 +139,15 @@ for (const [g, badge, cover] of modules) {
   games[g.id] = { name: g.name, cover: g.coverPath || cover,
     trophy: i => g.trophies[i] && { tier: g.trophies[i][0], title: g.trophies[i][1], art: badge(i) } };
 }
-// Mirror of trophyDateKey() in js/games/ocarina-of-time-guide.js: "<game>:<index>", with versioned ids for three games.
+// Mirror of trophyDateKey() in js/games/ocarina-of-time-guide.js.
 const PREFIX = { 'oot-45': 'oot', 'sh4-40': 'sh4', 'alttp-38': 'alttp' };
 function describe(key) {
   const m = /^(.+):(\d+)$/.exec(key);
   if (!m) return null;
-  const id = PREFIX[m[1]] || m[1], g = games[id], t = g && g.trophy(Number(m[2]));
-  return t ? { ...t, game: g.name, cover: g.cover, index: Number(m[2]) } : null;
+  const id = PREFIX[m[1]] || m[1];
+  const index = id === 'dbz' ? dbzTrophyIndex(Number(m[2])) : Number(m[2]);
+  const g = games[id], t = g && g.trophy(index);
+  return t ? { ...t, game: g.name, cover: g.cover, index } : null;
 }
 
 // ---------- chime ----------

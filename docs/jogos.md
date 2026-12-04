@@ -49,9 +49,9 @@ Define a ordem da campanha, os troféus bilíngues, o roadmap e os checklists. A
 
 Roadmap em quatro etapas para Ghost Rider de PlayStation 2 (Climax, 2K Games, 2007), com estratégia individual para chefes, compras na primeira campanha e rota para Extreme e os personagens desbloqueáveis. As 30 fases têm links para o minuto correspondente no longplay de [Riptide Longplays](https://www.youtube.com/watch?v=5KQhDJmTvSk). As instruções usam o [manual do PS2](https://www.videogamemanual.com/PS2/Ghost%20Rider%20%28USA%29.pdf) e o [guia de Violet_Shadow](https://gamefaqs.gamespot.com/ps2/929131-ghost-rider/faqs/47403). A lista preserva os 30 IDs de troféus em `retroprofiles-gr-v1` e mantém os checklists em `retroprofiles-gr-guide-v1`.
 
-### Dragon Ball Z: Sagas (28 troféus)
+### Dragon Ball Z: Sagas (23 troféus)
 
-Roadmap em três etapas para o jogo de PlayStation 2 (Avalanche Software, Atari, 2005). Os troféus cobrem as 19 fases da história, da chegada de Raditz até o Cell Perfeito, a Sala do Pêndulo, os personagens secretos (Broly, Bardock, Kuririn, Tenshinhan e Yamcha), o cooperativo, as Esferas do Dragão, as cápsulas e as melhorias. A lista de fases segue os títulos da série de vídeos do canal PlayGamesLK, que também fornece os vídeos de cada fase. As condições de desbloqueio seguem guias e prévias da época e estão indicadas como tal no guia. Progresso em `retroprofiles-dbz-v1`, checklists em `retroprofiles-dbz-guide-v1`.
+Roadmap em quatro etapas para o jogo de PlayStation 2 (Avalanche Software, Atari, 2005). O guia cobre as 19 fases com objetivos e vídeos, além de checklists para as Esferas do Dragão e os personagens do Pendulum. O cooperativo é local. Full Power inclui as melhorias de combate e as capacidades máximas de vida e ki. Progresso em `retroprofiles-dbz-v1`, checklists em `retroprofiles-dbz-guide-v1`. A revisão conserva os IDs de progresso e datas dos troféus que continuam na lista.
 
 ### Pokémon FireRed (36 troféus)
 
@@ -81,7 +81,7 @@ Lista própria para o GBA com os principais marcos da campanha, as sete Esferas 
 
 **Ghost Rider.** Os 30 ícones WebP em `assets/gr-trophy-art` usam a arte da capa, recortes da edição de PS2 e composições próprias para os troféus da loja. As imagens do jogo vêm dos vídeos de [Riptide Longplays](https://www.youtube.com/watch?v=5KQhDJmTvSk), [LongplayArchive](https://www.youtube.com/watch?v=pPYxVtqKMgc), [AcidGlow](https://www.youtube.com/watch?v=HR-iLcKBKpE), [Aubue](https://www.youtube.com/watch?v=mKQatTzRhHI) e [Mirauder’s Gaming](https://www.youtube.com/watch?v=Ju0UYpp4Zsg). A capa `assets/covers/ghost-rider-cover.webp` foi fornecida pelo usuário.
 
-**Dragon Ball Z: Sagas.** Os 28 ícones WebP em `assets/dbz-trophy-art/v2` são ilustrações originais para o RetroProfiles, inspiradas nos personagens, fases e objetivos do jogo. A capa `assets/covers/dragon-ball-z-sagas-cover.webp` foi fornecida pelo usuário e recortada no formato quadrado.
+**Dragon Ball Z: Sagas.** Os ícones WebP em `assets/dbz-trophy-art/v2` são ilustrações originais para o RetroProfiles, inspiradas nos personagens, fases e objetivos do jogo. A capa `assets/covers/dragon-ball-z-sagas-cover.webp` foi fornecida pelo usuário e recortada no formato quadrado.
 
 **Pokémon FireRed.** Os ícones da pasta `assets/pfr-trophy-art` são arte original simples, feita para o RetroProfiles. A capa `assets/covers/pokemon-firered-cover.webp` foi fornecida pelo usuário e recortada sem as bordas.
 

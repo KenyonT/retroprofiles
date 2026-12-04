@@ -138,7 +138,8 @@ const ootProfileKey = 'retroprofiles-oot-v2';
 const ootLegacyKey = 'retroprofiles-v1';
 
 function trophyDateKey(game, index) {
-  return `${game==='oot'?'oot-45':game==='sh4'?'sh4-40':game==='alttp'?'alttp-38':game}:${index}`;
+  const id = game === 'dbz' ? dbzTrophyIds[index] : index;
+  return `${game==='oot'?'oot-45':game==='sh4'?'sh4-40':game==='alttp'?'alttp-38':game}:${id}`;
 }
 
 function loadOotProfile() {

@@ -78,15 +78,15 @@ code{background:#0004;padding:1px 5px;border-radius:3px}
   </div>
 </main>
 
-<script src="js/games/dragon-ball-z-sagas.js?v=db2"></script>
+<script src="js/games/dragon-ball-z-sagas.js?v=sagas23"></script>
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
 <script>
-// Same keys as trophyDateKey() in js/games/ocarina-of-time-guide.js (DBZ uses "dbz:<index>").
-if (typeof trophyDateKey !== 'function') window.trophyDateKey = (game, index) => `${game}:${index}`;
+// Unlock dates are keyed by the saved trophy ID, matching trophyDateKey() in the main site.
+const dbzDateKey = id => `dbz:${id}`;
 
 // ---------- game rules ----------
 // Results screen (after every level): green panel, level name on top, character name below,
-// then stats such as "Health Capsules 5/5". Index n of dbzTrophyData = level n of dbzLevels.
+// then stats such as "Health Capsules 5/5". When a stage has a trophy, its ID matches the stage number.
 const DBZ = {
   game: dbzSagas,
   levels: dbzLevels.map(l => l[1]),
@@ -99,20 +99,17 @@ const DBZ = {
   extraKey: 'rp-detector-dbz-v1', // which Old Friends were seen (synced with the account)
 };
 
-function earned() {
-  try { const a = JSON.parse(localStorage.getItem(DBZ.game.storageKey) || '[]'); return new Set(Array.isArray(a) ? a : []); } catch { return new Set(); }
-}
-function award(index, why) {
-  const set = earned();
-  if (set.has(index)) return false;
-  set.add(index);
-  const total = DBZ.game.trophies.length;
+function award(id, why) {
+  const index = dbzTrophyIndex(id);
+  const set = dbzSavedTrophies();
+  if (index < 1 || set.has(id)) return false;
+  set.add(id);
   localStorage.setItem(DBZ.game.storageKey, JSON.stringify([...set].filter(i => i > 0).sort((a, b) => a - b)));
   let dates = {};
   try { dates = JSON.parse(localStorage.getItem('rp-unlock-times-v1') || '{}') || {}; } catch {}
   const now = Date.now();
-  dates[trophyDateKey(DBZ.game.id, index)] = now;
-  if ([...set].filter(i => i > 0).length === total - 1) dates[trophyDateKey(DBZ.game.id, 0)] = now + 1;
+  dates[dbzDateKey(id)] = now;
+  if (dbzProgress().has(0)) dates[dbzDateKey(0)] ??= now + 1;
   localStorage.setItem('rp-unlock-times-v1', JSON.stringify(dates));
   log(`🏆 ${DBZ.game.trophies[index][1]} — ${why}`, 'win');
   drawList();
@@ -125,7 +122,7 @@ function award(index, why) {
 //   Goku                                (one player)   or   Goku   …   Piccolo   (two players)
 //   Enemies Defeated 19 · Health Capsules 10/10 · Z Coins 4/4 · Senzu Beans 2/2 ·
 //   Objects Destroyed 16 · Melee Ratio 86% · Ki Attack Ratio 14% · Continue
-// Health Capsules are health pick-ups, not the upgrade capsules of Capsule Corp., which stays manual.
+// Capsule Corp. and Full Power are marked manually.
 function applyResults(text) {
   const lines = text.split('\n').map(s => s.trim()).filter(Boolean);
   // The level list in Select Saga also shows level names, so the stats block is required.
@@ -144,7 +141,7 @@ function applyResults(text) {
     }
   }
   const n = DBZ.levels.indexOf(level) + 1;
-  const storyDone = earned().has(19);
+  const storyDone = dbzSavedTrophies().has(19);
   award(n, `level “${level}” completed`);
   if (storyDone || flow.mode === 'pendulum') award(DBZ.pendulum, flow.mode === 'pendulum' ? 'level completed in the Pendulum Room' : 'level replayed after the story');
   if (players.length >= 2) award(DBZ.coop, `level completed in two-player co-op (${players.join(' + ')})`);
@@ -376,9 +373,13 @@ function log(text, cls) {
   document.getElementById('log').prepend(li);
 }
 function drawList() {
-  const set = earned(), t = DBZ.game.trophies;
+  const saved = dbzSavedTrophies();
   const auto = [...DBZ.levels.map((_, i) => i + 1), DBZ.pendulum, DBZ.broly, DBZ.bardock, DBZ.friends, DBZ.coop, DBZ.dragonBalls];
-  document.getElementById('auto').innerHTML = auto.map(i => `<li class="${set.has(i) ? 'done' : ''}"><span>${set.has(i) ? '✓ ' : ''}${t[i][1]}</span><span>${i <= 19 ? 'Level ' + i : ''}</span></li>`).join('');
+  document.getElementById('auto').innerHTML = auto.filter(id => dbzTrophyIndex(id) > 0).map(id => {
+    const title = DBZ.game.trophies[dbzTrophyIndex(id)][1];
+    const done = saved.has(id);
+    return `<li class="${done ? 'done' : ''}"><span>${done ? '✓ ' : ''}${title}</span><span>${id <= 19 ? 'Level ' + id : ''}</span></li>`;
+  }).join('');
 }
 document.getElementById('start').onclick = start;
 document.getElementById('find').onclick = () => listCams(true);

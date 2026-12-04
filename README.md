@@ -86,13 +86,13 @@ Por enquanto só funciona com Dragon Ball Z: Sagas. Todos os menus e a tela de r
 
 A tela de resultados do fim de cada fase mostra o nome da fase, o personagem (ou os dois, no cooperativo) e as estatísticas:
 
-- nome da fase → troféu daquela fase (as 19 fases da história);
+- nome da fase → troféu daquela fase, quando a fase tiver um troféu próprio;
 - dois personagens no resultado → Melhor em Dupla;
 - personagem → Broly, Bardock e Velhos Amigos (Kuririn, Tenshinhan e Yamcha, guardados em `rp-detector-dbz-v1`);
 - fase 2 ou 4 concluída → Desejo Realizado (as sete Esferas do Dragão são obrigatórias nessas fases);
 - **Pendulum** selecionado no menu principal, ou resultado depois de a história estar completa → Sala do Pêndulo.
 
-A tela de resultados só conta se tiver o bloco de estatísticas (Enemies Defeated, Melee Ratio…), porque a seleção de saga também mostra nomes de fases. O modo escolhido no menu fica em `detector-flow`, só neste navegador. Corporação Cápsula continua manual: as Health Capsules e Ki Capsules do resultado são itens de vida e de ki, não cápsulas de melhoria.
+A tela de resultados só conta se tiver o bloco de estatísticas (Enemies Defeated, Melee Ratio…), porque a seleção de saga também mostra nomes de fases. O modo escolhido no menu fica em `detector-flow`, só neste navegador. Corporação Cápsula e Poder Total são marcados manualmente.
 
 As regras foram calibradas com quadros reais de longplays de GameCube (4:3 com faixas pretas) e de PS2 (esticado em 16:9), incluindo o cooperativo. Os outros troféus continuam manuais. O botão **Test with a screenshot…** testa a leitura com um print, sem câmera. Um jogo novo precisa das próprias regras: qual tela indica a conquista e como o texto vira troféu (veja o objeto `DBZ` no `detector.html`).
 
