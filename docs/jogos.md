@@ -47,7 +47,7 @@ Lista própria para o SNES em quatro etapas. A rota cobre os sete chefes, as 67 
 
 ### Silent Hill (29 troféus)
 
-Roadmap em cinco etapas (uma por final) para o jogo original de PlayStation (Team Silent, Konami, 1999). Os troféus cobrem a história e os chefes (Split Head, Twinfeeler, Floatstinger, Cybil e Incubator/Incubus), os cinco finais (Bad, Bad+, Good, Good+ e UFO), as missões perdíveis de Cybil e do Kaufmann, as armas comuns, as armas secretas (Katana, motosserra, Rock Drill e Hyper Blaster), o Next Fear e a dificuldade Hard. As condições de desbloqueio das armas secretas seguem guias da época e estão indicadas como tal no guia. Progresso em `retroprofiles-sh1-v1`, checklists em `retroprofiles-sh1-guide-v1`.
+Guia do Silent Hill original de PlayStation (1999). A rota começa no Good+ em Normal, segue os quatro finais restantes e termina com uma revisita breve para o Hyper Blaster. Inclui checklists de Cybil, Kaufmann, armas e Channeling Stone, além de referências do [Silent Hill Memories](https://www.silenthillmemories.net/sh1/walkthrough_en.htm). A revisão preserva os 29 IDs de troféus, as datas e as chaves de progresso.
 
 ### Silent Hill 4: The Room (40 troféus)
 
@@ -87,7 +87,7 @@ Lista própria para o GBA com os principais marcos da campanha, as sete Esferas 
 
 **Donkey Kong Country.** Os 25 ícones WebP de `assets/dkc-trophy-art` são ilustrações originais inspiradas nos chefes, mundos, animais e desafios da versão de SNES. A capa `assets/covers/donkey-kong-country-cover.webp` foi fornecida pelo usuário.
 
-**Silent Hill.** Os ícones da pasta `assets/sh1-trophy-art` são arte original simples, feita para o RetroProfiles. A capa `assets/covers/silent-hill-cover.webp` foi fornecida pelo usuário.
+**Silent Hill.** Os ícones de troféus usam o atlas original `assets/sh1-trophy-art/atlas-v2.webp`, criado para o RetroProfiles. A capa `assets/covers/silent-hill-cover.webp` foi fornecida pelo usuário.
 
 **Silent Hill 4: The Room.** As miniaturas dos 40 troféus usam imagens do jogo. Os itens, memorandos e capturas dos modos extras vêm de [Silent Hill Memories](https://www.silenthillmemories.net/sh4/items_en.htm), com referências nas páginas de [armas](https://www.silenthillmemories.net/sh4/weapons_en.htm), [suprimentos](https://www.silenthillmemories.net/sh4/supplies_en.htm), [memorandos](https://www.silenthillmemories.net/sh4/memos_en.htm) e [desbloqueáveis](https://www.silenthillmemories.net/sh4/unlockables_secrets_en.htm). A miniatura de Ten Stars vem da [rota de 10,2 estrelas de RuminInLove](https://www.youtube.com/watch?v=hQXupiLYLVI). As capturas da campanha seguem o [detonado](https://www.silenthillmemories.net/sh4/walkthrough_01_room_302_en.htm). Silent Hill 4: The Room é da Konami.
 
