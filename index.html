@@ -66,6 +66,8 @@ body.sh4-view .hero{background-image:linear-gradient(0deg,#120f16,#392322 70%,#2
 .sh4-sidebar [hidden],.sh4-guide-layout [hidden]{display:none!important}
 .sh4-sidebar-art{display:grid;place-items:center;background:#241f26}
 .sh4-sidebar-art img{display:block;width:100%;height:auto;aspect-ratio:auto 267/400}
+.guide-cover-link:focus-visible{outline:3px solid #ffd36a;outline-offset:-4px}
+.guide-cover-link:hover{filter:brightness(1.08)}
 .sh4-game-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px;text-align:right}
 .sh4-progress .progress{margin:0}
 .sh4-guide-contents summary{cursor:pointer;justify-content:space-between}
@@ -660,6 +662,23 @@ function renderGamePage(main){
     $('filter').onchange=e=>{filter=e.target.value;trophyList()};
   }
 }
+function linkGuideCover(main){
+  const cover = main.querySelector('.guide-layout .sh4-sidebar-art, .guide-layout .game-side-cover, .guide-layout .sideart');
+  const trophiesTab = main.querySelector('.gamebar .tabs > [data-page]:first-child');
+  if (!cover || !trophiesTab) return;
+
+  const link = document.createElement('a');
+  const route = trophiesTab.dataset.page;
+  const title = cover.querySelector('img')?.alt.replace(/^Cover of /,'') || 'The Legend of Zelda: Ocarina of Time';
+  link.className = cover.className + ' guide-cover-link';
+  link.href = '#' + encodeURIComponent(route);
+  link.dataset.page = route;
+  const label = localStorage.getItem('rp-trophy-language') === 'pt' ? 'Ver troféus de ' : 'View trophies for ';
+  link.setAttribute('aria-label',label + title);
+  link.append(...cover.childNodes);
+  cover.replaceWith(link);
+}
+
 function render(){
   sync();
   renderProfileCard();
@@ -716,12 +735,14 @@ function render(){
   else if(page==='forums'||page==='leaderboard') main.innerHTML=panel(page==='forums'?'Forums':'Leaderboard','<div class="empty">Em desenvolvimento. Esta versão funciona localmente e não possui comunidade ou ranking global.</div>');
   else if(page.startsWith('tag=')) renderTagPage(main);
   else renderGamePage(main);
+  if(page==='guides'||page.endsWith('-guide')) linkGuideCover(main);
   if(gameView) mountGameSeriesSidebar(main);
 }
 document.addEventListener('click',e=>{
   const a=e.target.closest('[data-page],[data-i],[data-sh4-i],[data-ootr-i],[data-alttp-i],[data-dkc-i],[data-gr-i],[data-dbz-i],[data-sh1-i],[data-pfr-i],[data-dbf-i],[data-dbb-i],[data-pla-i],[data-mmx-i],[data-pred-i]');
   if(!a) return;
   if(a.dataset.page){
+    if(a.classList.contains('guide-cover-link') && (e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)) return;
     e.preventDefault();
     page=a.dataset.page;
     render();
