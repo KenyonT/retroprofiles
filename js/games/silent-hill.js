@@ -60,23 +60,25 @@ const sh1TrophyData = [
     'Entre no Annie’s Bar antes de atravessar a ponte da Sandford Street. Salve Kaufmann e recolha a chave e o recibo perto das mesas de sinuca. O recibo abre o Indian Runner com 0473, onde você pode descobrir o código do motel. A missão acaba na garagem, na cena em que Kaufmann toma o frasco da moto.'],
   ['s','Fully Armed','Armado até os Dentes','Obtain every standard weapon in one playthrough.','Obtenha todas as armas comuns numa partida.','weapons',['COLLECTABLE','MISSABLE'],
     'Use o checklist das sete armas. A Faca fica no café, o Cano no beco de Finney, a Espingarda no banheiro da escola do Outro Mundo, o Martelo no gerador do hospital, o Machado atrás do Antique Shop e o Rifle no poço do shopping. Cybil entrega a Pistola no café.'],
-  ['s','Way of the Sword','Caminho da Espada','Obtain the Katana.','Obtenha a Katana.','katana',['UNLOCKABLE'],
+  ['s','Way of the Sword','Caminho da Espada','Obtain the Katana.','Obtenha a Katana.','katana',[],
     'Depois de ter pelo menos um final Good (ou Good+) e um final Bad (ou Bad+), a Katana aparece num Next Fear, numa sala lateral da casa da Levin Street.'],
-  ['s','Rev It Up','Acelerando','Obtain the Chainsaw.','Obtenha a motosserra.','chainsaw',['UNLOCKABLE'],
+  ['s','Rev It Up','Acelerando','Obtain the Chainsaw.','Obtenha a motosserra.','chainsaw',[],
     'Num Next Fear, pegue o Gasoline Tank na garagem do posto de gasolina. Use-o na loja Cut-Rite Chain Saws, na Bloch Street, para ligar a motosserra.'],
-  ['s','Drill Sergeant','Sargento Furadeira','Obtain the Rock Drill.','Obtenha a Rock Drill.','rock-drill',['UNLOCKABLE'],
+  ['s','Drill Sergeant','Sargento Furadeira','Obtain the Rock Drill.','Obtenha a Rock Drill.','rock-drill',[],
     'A Rock Drill fica na torre de controle da ponte, na Bloch Street, e também precisa do Gasoline Tank. Como o tanque só serve para uma das duas armas por partida, normalmente ela fica para um Next Fear seguinte.'],
-  ['g','Out of This World','Fora deste Mundo','Obtain the Hyper Blaster.','Obtenha o Hyper Blaster.','hyper-blaster',['UNLOCKABLE'],
+  ['g','Out of This World','Fora deste Mundo','Obtain the Hyper Blaster.','Obtenha o Hyper Blaster.','hyper-blaster',[],
     'Após o final UFO, salve o resultado e carregue o Next Fear desse arquivo. Abra o inventário no começo da partida para encontrar o Hyper Blaster. Você pode parar aí.'],
-  ['b','Next Fear','Próximo Medo','Start a Next Fear game.','Comece uma partida Next Fear.','next-fear',['UNLOCKABLE'],
+  ['b','Next Fear','Próximo Medo','Start a Next Fear game.','Comece uma partida Next Fear.','next-fear',[],
     'Ao terminar o jogo, salve o arquivo de conclusão. Carregue esse arquivo para começar o Next Fear, que mantém os extras e libera itens novos.'],
   ['s','Hardened','Calejado','Finish the game on Hard difficulty.','Termine o jogo na dificuldade Hard.','hard',['DIFFICULTY SPECIFIC'],
     'Comece em Normal para que o Next Fear seguinte passe para Hard. Termine qualquer um dos quatro finais da história nessa dificuldade. A rota usa o final Bad porque permite pular as duas missões opcionais.'],
-  ['b','Fill ’er Up','Completa, por Favor','Pick up the Gasoline Tank.','Pegue o Gasoline Tank.','gas',['UNLOCKABLE'],
+  ['b','Fill ’er Up','Completa, por Favor','Pick up the Gasoline Tank.','Pegue o Gasoline Tank.','gas',[],
     'Depois de sair da escola em um Next Fear, procure o tanque no balcão da garagem do posto na Bloch Street. Na primeira revisita, use-o em uma das duas ferramentas. A que você já desbloqueou pode ser recolhida sem gastar o tanque na próxima campanha.'],
 ];
 
 const sh1TrophyRecords = sh1TrophyData.map(([tier,title,portuguese,english,description,art,tags,walkthrough])=>({tier,title,portuguese,english,description,art,tags,walkthrough}));
+
+const sh1NextFearTrophies = new Set([22,23,24,25,26,28]);
 
 const sh1TrophyOrder = [
   0,1,2,3,4,16,17,5,6,7,19,20,9,18,8,21,10,
@@ -153,7 +155,7 @@ function sh1ListEntry() {
   return `<div class="entry">${game.cover()}<div class="entrytext"><a ${sh1TrophyRoute}>${game.name}</a><br><span class="platform">${game.platform}</span></div>${guideTrophySummary(game.trophies)}</div>`;
 }
 
-const sh1TrophyGroups = ['STORY','BOSS','ENDINGS','MISSABLE','SIDE QUEST','COLLECTABLE','UNLOCKABLE','DIFFICULTY SPECIFIC','SECRET']
+const sh1TrophyGroups = ['STORY','BOSS','ENDINGS','MISSABLE','SIDE QUEST','COLLECTABLE','DIFFICULTY SPECIFIC','SECRET']
   .map(label => [label,sh1TrophyOrder.filter(i => sh1TrophyRecords[i].tags.includes(label))]);
 
 const sh1Roadmap = [
@@ -356,7 +358,7 @@ function renderSilentHill1(main) {
       <button class="tierbutton" data-sh1-i="${i}" ${i===0?'disabled':''} aria-label="${i===0?'Automatic platinum':(complete?'Unmark ':'Mark ')+name}">
         ${cup(tier)}<small>${complete?'Earned':i===0?'Auto':'Mark'}</small>
       </button>`;
-    if (!guide) return `<div id="sh1-trophy-${i}" class="trophy ${complete?'earned':''}" data-trophy-tier="${tier}" data-trophy-types="${sh1TrophyRecords[i].tags.map(tag=>tag.toLowerCase()).join(',')}">${header}</div>`;
+    if (!guide) return `<div id="sh1-trophy-${i}" class="trophy ${complete?'earned':''}" data-trophy-tier="${tier}" data-trophy-types="${[...sh1TrophyRecords[i].tags.map(tag=>tag.toLowerCase()),...(sh1NextFearTrophies.has(i)?['next-fear']:[])].join(',')}">${header}</div>`;
     return `<article id="sh1-trophy-${i}" class="guide-detail sh4-guide-entry" tabindex="-1" data-sh1-earned="${complete}">
       <div class="trophy sh4-guide-trophy ${complete?'earned':''}">${header}</div>
       <p class="sh4-trophy-walkthrough" lang="pt-BR">${walkthrough}</p>
@@ -376,7 +378,7 @@ function renderSilentHill1(main) {
         ${guide?'':`<div class="tools">
           <input id="sh1-search" type="search" aria-label="Search trophies" placeholder="Search trophies">
           <select id="sh1-filter" aria-label="Filter trophies">${[
-            ['all','All trophies'],['story','Story'],['boss','Bosses'],['missable','Missable'],['endings','Endings'],['unlockable','Next Fear'],['earned','Earned'],['locked','Unearned'],['p','Platinum'],['g','Gold'],['s','Silver'],['b','Bronze'],
+            ['all','All trophies'],['story','Story'],['boss','Bosses'],['missable','Missable'],['endings','Endings'],['next-fear','Next Fear'],['earned','Earned'],['locked','Unearned'],['p','Platinum'],['g','Gold'],['s','Silver'],['b','Bronze'],
           ].map(([value,label])=>`<option value="${value}">${label}</option>`).join('')}</select>
         </div>`}
         <div id="${guide?'sh1-guide-list':'sh1-list'}">${rows}</div>

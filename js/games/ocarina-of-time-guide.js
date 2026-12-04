@@ -24,13 +24,13 @@ const ootTrophyData = [
     'Resgate a Giant’s Wallet na House of Skulltula com 30 tokens. Para a aljava, ganhe a galeria de tiro de Kakariko como adulto e o arco a cavalo de Gerudo. Para a bolsa, ganhe o prêmio do Bombchu Bowling e acerte o Goron que rola em Goron City com uma bomba no túnel correto, como criança. A ordem dos dois upgrades de cada capacidade é livre.'],
   ['s','Frozen Arrow','Flecha Congelante','Obtain the Ice Arrows from Gerudo Training Ground.','Conclua o Gerudo Training Ground e obtenha as Ice Arrows.','ice-arrow.png','SIDE QUEST',
     'Obtenha o Gerudo Membership Card. Pague a entrada do Gerudo Training Ground e leve itens das dungeons, incluindo Silver Gauntlets e Hover Boots. Resolva as salas para juntar Small Keys. No labirinto de grades, siga as portas da esquerda a partir da entrada para chegar ao baú das Ice Arrows.'],
-  ['s','Mounted Marksman','Cavaleiro Arqueiro','Score 1,500 points at Gerudo Horseback Archery.','Faça 1.500 pontos no arco e flecha a cavalo em Gerudo’s Fortress.','horseback-archery.png','MINIGAME',
+  ['s','Mounted Marksman','Cavaleiro Arqueiro','Score 1,500 points at Gerudo Horseback Archery.','Faça 1.500 pontos no arco e flecha a cavalo em Gerudo’s Fortress.','horseback-archery.png','',
     'Leve Epona e o Fairy Bow à pista de Gerudo. Faça 1.000 pontos primeiro para receber o Pedaço de Coração e liberar a meta seguinte. Na nova tentativa, acerte os vasos nas laterais e mire no centro dos alvos de maior pontuação para alcançar 1.500.'],
-  ['s','Bowling King','Rei do Boliche','Win the Bomb Bag and Piece of Heart at Bombchu Bowling.','Ganhe a Bomb Bag e o Pedaço de Coração do Bombchu Bowling.','bombchu.png','MINIGAME',
+  ['s','Bowling King','Rei do Boliche','Win the Bomb Bag and Piece of Heart at Bombchu Bowling.','Ganhe a Bomb Bag e o Pedaço de Coração do Bombchu Bowling.','bombchu.png','',
     'Como criança, volte ao Market depois de obter a Bomb Bag em Dodongo’s Cavern. O prêmio de cada rodada é anunciado antes de jogar. Vença uma rodada com o upgrade da bolsa e outra com o Pedaço de Coração. Observe os Cuccos antes de soltar cada Bombchu e ajuste o ponto de partida para os alvos que não estiverem no centro.'],
-  ['s','Golden Scale','Escama Dourada','Weigh in a fish of at least 13 pounds as an adult to earn the Golden Scale.','Pesque um peixe de pelo menos 13 libras como adulto e ganhe a Golden Scale.','golden-scale.png','MINIGAME',
+  ['s','Golden Scale','Escama Dourada','Weigh in a fish of at least 13 pounds as an adult to earn the Golden Scale.','Pesque um peixe de pelo menos 13 libras como adulto e ganhe a Golden Scale.','golden-scale.png','',
     'Pague a entrada do Fishing Pond como adulto. Procure os peixes grandes perto do tronco no centro, arremesse à frente do peixe e recolha devagar até morder. Apresente ao atendente um peixe de pelo menos 13 libras. Use a isca normal para a tentativa do prêmio.'],
-  ['s','Legend of the Lake','A Lenda do Lago','Catch the Hylian Loach at the Fishing Pond.','Pesque o Hylian Loach no Fishing Pond.','hylian-loach.jpg','MINIGAME',
+  ['s','Legend of the Lake','A Lenda do Lago','Catch the Hylian Loach at the Fishing Pond.','Pesque o Hylian Loach no Fishing Pond.','hylian-loach.jpg','',
     'Faça como adulto depois de ganhar a Golden Scale. Procure a Sinking Lure nas áreas rasas, perto das pedras e dos troncos. Se o peixe raro não aparecer, saia e entre no lago até avistá-lo no fundo. Lance a isca à frente dele e espere subir ou parar antes de recolher. O troféu é pela captura, independentemente do prêmio.'],
   ['s','Escape from the Ranch','Liberdade no Rancho','Beat Ingo and escape Lon Lon Ranch with Epona.','Vença Ingo e fuja do Lon Lon Ranch com a Epona.','epona.png','SIDE QUEST',
     'Aprenda Epona’s Song com Malon quando criança. Como adulto, alugue um cavalo, toque a música para chamar Epona e fale com Ingo montado. Vença as duas corridas, deixando cenouras para manter o ritmo. Quando Ingo fechar o portão, acelere e salte uma das cercas do rancho.'],
@@ -70,15 +70,15 @@ const ootTrophyData = [
     'Como adulto, puxe a lápide de Dampé no cemitério de Kakariko. Siga o fantasma, evitando as chamas que ele larga pelo chão, e abra o baú no final. A primeira corrida dá o Hookshot; volte para tentar o tempo de Corredor Veloz.'],
   ['b','Light against Darkness','Luz Contra as Trevas','Receive the Light Arrows from Zelda.','Receba as Light Arrows.','light-arrow.png','STORY',
     'Com os seis medalhões, volte ao Temple of Time como adulto. Encontre Sheik e assista à revelação de Zelda. Ela entrega as Light Arrows antes do caminho para Ganon’s Castle.'],
-  ['b','Quick Runner','Corredor Veloz','Finish Dampé’s repeat race in under one minute.','Vença a corrida de Dampé em menos de 1 minuto.','dampe.png','MINIGAME',
+  ['b','Quick Runner','Corredor Veloz','Finish Dampé’s repeat race in under one minute.','Vença a corrida de Dampé em menos de 1 minuto.','dampe.png','',
     'Depois de pegar o Hookshot, entre novamente na tumba. Corra junto das curvas internas, memorize as portas por onde Dampé passa e use o Hookshot nos alvos úteis sem parar à toa. Termine abaixo de 1:00 e recolha o Pedaço de Coração.'],
-  ['b','Eagle Eye','Olho de Águia','Hit every target in the Market Shooting Gallery as a child.','Acerte todos os alvos na galeria de tiro de Hyrule Market, ainda criança.','fairy-slingshot.png','MINIGAME',
+  ['b','Eagle Eye','Olho de Águia','Hit every target in the Market Shooting Gallery as a child.','Acerte todos os alvos na galeria de tiro de Hyrule Market, ainda criança.','fairy-slingshot.png','',
     'Entre na galeria do Market durante o dia como criança. Use a Fairy Slingshot e acerte as dez rupees, memorizando os padrões. A recompensa é um upgrade da bolsa de sementes; a galeria adulta para a aljava fica em Kakariko.'],
-  ['b','Lucky Streak','Sorte Grande','Win the Treasure Chest Game.','Vença o Treasure Chest Game.','treasure-key.png','MINIGAME',
+  ['b','Lucky Streak','Sorte Grande','Win the Treasure Chest Game.','Vença o Treasure Chest Game.','treasure-key.png','',
     'Entre à noite em Castle Town como criança. Se quiser evitar adivinhação, volte depois do Bottom of the Well com a Lens of Truth. Em cada sala, olhe os dois baús, abra o que contém a chave e continue até o Pedaço de Coração final.'],
-  ['b','Young Angler','Pesca Mirim','Weigh in a fish of at least 10 pounds as a child.','Pesque um peixe de pelo menos 10 libras como criança.','fishing-rod.png','MINIGAME',
+  ['b','Young Angler','Pesca Mirim','Weigh in a fish of at least 10 pounds as a child.','Pesque um peixe de pelo menos 10 libras como criança.','fishing-rod.png','',
     'No Fishing Pond, procure um dos peixes grandes perto do tronco do lago. Lance a isca à frente, recolha com calma e leve ao atendente um peixe de pelo menos 10 libras para receber o Pedaço de Coração.'],
-  ['b','Diver','Mergulhador','Win the Zora’s Domain diving game to earn the Silver Scale.','Vença o desafio de mergulho de Zora’s Domain e ganhe a Silver Scale.','silver-scale.png','MINIGAME',
+  ['b','Diver','Mergulhador','Win the Zora’s Domain diving game to earn the Silver Scale.','Vença o desafio de mergulho de Zora’s Domain e ganhe a Silver Scale.','silver-scale.png','',
     'Como criança, fale com o Zora no alto da cachoeira. Salte quando ele iniciar o jogo e recolha as rupees no fundo dentro do tempo. Volte a falar com ele para receber a Silver Scale, que permite alcançar a passagem submersa para Lake Hylia.'],
   ['b','Frog Chorus','Coral das Rãs','Earn both Pieces of Heart from the frogs in Zora’s River.','Toque para as rãs de Zora’s River até ganhar os dois Pedaços de Coração.','frog-chorus.jpg','SIDE QUEST',
     'Como criança, toque Song of Storms para ganhar o primeiro fragmento. Toque também as outras cinco músicas comuns para fazer todas as rãs crescerem. Depois complete a sequência do jogo de pegar borboletas para o segundo fragmento.'],
@@ -109,7 +109,7 @@ const ootRoadmap = [
 ];
 
 const ootGuideTags = [
-  ['STORY','STORY'],['COLLECTABLE','COLLECTABLE'],['SIDE QUEST','SIDE QUEST'],['MINIGAME','MINIGAME'],
+  ['STORY','STORY'],['COLLECTABLE','COLLECTABLE'],['SIDE QUEST','SIDE QUEST'],
 ].map(([label,tag])=>[label,ootTrophyData.flatMap((t,i)=>t.tag===tag?[i]:[])]);
 
 const ootGuideChecklists = {

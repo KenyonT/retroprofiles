@@ -14,7 +14,7 @@ const ootrTrophyData = [
     'Com as três pedras, vá ao portão do castelo e mergulhe no fosso para recuperar a Ocarina of Time. Toque a Song of Time no templo, abra a porta e retire a espada para passar à era adulta.'],
   ['b','A Grave Race','Corrida no Cemitério','Obtain the Hookshot from Dampé.','Obtenha o Hookshot de Dampé.','hookshot-race.webp',['UNMISSABLE'],
     'Vá adulto ao cemitério de Kakariko e abra a tumba de Dampé. Siga-o sem tocar nas chamas para ganhar o Hookshot. Volte na mesma visita para melhorar seu tempo e pegar o Pedaço de Coração.'],
-  ['b','A Horse of Your Own','Epona, Enfim','Win Epona from Ingo and escape the ranch.','Ganhe Epona de Ingo e escape do rancho.','epona.webp',['SIDE QUEST','MINIGAME'],
+  ['b','A Horse of Your Own','Epona, Enfim','Win Epona from Ingo and escape the ranch.','Ganhe Epona de Ingo e escape do rancho.','epona.webp',['SIDE QUEST'],
     'Aprenda Epona’s Song com Malon na infância. Adulto, alugue um cavalo, chame Epona e fique montado ao falar com Ingo. Vença as duas corridas usando as cenouras nas retas. Pule a cerca quando ele fechar o portão.'],
   ['b','The Forest Awakens','A Floresta Desperta','Defeat Phantom Ganon and awaken the Forest Sage.','Derrote Phantom Ganon e desperte a Sábia da Floresta.','phantom-ganon.webp',['STORY'],
     'Use o Hookshot para entrar no templo e recupere o Fairy Bow. Mire no quadro de onde o cavaleiro realmente sai. Na segunda fase, devolva o disparo com a espada e corra para atacar quando ele cair. Depois, volte ao templo para liberar a troca de idade.'],
@@ -52,9 +52,9 @@ const ootrTrophyData = [
     'Ganhe as duas melhorias da Bomb Bag, as duas da aljava e resgate a Giant’s Wallet na House of Skulltula com 30 tokens. O troféu conta o limite de cada bolsa, então não é preciso encher o inventário.'],
   ['s','Ice of the Desert','Gelo do Deserto','Obtain the Ice Arrows in the Gerudo Proving Grounds.','Encontre as Ice Arrows no Gerudo Proving Grounds.','ice-arrow.webp',['SIDE QUEST'],
     'Depois do Spirit Temple, pague a entrada com o passe Gerudo. Leve Longshot, lentes, martelo, Iron Boots e Silver Gauntlets. Reúna as chaves nas salas laterais e reserve sete para o caminho da esquerda no labirinto central.'],
-  ['s','Mounted Marksman','Arqueiro Montado','Earn both prizes in Gerudo Horseback Archery.','Ganhe os dois prêmios do arco e flecha a cavalo das Gerudo.','horseback-archery.webp',['MINIGAME','SIDE QUEST'],
+  ['s','Mounted Marksman','Arqueiro Montado','Earn both prizes in Gerudo Horseback Archery.','Ganhe os dois prêmios do arco e flecha a cavalo das Gerudo.','horseback-archery.webp',['SIDE QUEST'],
     'Vá adulto com Epona e o passe Gerudo. Use os vasos para somar pontos seguidos e mire no centro dos alvos grandes no retorno. No Switch 2, mire nas marcas de 750 para o fragmento e 1.400 para a aljava, em tentativas separadas.'],
-  ['b','Deep Diver','Mergulhador das Profundezas','Earn the Golden Scale at the Fishing Pond.','Ganhe a Golden Scale no Fishing Pond.','golden-scale.webp',['MINIGAME'],
+  ['b','Deep Diver','Mergulhador das Profundezas','Earn the Golden Scale at the Fishing Pond.','Ganhe a Golden Scale no Fishing Pond.','golden-scale.webp',[],
     'Vá adulto ao lago de pesca e use a isca comum. Procure um peixe acima de 60 cm e leve-o para medir. Depois, mergulhe até o fundo do tanque do laboratório e fale com o cientista para pegar outro Pedaço de Coração.'],
   ['b','A Message Across Time','Uma Mensagem Através do Tempo','Solve both Fairy’s Thoughts Heart Piece puzzles.','Resolva os dois enigmas de Fairy’s Thoughts que rendem Pedaços de Coração.','threads-of-time.webp',['NEW IN REMAKE','SIDE QUEST'],
     'Leia as pistas adulto: uma fica perto da árvore da gruta junto ao castelo, a outra na reentrância de pedra no caminho de Gerudo Valley. Volte criança. Abra o baú da reentrância e use a senha na gruta para comprar o outro fragmento por 100 rúpias.'],
@@ -64,7 +64,7 @@ const ootrTrophyData = [
     'Escolha uma estátua de chefe liberada no perímetro. Gohma é uma boa primeira revanche: atire no olho vermelho com o Slingshot e ataque quando ela cair. Confirme o tempo registrado no resultado.'],
   ['g','The Three Owls','As Três Corujas','Clear all three owl trials in the Hall of Fallen Foes.','Conclua as três provas das corujas no Museu dos Mil Monstros.','boss-rush.webp',['NEW IN REMAKE','DIFFICULTY SPECIFIC'],
     'Faça a prova das três pedras após entrar no museu, a dos cinco sábios depois de vencer os templos de adulto e a do Herói do Tempo depois do final. As provas têm condições iniciais próprias. Abra os baús de rúpias e compre cura nos intervalos. Confira as três corujas na casa de Link.'],
-  ['s','Legend of the Pond','Lenda do Lago','Catch a Hylian Loach at the Fishing Pond.','Pesque um Hylian Loach no Fishing Pond.','hylian-loach.webp',['MINIGAME','RNG'],
+  ['s','Legend of the Pond','Lenda do Lago','Catch a Hylian Loach at the Fishing Pond.','Pesque um Hylian Loach no Fishing Pond.','hylian-loach.webp',['RNG'],
     'Depois de ganhar um prêmio na pescaria, procure a Sinking Lure nas margens. Use-a para alcançar o peixe comprido que fica perto do fundo. A isca de profundidade é para o Loach. Use a isca normal para os prêmios de tamanho.'],
 ].map(([tier,title,portugueseTitle,englishDescription,description,art,tags,tip])=>({
   tier,title,portugueseTitle,englishDescription,description,art,tags,tip,
@@ -264,7 +264,7 @@ const ootrHeartPieces = [
   'Death Mountain Crater · Compre o fragmento do Business Scrub por 100 rúpias.',
 ];
 
-const ootrTrophyGroups = ['STORY','UNMISSABLE','NEW IN REMAKE','COLLECTABLE','SIDE QUEST','MINIGAME','TIME LIMITED','DIFFICULTY SPECIFIC','RNG']
+const ootrTrophyGroups = ['STORY','UNMISSABLE','NEW IN REMAKE','COLLECTABLE','SIDE QUEST','TIME LIMITED','DIFFICULTY SPECIFIC','RNG']
   .map(label => [label,ootrTrophyOrder.filter(i => ootrTrophyData[i].tags.includes(label))]);
 
 const ootrRoadmap = [

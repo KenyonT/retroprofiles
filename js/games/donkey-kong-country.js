@@ -92,7 +92,7 @@ const dkcTrophyData = [
     'Abra as caixas de Rambi em Jungle Hijinxs, de Enguarde em Coral Capers e de Winky em Winky’s Walkway. A caixa de Expresso fica em um bônus de Temple Tempest.'],
   ['b','Light Bearer','Luz no Escuro','Finish Torchlight Trouble with Squawks lighting the way.','Termine Torchlight Trouble com Squawks iluminando o caminho.','token-squawks',['SIDE QUEST'],
     'Em Gorilla Glacier, abra a caixa de Squawks no começo de Torchlight Trouble. O papagaio segue os Kongs segurando uma lanterna. Mantenha-se perto da luz e chegue ao fim da fase com ele.'],
-  ['s','Full Menagerie','Zoológico Completo','Enter the animal bonus stages of Rambi, Expresso, Enguarde and Winky.','Entre nas fases bônus de animal de Rambi, Expresso, Enguarde e Winky.','tokens-all',['MINIGAME'],
+  ['s','Full Menagerie','Zoológico Completo','Enter the animal bonus stages of Rambi, Expresso, Enguarde and Winky.','Entre nas fases bônus de animal de Rambi, Expresso, Enguarde e Winky.','tokens-all',[],
     'Ao pegar a terceira ficha do mesmo animal, você é levado ao minigame correspondente. Registre as quatro visitas no checklist. Procure as fichas nos percursos alternativos e nos prêmios dos bônus.'],
   ['b','Barrel Blaster','Canhão de Barril','Clear Barrel Cannon Canyon.','Conclua Barrel Cannon Canyon.','barrel-cannon',['STORY'],
     'A última fase de Kongo Jungle exige pulos de barril em barril. Os barris com estrela disparam sozinhos; nos demais, aperte o botão quando o barril apontar para o próximo.'],
@@ -167,7 +167,7 @@ function dkcListEntry() {
   return `<div class="entry">${game.cover()}<div class="entrytext"><a ${dkcTrophyRoute}>${game.name}</a><br><span class="platform">${game.platform}</span></div>${guideTrophySummary(game.trophies)}</div>`;
 }
 
-const dkcTrophyGroups = ['STORY','COLLECTABLE','SIDE QUEST','MINIGAME','DIFFICULTY SPECIFIC']
+const dkcTrophyGroups = ['STORY','COLLECTABLE','SIDE QUEST','DIFFICULTY SPECIFIC']
   .map(label => [label,dkcTrophyOrder.filter(i => dkcTrophyRecords[i].tags.includes(label))]);
 
 const dkcRoadmap = [

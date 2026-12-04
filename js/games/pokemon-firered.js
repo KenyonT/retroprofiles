@@ -70,7 +70,7 @@ const pfrTrophyData = [
     'Na caverna aberta pelos Rockets no Mt. Ember, pegue o Ruby e entregue-o a Celio para receber o Rainbow Pass. Ajude Lorelei em Icefall Cave e vá à Dotted Hole, em Six Island. Use Cut na porta e caia nos buracos na ordem cima, esquerda, direita, baixo. Recupere o Sapphire de Gideon no Rocket Warehouse e volte a Celio para abrir Cerulean Cave e habilitar as trocas com Hoenn.'],
   ['s','Rematch','Revanche','Defeat the Elite Four again after the Network Machine is online.','Derrote a Elite Four de novo com a máquina de rede ativada.','elite-rematch',['SIDE QUEST'],
     'Depois do quest das pedras, a Elite Four volta com times mais fortes. Treine o time até perto do nível 70 a 75 e use o Vs. Seeker para treinar em revanches pelo mapa.'],
-  ['b','Tower Climber','Escalador da Torre','Clear any Trainer Tower challenge on Seven Island.','Complete qualquer desafio da Trainer Tower em Seven Island.','tower',['SIDE QUEST','MINIGAME'],
+  ['b','Tower Climber','Escalador da Torre','Clear any Trainer Tower challenge on Seven Island.','Complete qualquer desafio da Trainer Tower em Seven Island.','tower',['SIDE QUEST'],
     'A Trainer Tower fica em Seven Island. Escolha um modo (simples, duplas, knockout ou mista) e suba os andares vencendo cada treinador até o topo.'],
   ['b','Safari Hunter','Caçador do Safari','Catch a Pokémon in the Safari Zone.','Capture um Pokémon na Safari Zone.','safari',['COLLECTABLE'],
     'Entre na Safari Zone em Fuchsia e jogue Safari Balls até capturar qualquer Pokémon. Comece com espécies comuns, como Nidoran ou Doduo. Na mesma visita, procure a Secret House e os Gold Teeth na Area 3 para adiantar Surf e Strength.'],
@@ -309,7 +309,7 @@ function renderPfrAdvisor(earned = pfrProgress()) {
 }
 
 
-const pfrTrophyGroups = ['STORY','UNMISSABLE','MISSABLE','COLLECTABLE','SIDE QUEST','MINIGAME','GRIND','RNG','BUGGY']
+const pfrTrophyGroups = ['STORY','UNMISSABLE','MISSABLE','COLLECTABLE','SIDE QUEST','GRIND','RNG','BUGGY']
   .map(label => [label,pfrTrophyOrder.filter(i => pfrTrophyRecords[i].tags.includes(label))]);
 
 const pfrChecklists = {

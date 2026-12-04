@@ -348,7 +348,7 @@ const alttpTrophyData = [
 "Win the Piece of Heart at the Treasure Chest Game.",
 "Ganhe o Pedaço de Coração no Treasure Chest Game.",
 "heart-container",
-"MINIGAME",
+"",
 "No lado oeste da Village of Outcasts, pague a rodada e abra os baús permitidos. O prêmio é aleatório; continue jogando até sair o Pedaço de Coração. Leve rupees de sobra."
 ],
 [
@@ -358,7 +358,7 @@ const alttpTrophyData = [
 "Find the Piece of Heart at the Digging Game.",
 "Encontre o Pedaço de Coração no Digging Game.",
 "heart-container",
-"MINIGAME",
+"",
 "Ao sul da Village of Outcasts, pague 80 rupees para usar a pá do jogo de escavação dentro do tempo. Cave de forma espalhada pelo terreno; o fragmento aparece aleatoriamente e pode exigir várias tentativas."
 ],
 [
@@ -368,7 +368,7 @@ const alttpTrophyData = [
 "Finish the Kakariko race in under 15 seconds.",
 "Vença a corrida de Kakariko em menos de 15 segundos.",
 "heart-container",
-"MINIGAME",
+"",
 "Entre na casa ao sul de Kakariko, exploda a parede interna e fale com o homem para iniciar a corrida. Siga o percurso pelo labirinto até o fragmento em menos de 15 segundos; correr com Pegasus Boots facilita."
 ],
 [
@@ -378,7 +378,7 @@ const alttpTrophyData = [
 "Hit every target in one round of the Village of Outcasts shooting gallery.",
 "Acerte todos os alvos de uma rodada na galeria de tiro da Village of Outcasts.",
 "silver-arrows",
-"MINIGAME",
+"",
 "Pague a rodada na galeria de tiro da Village of Outcasts e mire nos alvos em movimento com o Bow. O prêmio em rupees cresce a cada acerto seguido; acerte todos os alvos de uma rodada para marcar o troféu."
 ]
 ].map(([tier,title,portugueseTitle,englishDescription,description,art,tag,tip])=>({
@@ -486,7 +486,7 @@ function alttpListEntry() {
   return `<div class="entry">${alttp.cover()}<div class="entrytext"><a ${alttpTrophyRoute}>${alttp.name}</a><br><span class="platform">${alttp.platform}</span></div>${guideTrophySummary(alttp.trophies)}</div>`;
 }
 
-const alttpTrophyGroups = ['STORY','COLLECTABLE','SIDE QUEST','MINIGAME']
+const alttpTrophyGroups = ['STORY','COLLECTABLE','SIDE QUEST']
   .map(label => [label,alttpTrophyOrder.filter(i => alttpTrophyData[i].tag === label)]);
 
 const alttpRoadmap = [
