@@ -2,6 +2,10 @@
 
 Notas dos guias e créditos das artes de cada jogo. Ao adicionar um jogo, inclua aqui uma seção com o que o guia cobre, as chaves de progresso no `localStorage` e a origem das imagens.
 
+## Séries do catálogo
+
+O bloco **Game Series** usa os jogos já registrados no catálogo. Zelda, Pokémon e Dragon Ball são reconhecidos pelo nome. Títulos com o mesmo prefixo antes de `:` também formam uma série. Para nomes que fogem desses padrões, informe `series: 'Nome da série'` no objeto do jogo. O cartão aparece quando há dois jogos da série e atualiza as capas e a contagem a partir do catálogo.
+
 ## Tags compartilhadas dos guias
 
 | Cor | Tags |
