@@ -43,7 +43,7 @@ Roadmap em cinco etapas (uma por final) para o jogo original de PlayStation (Tea
 
 ### Silent Hill 4: The Room (40 troféus)
 
-Define a ordem da campanha, os troféus bilíngues, o roadmap e os checklists. A migração preserva os troféus equivalentes e as datas de registro no perfil local.
+Guia para o PS2 com os quatro finais, duas campanhas de 10 estrelas e uma revisita parcial em All Weapons Mode. Inclui vídeos por capítulo e checklists dos 52 memorandos, das cinco espadas, das assombrações e das 16 leituras de Walter. A revisão mantém os IDs de troféus, as datas e as chaves dos checklists.
 
 ### Ghost Rider (30 troféus)
 
