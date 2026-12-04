@@ -78,6 +78,7 @@ const ootrTrophyOrder = [
 const ootRemake = {
   id: 'ootr',
   name: 'The Legend of Zelda: Ocarina of Time (Remake)',
+  seriesStage: 'The Legend of Zelda: Ocarina of Time',
   title: 'The Legend of Zelda: Ocarina of Time (Remake) Trophy Guide',
   platform: 'NS2',
   platformName: 'Nintendo Switch 2',

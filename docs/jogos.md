@@ -6,6 +6,8 @@ Notas dos guias e créditos das artes de cada jogo. Ao adicionar um jogo, inclua
 
 O bloco **Game Series** usa os jogos já registrados no catálogo. Zelda, Pokémon e Dragon Ball são reconhecidos pelo nome. Títulos com o mesmo prefixo antes de `:` também formam uma série. Para nomes que fogem desses padrões, informe `series: 'Nome da série'` no objeto do jogo. O cartão aparece quando há dois jogos da série e atualiza as capas e a contagem a partir do catálogo.
 
+Cada estágio agrupa as versões de um mesmo jogo com título igual. Para um remake, port ou edição com título diferente, informe `seriesStage` com o título do jogo original. As versões mantêm linhas e progresso próprios. O recolhimento automático considera o estágio concluído quando todas as versões nele chegam a 100%.
+
 ## Tags compartilhadas dos guias
 
 | Cor | Tags |

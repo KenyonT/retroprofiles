@@ -91,6 +91,7 @@ const pfrTrophyIndex = id => pfrTrophyIds.indexOf(id);
 const pokemonFireRed = {
   id: 'pfr',
   name: 'Pokémon FireRed',
+  seriesStage: 'Pokémon Red',
   title: 'Pokémon FireRed Trophy Guide',
   platform: 'GBA',
   platformName: 'Game Boy Advance',

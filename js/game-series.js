@@ -81,6 +81,29 @@ function mountGameSeriesSidebar(main) {
   if (series && side) side.insertAdjacentHTML('beforeend',gameSeriesBlock([series],'rp-series-sidebar'));
 }
 
+function seriesStages(series) {
+  const stages = new Map();
+  for (const game of series.games) {
+    const name = game.seriesStage || game.name;
+    const id = seriesSlug(name);
+    if (!stages.has(id)) stages.set(id,{id,name,games:[]});
+    stages.get(id).games.push(game);
+  }
+  return [...stages.values()];
+}
+
+function seriesGameRow(game,progress) {
+  const points = game.trophies.reduce((sum,[tier]) => sum+tierPoints[tier],0);
+  return `<div class="rp-stage-game">
+    ${seriesThumbnail(game)}
+    <div class="rp-series-name"><a href="#${esc(game.trophyPage)}" data-page="${esc(game.trophyPage)}">${esc(game.name)}</a>
+      <small>${game.year ? `${game.year} · ` : ''}${guideMetricBadges(game,'mini')}</small></div>
+    <span class="platform">${esc(game.platform)}</span>
+    <div class="rp-series-counts">${medals(false,game.trophies)}<small>${game.trophies.length} Trophies · ${points.toLocaleString('en-US')} Points</small></div>
+    <div class="rp-series-progress">${cup('p',true)}<small>${progress.pct}%</small></div>
+  </div>`;
+}
+
 const seriesOptions = new Map();
 
 function renderGameSeries(main,series) {
@@ -89,28 +112,26 @@ function renderGameSeries(main,series) {
     options = {auto:false,collapsed:new Set()};
     seriesOptions.set(series.id,options);
   }
-  const complete = series.games.filter(game => seriesGameProgress(game).pct === 100);
-  const collapseCompleted = () => complete.forEach(game => options.collapsed.add(game.id));
+  const stages = seriesStages(series).map(stage => {
+    const progress = stage.games.map(seriesGameProgress);
+    return {...stage,progress,complete:progress.every(game=>game.pct===100)};
+  });
+  const collapseCompleted = () => stages.filter(stage=>stage.complete).forEach(stage=>options.collapsed.add(stage.id));
   if (options.auto && main.querySelector('[data-series-layout]')?.dataset.seriesLayout !== series.id) {
     collapseCompleted();
   }
-  const allCollapsed = series.games.every(game => options.collapsed.has(game.id));
-  const rows = series.games.map((game,i) => {
-    const progress = seriesGameProgress(game);
-    const expanded = !options.collapsed.has(game.id);
-    const contentId = `series-game-${game.id}`;
-    const points = game.trophies.reduce((sum,[tier]) => sum+tierPoints[tier],0);
-    return `<div class="rp-series-stage ${progress.pct===100?'complete':''}">
-      <button type="button" class="rp-stage-label" data-series-game="${esc(game.id)}" aria-controls="${contentId}" aria-expanded="${expanded}">STAGE <b>${i+1}</b></button>
-      <div class="rp-stage-game" id="${contentId}" ${expanded?'':'hidden'}>
-        ${seriesThumbnail(game)}
-        <div class="rp-series-name"><a href="#${esc(game.trophyPage)}" data-page="${esc(game.trophyPage)}">${esc(game.name)}</a>
-          <small>${game.year ? `${game.year} · ` : ''}${guideMetricBadges(game,'mini')}</small></div>
-        <span class="platform">${esc(game.platform)}</span>
-        <div class="rp-series-counts">${medals(false,game.trophies)}<small>${game.trophies.length} Trophies · ${points.toLocaleString('en-US')} Points</small></div>
-        <div class="rp-series-progress">${cup('p',true)}<small>${progress.pct}%</small></div>
+  const allCollapsed = stages.every(stage => options.collapsed.has(stage.id));
+  const rows = stages.map((stage,i) => {
+    const expanded = !options.collapsed.has(stage.id);
+    const contentId = `series-stage-${stage.id}`;
+    const action = expanded?'Collapse':'Expand';
+    return `<div class="rp-series-stage ${stage.complete?'complete':''}">
+      <button type="button" class="rp-stage-label" data-series-stage="${stage.id}" aria-controls="${contentId}" aria-expanded="${expanded}">STAGE <b>${i+1}</b></button>
+      <div class="rp-stage-games" id="${contentId}" ${expanded?'':'hidden'}>
+        ${stage.games.map((game,index)=>seriesGameRow(game,stage.progress[index])).join('')}
       </div>
-      <button type="button" class="rp-stage-status" data-series-game="${esc(game.id)}" aria-label="${expanded?'Collapse':'Expand'} ${esc(game.name)}" aria-controls="${contentId}" aria-expanded="${expanded}">${progress.pct===100?'✓':'−'}</button>
+      ${expanded?'':`<span class="rp-stage-collapsed-name">${esc(stage.name)}</span>`}
+      <button type="button" class="rp-stage-status" data-series-stage="${stage.id}" aria-label="${action} ${esc(stage.name)}" aria-controls="${contentId}" aria-expanded="${expanded}">${expanded?'−':'+'}</button>
     </div>`;
   }).join('');
   main.innerHTML = `<h1 class="rp-series-title"><a href="#games" data-page="games">GAME SERIES</a> ❯ ${esc(series.name)}</h1>
@@ -123,11 +144,11 @@ function renderGameSeries(main,series) {
       </aside>
     </div>`;
   const refresh = () => renderGameSeries(main,series);
-  main.querySelectorAll('[data-series-game]').forEach(button => {
+  main.querySelectorAll('[data-series-stage]').forEach(button => {
     button.onclick = () => {
-      const id = button.dataset.seriesGame;
+      const id = button.dataset.seriesStage;
       if (!options.collapsed.delete(id)) options.collapsed.add(id);
-      const selector = `.${button.className}[data-series-game="${id}"]`;
+      const selector = `.${button.className}[data-series-stage="${id}"]`;
       refresh();
       main.querySelector(selector)?.focus();
     };
@@ -140,7 +161,7 @@ function renderGameSeries(main,series) {
   };
   main.querySelectorAll('.rp-series-collapse').forEach(button => {
     button.onclick = () => {
-      options.collapsed = new Set(allCollapsed ? [] : series.games.map(game=>game.id));
+      options.collapsed = new Set(allCollapsed ? [] : stages.map(stage=>stage.id));
       refresh();
       main.querySelector('.rp-series-collapse')?.focus();
     };
