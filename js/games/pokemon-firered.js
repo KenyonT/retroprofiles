@@ -17,79 +17,76 @@ const pfrGymTip = (n, extra = '') => {
 
 const pfrTrophyData = [
   ['p','Pokémon Master','Mestre Pokémon','Earn every other trophy.','Obtenha todos os outros troféus.','pokeball-gold',[],
-    'Marque os outros troféus conforme cumprir cada objetivo. A platina é liberada automaticamente pelo RetroProfiles.'],
-  ['b','A New Journey','Uma Nova Jornada','Choose your first Pokémon in Professor Oak’s lab.','Escolha seu primeiro Pokémon no laboratório do Professor Oak.','starter',['STORY'],
-    'Em Pallet Town, escolha Bulbasaur, Charmander ou Squirtle. Bulbasaur e Squirtle facilitam os dois primeiros ginásios; Charmander é o mais difícil no começo.'],
-  ['b','Boulder Badge','Insígnia da Rocha','Defeat Brock.','Derrote Brock.','badge-1',['STORY'],pfrGymTip(0,'Ataques de Água e Planta são super efetivos. Com Charmander, capture um Mankey ou um Nidoran antes.')],
+    'Marque os outros 35 troféus conforme cumprir cada objetivo. A platina é liberada automaticamente pelo RetroProfiles.'],
+  ['b','A New Journey','Uma Nova Jornada','Choose your first Pokémon in Professor Oak’s lab.','Escolha seu primeiro Pokémon no laboratório do Professor Oak.','starter',['UNMISSABLE'],
+    'No laboratório de Oak, escolha Bulbasaur, Charmander ou Squirtle. Bulbasaur facilita Brock e Misty. A escolha também define o lendário errante do pós-jogo: Entei com Bulbasaur, Suicune com Charmander ou Raikou com Squirtle.'],
+  ['b','Boulder Badge','Insígnia da Rocha','Defeat Brock.','Derrote Brock.','badge-1',['STORY'],pfrGymTip(0,'Ataques de Água e Planta são super efetivos. Com Charmander, use Metal Claw após o nível 13 ou capture Mankey na Rota 22 para usar Low Kick.')],
   ['b','Cascade Badge','Insígnia da Cascata','Defeat Misty.','Derrote Misty.','badge-2',['STORY'],pfrGymTip(1,'O Starmie dela é forte: leve Pokémon Elétricos ou de Planta.')],
-  ['b','Thunder Badge','Insígnia do Trovão','Defeat Lt. Surge.','Derrote Lt. Surge.','badge-3',['STORY'],pfrGymTip(2,'Para chegar a ele, resolva o enigma das latas de lixo com interruptores. Pokémon do tipo Terra são imunes aos golpes Elétricos.')],
-  ['b','Rainbow Badge','Insígnia do Arco-Íris','Defeat Erika.','Derrote Erika.','badge-4',['STORY'],pfrGymTip(3)],
+  ['b','Thunder Badge','Insígnia do Trovão','Defeat Lt. Surge.','Derrote Lt. Surge.','badge-3',['STORY'],pfrGymTip(2,'Use Cut na árvore da entrada. Ao achar o primeiro interruptor, procure o segundo numa lata vizinha. Se errar, os dois reiniciam. Diglett é fácil de obter na caverna a leste e ignora os golpes Elétricos.')],
+  ['b','Rainbow Badge','Insígnia do Arco-Íris','Defeat Erika.','Derrote Erika.','badge-4',['STORY'],pfrGymTip(3,'Use Cut para chegar à entrada. Fogo, Voador e Psíquico ajudam contra as plantas da equipe, que também têm o tipo Veneno.')],
   ['b','Soul Badge','Insígnia da Alma','Defeat Koga.','Derrote Koga.','badge-5',['STORY'],pfrGymTip(4,'O ginásio tem paredes invisíveis. Pokémon Psíquicos e de Terra se dão bem aqui.')],
-  ['b','Marsh Badge','Insígnia do Pântano','Defeat Sabrina.','Derrote Sabrina.','badge-6',['STORY'],pfrGymTip(5,'O ginásio é um labirinto de teletransportes. Ataques de Inseto e Fantasma ajudam contra os Psíquicos.')],
+  ['b','Marsh Badge','Insígnia do Pântano','Defeat Sabrina.','Derrote Sabrina.','badge-6',['STORY'],pfrGymTip(5,'Leve Tea, que você recebe no térreo da Celadon Mansion, para o guarda de Saffron. Libere Silph Co. para acessar o ginásio. Snorlax com Shadow Ball pode explorar a Defesa mais baixa de Alakazam na terceira geração.')],
   ['b','Volcano Badge','Insígnia do Vulcão','Defeat Blaine.','Derrote Blaine.','badge-7',['STORY'],pfrGymTip(6,'Para abrir o ginásio, pegue a Secret Key na Pokémon Mansion. As perguntas do quiz abrem portas e evitam lutas.')],
   ['s','Earth Badge','Insígnia da Terra','Defeat Giovanni in the Viridian Gym.','Derrote Giovanni no ginásio de Viridian.','badge-8',['STORY'],pfrGymTip(7,'Ataques de Água e Planta são a melhor escolha.')],
   ['g','Hall of Fame','Hall da Fama','Defeat the Elite Four and the Champion.','Derrote a Elite Four e o Campeão.','hall-of-fame',['STORY'],
     'Depois das oito insígnias, atravesse a Victory Road e enfrente Lorelei (Gelo), Bruno (Lutador), Agatha (Fantasma) e Lance (Dragão) em sequência, sem voltar ao Centro Pokémon. O Campeão é o seu rival. Leve muitas Full Restores e um time por volta do nível 55 a 60.'],
-  ['b','Fossil Hunter','Caçador de Fósseis','Take a fossil from Mt. Moon.','Pegue um fóssil em Mt. Moon.','fossil',['STORY'],
+  ['b','Fossil Hunter','Caçador de Fósseis','Take a fossil from Mt. Moon.','Pegue um fóssil em Mt. Moon.','fossil',['UNMISSABLE'],
     'No fim de Mt. Moon, vença o Super Nerd e escolha o Dome Fossil (Kabuto) ou o Helix Fossil (Omanyte). O outro fica com ele.'],
-  ['b','All Aboard','Todos a Bordo','Get HM01 Cut on the S.S. Anne.','Pegue o HM01 Cut no S.S. Anne.','ship',['STORY'],
-    'Com o ingresso que Bill dá, entre no S.S. Anne em Vermilion. Vença o rival no navio e ajude o capitão enjoado para receber o Cut. O navio parte depois disso, então explore tudo antes de sair.'],
+  ['b','All Aboard','Todos a Bordo','Get HM01 Cut on the S.S. Anne.','Pegue o HM01 Cut no S.S. Anne.','ship',['UNMISSABLE'],
+    'Com o ingresso que Bill dá, entre no S.S. Anne em Vermilion. Vença o rival no navio e ajude o capitão enjoado para receber o Cut. Visite as cabines e recolha os itens antes de desembarcar após receber Cut.'],
   ['b','Game Over, Rocket','Fim de Jogo, Rocket','Defeat Giovanni in the Rocket Hideout.','Derrote Giovanni no esconderijo da Equipe Rocket.','rocket',['STORY'],
-    'O esconderijo fica debaixo do Game Corner de Celadon: o interruptor está atrás de um pôster. Os pisos giratórios exigem paciência. A Lift Key está com um Rocket nos andares de baixo. Vencer Giovanni dá o Silph Scope.'],
+    'O esconderijo fica debaixo do Game Corner de Celadon: o interruptor está atrás de um pôster. Desça até B4F pelos pisos giratórios e vença o Rocket para ele deixar cair a Lift Key. Use o elevador para voltar ao B4F do outro lado. Vença Giovanni para obter Silph Scope.'],
   ['b','Rest in Peace','Descanse em Paz','Rescue Mr. Fuji from the Pokémon Tower.','Resgate o Sr. Fuji da Pokémon Tower.','ghost',['STORY'],
-    'Com o Silph Scope, suba a Pokémon Tower em Lavender Town, acalme o espírito da Marowak e resgate o Sr. Fuji no topo. Ele dá a Poké Flute.'],
-  ['b','Wake Up!','Acorda!','Wake up a Snorlax with the Poké Flute.','Acorde um Snorlax com a Poké Flute.','snorlax',['STORY'],
+    'Leve o Silph Scope à torre de Lavender para identificar e derrotar o espírito de Marowak, que bloqueia a última escada. Enfrente os Rockets no topo e fale com Fuji. Na casa dele você ganha a Poké Flute.'],
+  ['b','Wake Up!','Acorda!','Wake up a Snorlax with the Poké Flute.','Acorde um Snorlax com a Poké Flute.','snorlax',['UNMISSABLE'],
     'Há dois Snorlax bloqueando o caminho, nas Rotas 12 e 16. Toque a Poké Flute perto deles. Salve antes: são únicos e vale a pena capturá-los.'],
   ['s','Silph Showdown','Duelo na Silph','Defeat Giovanni in Silph Co. and get the Master Ball.','Derrote Giovanni na Silph Co. e pegue a Master Ball.','master-ball',['STORY'],
-    'A Card Key fica no 5º andar. Os teletransportes ligam os andares. Depois de Giovanni, o presidente da Silph dá a Master Ball. Guarde-a para Mewtwo.'],
-  ['b','Gift of Lapras','Presente de Lapras','Receive Lapras in Silph Co.','Receba o Lapras na Silph Co.','lapras',['MISSABLE'],
+    'Pegue a Card Key no corredor do 5F. No 3F, abra a porta que leva ao teletransportador para o 7F. Vença o rival, fale com o funcionário para Lapras e use o painel seguinte rumo ao 11F. Depois de Giovanni, fale com o presidente para receber a Master Ball.'],
+  ['b','Gift of Lapras','Presente de Lapras','Receive Lapras in Silph Co.','Receba o Lapras na Silph Co.','lapras',['SIDE QUEST','COLLECTABLE'],
     'No 7º andar da Silph Co., um funcionário dá um Lapras depois que você vence o rival. É um ótimo Pokémon para surfar e contra a Elite Four.'],
-  ['b','Evolution Gift','Presente Evolutivo','Receive Eevee in Celadon Mansion.','Receba o Eevee na Celadon Mansion.','eevee',['COLLECTABLE'],
+  ['b','Evolution Gift','Presente Evolutivo','Receive Eevee in Celadon Mansion.','Receba o Eevee na Celadon Mansion.','eevee',['SIDE QUEST','COLLECTABLE'],
     'Entre pelos fundos da Celadon Mansion e suba as escadas até o último andar. A Poké Ball do Eevee fica num cômodo ali. As pedras de evolução estão à venda na Celadon Department Store.'],
-  ['b','Dojo Master','Mestre do Dojô','Get Hitmonlee or Hitmonchan from the Fighting Dojo.','Pegue Hitmonlee ou Hitmonchan no Dojô de Saffron.','dojo',['MISSABLE'],
+  ['b','Dojo Master','Mestre do Dojô','Get Hitmonlee or Hitmonchan from the Fighting Dojo.','Pegue Hitmonlee ou Hitmonchan no Dojô de Saffron.','dojo',['SIDE QUEST','COLLECTABLE'],
     'O Dojô fica ao lado do ginásio de Sabrina. Vença todos os lutadores e o Mestre Karatê para escolher Hitmonlee ou Hitmonchan. Só dá para levar um.'],
-  ['b','Back to Life','De Volta à Vida','Revive a fossil at the Cinnabar Lab.','Reviva um fóssil no laboratório de Cinnabar.','lab',['COLLECTABLE'],
+  ['b','Back to Life','De Volta à Vida','Revive a fossil at the Cinnabar Lab.','Reviva um fóssil no laboratório de Cinnabar.','lab',['SIDE QUEST','COLLECTABLE'],
     'Leve o fóssil de Mt. Moon ou o Old Amber (do museu de Pewter) ao laboratório de Cinnabar. Saia, ande um pouco e volte para buscar o Pokémon.'],
   ['s','Hidden Machines','Máquinas Ocultas','Obtain all seven HMs.','Obtenha os sete HMs.','hm',['COLLECTABLE'],
-    'Cut vem do capitão do S.S. Anne; Flash, do assistente do Oak na Rota 2 (com 10 espécies registradas); Fly, de uma casa na Rota 16; Surf e Strength, da Safari Zone; Rock Smash, do Ember Spa em One Island; Waterfall, de Lorelei na Icefall Cave de Four Island, no pós-jogo.'],
-  ['s','Frozen Wings','Asas Congeladas','Catch Articuno.','Capture Articuno.','articuno',['COLLECTABLE'],
+    'Use o checklist e o vídeo para pegar todos os HMs. Na Safari Zone, pegue Surf na Secret House e leve os Gold Teeth ao guarda em Fuchsia para receber Strength. Em Four Island, atravesse o quebra-cabeça de gelo para recolher Waterfall e depois use-o para chegar até Lorelei.'],
+  ['s','Frozen Wings','Asas Congeladas','Catch Articuno.','Capture Articuno.','articuno',['COLLECTABLE','MISSABLE'],
     'Articuno fica nas Seafoam Islands, entre Fuchsia e Cinnabar. Empurre as pedras com Strength para conter a correnteza. Ele está no nível 50: salve antes, reduza a vida e use Ultra Balls.'],
-  ['s','Thunder Wings','Asas do Trovão','Catch Zapdos.','Capture Zapdos.','zapdos',['COLLECTABLE'],
+  ['s','Thunder Wings','Asas do Trovão','Catch Zapdos.','Capture Zapdos.','zapdos',['COLLECTABLE','MISSABLE'],
     'Zapdos fica no fundo da Power Plant, que se alcança surfando a partir da Rota 10. Cuidado com os Electrode disfarçados de itens. Salve antes da luta.'],
-  ['s','Fire Wings','Asas de Fogo','Catch Moltres.','Capture Moltres.','moltres',['COLLECTABLE'],
-    'Moltres fica no topo do Mt. Ember em One Island, no pós-jogo. Precisa de Strength e Rock Smash para chegar lá. Salve antes da luta.'],
-  ['g','The Strongest Pokémon','O Pokémon Mais Forte','Catch Mewtwo.','Capture Mewtwo.','mewtwo',['COLLECTABLE'],
-    'A Cerulean Cave só abre depois que Celio recebe o Ruby e o Sapphire. Mewtwo está no fundo da caverna, no nível 70. Use a Master Ball ou leve muitas Ultra Balls e um Pokémon que adormeça ou paralise.'],
-  ['b','National Pokédex','Pokédex Nacional','Get the National Pokédex from Professor Oak.','Receba a Pokédex Nacional do Professor Oak.','pokedex',['STORY'],
-    'Depois do Hall da Fama e da primeira visita a One Island com Bill, registre pelo menos 60 espécies e fale com o Oak em Pallet Town. Isso libera o resto das Sevii Islands.'],
+  ['s','Fire Wings','Asas de Fogo','Catch Moltres.','Capture Moltres.','moltres',['COLLECTABLE','MISSABLE'],
+    'Você já pode subir o Mt. Ember na primeira viagem com Bill após vencer Blaine. Pegue Rock Smash no Ember Spa e leve Surf e Strength. Salve antes de enfrentar Moltres no nível 50 e leve Ultra Balls e golpes de sono ou paralisia.'],
+  ['g','The Strongest Pokémon','O Pokémon Mais Forte','Catch Mewtwo.','Capture Mewtwo.','mewtwo',['COLLECTABLE','MISSABLE'],
+    'A Cerulean Cave só abre depois que Celio recebe o Ruby e o Sapphire. Mewtwo está no fundo da caverna, no nível 70. Com a Master Ball reservada ao errante, leve Ultra Balls, cura e um Pokémon que adormeça Mewtwo e possa reduzir seu HP. Salve antes de iniciar o encontro.'],
+  ['b','National Pokédex','Pokédex Nacional','Get the National Pokédex from Professor Oak.','Receba a Pokédex Nacional do Professor Oak.','pokedex',['UNMISSABLE','COLLECTABLE'],
+    'Após visitar One Island e entrar no Hall da Fama, fale com Oak em Pallet Town com pelo menos 60 espécies registradas como capturadas. Resolva Lostelle na primeira viagem para voltar a Kanto com Bill. Leve a Pokédex Nacional a One Island e ajude Celio com o Ruby para receber o Rainbow Pass.'],
   ['b','Lost and Found','Achados e Perdidos','Rescue Lostelle in the Berry Forest.','Resgate a Lostelle na Berry Forest.','berry',['SIDE QUEST'],
-    'A filha do dono da casa em Two Island se perde na Berry Forest de Three Island. Siga pela floresta até encontrá-la e vença o Hypno que a ameaça.'],
+    'Depois de chegar com Bill a One Island, fale com o pai de Lostelle no Game Corner de Two Island. Em Three Island, derrote os motoqueiros e atravesse Bond Bridge até Berry Forest. Encontre Lostelle no extremo da floresta e enfrente o Hypno. Depois do resgate, volte a Bill e Celio.'],
   ['b','Warehouse Raid','Invasão ao Depósito','Clear the Rocket Warehouse on Five Island.','Derrote a Equipe Rocket no depósito de Five Island.','warehouse',['STORY'],
-    'Os Rockets restantes guardam o Sapphire roubado num depósito em Five Island. A senha da porta é revelada por Rockets espalhados por Five Island. Vença o cientista Gideon para recuperar a pedra.'],
+    'Os Rockets restantes guardam o Sapphire roubado num depósito em Five Island. Ouça a primeira senha dos Rockets no Mt. Ember. Gideon revela a segunda quando rouba o Sapphire na Dotted Hole. Entre no depósito em Five Isle Meadow, atravesse os pisos direcionais e vença Gideon para recuperar a pedra.'],
   ['s','Network Online','Rede Ativada','Give the Ruby and the Sapphire to Celio.','Entregue o Ruby e o Sapphire ao Celio.','gems',['STORY'],
-    'O Ruby fica no Mt. Ember (One Island) e o Sapphire, na Dotted Hole de Six Island, antes de ser roubado. Com as duas pedras, a máquina de rede de Celio passa a funcionar com Ruby, Sapphire e Emerald, e a Cerulean Cave abre.'],
-  ['s','Rematch','Revanche','Defeat the Elite Four again after the Network Machine is online.','Derrote a Elite Four de novo com a máquina de rede ativada.','elite-rematch',['DIFFICULTY SPECIFIC'],
+    'Na caverna aberta pelos Rockets no Mt. Ember, pegue o Ruby e entregue-o a Celio para receber o Rainbow Pass. Ajude Lorelei em Icefall Cave e vá à Dotted Hole, em Six Island. Use Cut na porta e caia nos buracos na ordem cima, esquerda, direita, baixo. Recupere o Sapphire de Gideon no Rocket Warehouse e volte a Celio para abrir Cerulean Cave e habilitar as trocas com Hoenn.'],
+  ['s','Rematch','Revanche','Defeat the Elite Four again after the Network Machine is online.','Derrote a Elite Four de novo com a máquina de rede ativada.','elite-rematch',['SIDE QUEST'],
     'Depois do quest das pedras, a Elite Four volta com times mais fortes. Treine o time até perto do nível 70 a 75 e use o Vs. Seeker para treinar em revanches pelo mapa.'],
-  ['b','Tower Climber','Escalador da Torre','Clear any Trainer Tower challenge on Seven Island.','Complete qualquer desafio da Trainer Tower em Seven Island.','tower',['MINIGAME'],
+  ['b','Tower Climber','Escalador da Torre','Clear any Trainer Tower challenge on Seven Island.','Complete qualquer desafio da Trainer Tower em Seven Island.','tower',['SIDE QUEST','MINIGAME'],
     'A Trainer Tower fica em Seven Island. Escolha um modo (simples, duplas, knockout ou mista) e suba os andares vencendo cada treinador até o topo.'],
   ['b','Safari Hunter','Caçador do Safari','Catch a Pokémon in the Safari Zone.','Capture um Pokémon na Safari Zone.','safari',['COLLECTABLE'],
-    'A Safari Zone fica em Fuchsia City. Use iscas e pedras para controlar a fuga e jogue Safari Balls. Chansey, Kangaskhan, Tauros e Scyther são os mais procurados.'],
+    'Entre na Safari Zone em Fuchsia e jogue Safari Balls até capturar qualquer Pokémon. Comece com espécies comuns, como Nidoran ou Doduo. Na mesma visita, procure a Secret House e os Gold Teeth na Area 3 para adiantar Surf e Strength.'],
   ['s','Kanto Diploma','Diploma de Kanto','Complete the Kanto Pokédex and get the Diploma.','Complete a Pokédex de Kanto e receba o Diploma.','diploma',['COLLECTABLE','GRIND'],
-    'Registre as 150 espécies de Kanto (Mew não conta) e fale com o game designer no último andar da Celadon Mansion. As exclusivas do LeafGreen, como Vulpix, Bellsprout e Slowpoke, só chegam por troca.'],
-  ['g','Pokémon Professor','Professor Pokémon','Own 200 species in the National Pokédex.','Registre 200 espécies capturadas na Pokédex Nacional.','pokedex-gold',['COLLECTABLE','GRIND'],
-    'Depois da Pokédex Nacional, as Sevii Islands têm várias espécies de Johto. Para chegar a 200, combine as capturas com trocas com LeafGreen, Ruby, Sapphire ou Emerald.'],
-  ['s','Level 100','Nível 100','Raise a Pokémon to level 100.','Leve um Pokémon ao nível 100.','level-100',['GRIND'],
-    'Use o Vs. Seeker para revanches com treinadores, enfrente a Elite Four repetidamente e use Rare Candies. A revanche da Elite Four dá muita experiência.'],
+    'Registre as 150 espécies de Kanto, de Bulbasaur a Mewtwo, e mostre a Pokédex ao diretor da Game Freak na Celadon Mansion. Você vai precisar de trocas para as exclusivas do LeafGreen, as linhas de iniciais que faltam, o fóssil que deixou para trás e as evoluções por troca. Use o checklist para planejar as famílias. Mew é opcional.'],
+  ['s','Ancient Alphabet','Alfabeto Ancestral','Solve the Tanoby Key puzzle and catch an Unown.','Resolva o quebra-cabeça de Tanoby Key e capture um Unown.','tanoby-unown',['SIDE QUEST','COLLECTABLE'],
+    'Na entrada da Sevault Canyon, em Seven Island, entre na caverna Tanoby Key e use Strength para pôr as sete pedras nas marcas do chão. Ao ouvir o som que confirma a solução, siga para o sul e use Surf até uma das câmaras das Tanoby Ruins. Encontre um Unown e capture qualquer forma.'],
+  ['g','Kanto Wanderer','Errante de Kanto','Catch the legendary Pokémon roaming Kanto.','Capture o lendário que vaga por Kanto.','roaming-legend',['COLLECTABLE','MISSABLE','BUGGY','RNG'],
+    'Depois de entregar o Ruby e o Sapphire a Celio, um lendário de nível 50 passa a vagar por Kanto. Bulbasaur libera Entei, Charmander libera Suicune e Squirtle libera Raikou. Na Rota 2, use Repel com um Pokémon de nível 49 ou 50 à frente e alterne entre Viridian e a rota. Ter visto o lendário permite consultar a área atual na Pokédex. Guarde a Master Ball para essa captura, especialmente contra Entei ou Raikou: se um deles usar Roar no GBA, pode sumir permanentemente.'],
 ];
 
 const pfrTrophyRecords = pfrTrophyData.map(([tier,title,portuguese,english,description,art,tags,walkthrough])=>({tier,title,portuguese,english,description,art,tags,walkthrough}));
 
-const pfrTrophyOrder = [
-  1,2,11,3,12,4,18,5,13,14,15,32,6,16,17,19,7,22,20,8,23,9,
-  10,
-  24,27,26,21,28,29,31,
-  25,30,33,34,35,0,
-];
+// Keep original IDs in saved progress and dates. IDs 34 and 35 belonged to retired trophies.
+const pfrTrophyIds = pfrTrophyData.map((_,i) => i < 34 ? i : i + 2);
+const pfrTrophyIndex = id => pfrTrophyIds.indexOf(id);
 
 const pokemonFireRed = {
   id: 'pfr',
@@ -112,14 +109,21 @@ const pfrTrophyRoute = 'data-page="pfr-trophies"';
 
 function pfrTrophyBadge(i) {
   const {art} = pfrTrophyRecords[i];
-  return `<span class="sh4-trophy-art pfr-trophy-art" data-art="${art}"><img src="assets/pfr-trophy-art/${art}.svg" alt="" loading="lazy"></span>`;
+  return `<span class="sh4-trophy-art pfr-trophy-art" data-art="${art}"><img src="assets/pfr-trophy-art/v2/${art}.webp" alt="" loading="lazy"></span>`;
 }
 
 const pfrTrophyListText = {
   en: pfrTrophyRecords.map(({english}) => english),
   pt: pfrTrophyRecords.map(({portuguese}) => portuguese),
-  secrets: [25,29],
+  secrets: [25,29,35],
 };
+
+const pfrLongplay = {id:'oPx6kmDdiPU',credit:'Nintendo Utopia'};
+const pfrGymVideoStarts = [1451,4914,5976,10397,13362,15528,19775,22227];
+
+function pfrChapterVideo(start,title) {
+  return {...pfrLongplay,start,title};
+}
 
 const pfrTrophyVideos = {
   10: {id:'M9qoXyQ2tZ4',title:'Elite Four e Campeão',credit:'Mixeli'},
@@ -128,22 +132,30 @@ const pfrTrophyVideos = {
   14: {id:'WyQrCLw1ppo',title:'Pokémon Tower e Poké Flute',credit:'Tuto Tutorial'},
   15: {id:'4e-gpyur760',title:'Acordando o Snorlax',credit:'Dr. L'},
   21: {id:'vo-F16KPUnI',title:'Todos os HMs',credit:'NoobToPro'},
-  22: {id:'ZqrxbrbIbF4',title:'Articuno, Zapdos e Moltres',credit:'LunarGaming'},
-  25: {id:'qkPPsXVLSNk',title:'Capturando Mewtwo',credit:'Techno Trainer'},
+  22: pfrChapterVideo(19425,'Articuno nas Seafoam Islands'),
+  23: pfrChapterVideo(16685,'Zapdos na Power Plant'),
+  24: pfrChapterVideo(20742,'Moltres no Mt. Ember'),
+  25: pfrChapterVideo(28670,'Mewtwo em Cerulean Cave'),
   26: {id:'OdAEHdL6x48',title:'Como pegar a Pokédex Nacional',credit:'TigerOfWind'},
   27: {id:'H3YcGAAF9DU',title:'Resgatando Lostelle na Berry Forest',credit:'Pro Shashank'},
   29: {id:'8WmYb2ITwJg',title:'Ruby e Sapphire para o Celio',credit:'LunarGaming'},
   31: {id:'2wB5lehF37I',title:'Trainer Tower',credit:'Junior'},
+  28: {id:'8WmYb2ITwJg',title:'Caminho até o Rocket Warehouse e o Sapphire',credit:'LunarGaming'},
+  34: {id:'QwIacCcY2A0',title:'Tanoby Key e a captura de Unown',credit:'Techno Trainer'},
+  35: {id:'ICE2WNCnKeo',title:'Busca do lendário errante com Repel na Rota 2',credit:'iCollectGamez'},
 };
 
-function pfrProgress() {
+function pfrSavedTrophies() {
   let saved = [];
   try {
     saved = JSON.parse(localStorage.getItem(pokemonFireRed.storageKey) || '[]');
   } catch {}
-  const total = pokemonFireRed.trophies.length;
-  const done = new Set(Array.isArray(saved) ? saved.filter(i => Number.isInteger(i) && i > 0 && i < total) : []);
-  if (done.size === total - 1) done.add(0);
+  return new Set(Array.isArray(saved) ? saved.filter(id => Number.isInteger(id) && id > 0 && id <= 37) : []);
+}
+
+function pfrProgress() {
+  const done = new Set([...pfrSavedTrophies()].map(pfrTrophyIndex).filter(i => i > 0));
+  if (done.size === pfrTrophyIds.length - 1) done.add(0);
   return done;
 }
 
@@ -152,28 +164,60 @@ function pfrListEntry() {
   return `<div class="entry">${game.cover()}<div class="entrytext"><a ${pfrTrophyRoute}>${game.name}</a><br><span class="platform">${game.platform}</span></div>${guideTrophySummary(game.trophies)}</div>`;
 }
 
-const pfrTrophyGroups = ['STORY','MISSABLE','SIDE QUEST','COLLECTABLE','MINIGAME','DIFFICULTY SPECIFIC','GRIND']
-  .map(label => [label,pfrTrophyOrder.filter(i => pfrTrophyRecords[i].tags.includes(label))]);
-
 const pfrRoadmap = [
-  ['Kanto Adventure: Eight Badges',
-    'Siga a história pelas oito insígnias, derrotando a Equipe Rocket em Mt. Moon, no esconderijo de Celadon, na Pokémon Tower e na Silph Co. Pegue os presentes pelo caminho (Lapras, Eevee e o Pokémon do Dojô) e capture Articuno e Zapdos quando tiver Surf e Strength. Registre o máximo de espécies que puder.',
-    [1,2,11,3,12,4,18,5,13,14,15,32,6,16,17,19,7,22,20,8,23,9]],
-  ['Elite Four & Champion',
-    'Atravesse a Victory Road e vença a Elite Four e o Campeão para entrar no Hall da Fama.',
-    [10]],
-  ['Sevii Islands Postgame',
-    'Acompanhe Bill até One Island, pegue a Pokédex Nacional com o Oak e explore as Sevii Islands. Resgate Lostelle, pegue Rock Smash e Waterfall, capture Moltres e recupere o Ruby e o Sapphire para ativar a máquina de rede do Celio.',
-    [24,27,26,21,28,29,31]],
-  ['Mewtwo, Rematches & Collection',
-    'Com a Cerulean Cave aberta, capture Mewtwo. Enfrente a Elite Four mais forte, complete a Pokédex de Kanto (com trocas), chegue a 200 espécies e leve um Pokémon ao nível 100.',
-    [25,30,33,34,35,0]],
+  ['Pallet Town to Vermilion City',
+    'Escolha o inicial, vença Brock e atravesse Mt. Moon. Em Cerulean, ajude Bill para ganhar o bilhete. No S.S. Anne, pegue Cut antes de desembarcar. Capture espécies diferentes desde o começo para chegar a 60 antes do pós-jogo.',
+    [1,2,11,3,12,4]],
+  ['Celadon, Lavender and Saffron',
+    'Pegue Tea e Eevee em Celadon, vença Erika e encontre o Silph Scope no esconderijo Rocket. Salve Fuji, acorde um Snorlax e passe pela Safari Zone para pegar Surf e os Gold Teeth. Koga libera Surf fora das lutas. Em Saffron, pegue Lapras e a Master Ball, desafie o Dojô e vença Sabrina.',
+    [18,5,13,14,15,32,6,16,17,19,7]],
+  ['Cinnabar, the Sevii Detour and the League',
+    'Use Surf para alcançar Power Plant e Seafoam Islands. Faça as capturas com um save antes de cada encontro. Em Cinnabar, reviva um fóssil, encontre a Secret Key e vença Blaine. A viagem de Bill abre One a Three Island. Resgate Lostelle e capture Moltres antes da Liga se quiser. Volte a Kanto para a última insígnia e o Hall da Fama.',
+    [23,22,20,8,24,27,9,10]],
+  ['The National Pokédex and Celio’s Network',
+    'Com 60 espécies capturadas, fale com Oak. Ajuste a máquina de Celio com o Ruby e desbloqueie as ilhas restantes. Passe por Icefall Cave, Dotted Hole e Rocket Warehouse para levar o Sapphire de volta. Em Seven Island, complete a Trainer Tower e resolva Tanoby Key.',
+    [26,28,29,21,31,34]],
+  ['Legendary Pokémon, Rematch and Kanto Diploma',
+    'Capture Mewtwo em Cerulean Cave e o lendário errante de Kanto. Guarde a Master Ball para o errante, sobretudo se escolheu Bulbasaur ou Squirtle. Vença a revanche da Liga e complete a Pokédex de Kanto com as trocas necessárias. Depois, busque o diploma em Celadon.',
+    [25,30,35,33,0]],
 ];
 
+const pfrTrophyOrder = [0,...pfrRoadmap.flatMap(([, ,ids]) => ids).filter(i => i > 0)];
+
+const pfrTrophyGroups = ['STORY','UNMISSABLE','MISSABLE','COLLECTABLE','SIDE QUEST','MINIGAME','GRIND','RNG','BUGGY']
+  .map(label => [label,pfrTrophyOrder.filter(i => pfrTrophyRecords[i].tags.includes(label))]);
+
 const pfrChecklists = {
-  9: ['As oito insígnias', pfrGyms.map(([leader,city,type,badge]) => `${badge} — ${leader} (${city})`)],
-  10: ['Elite Four e Campeão', ['Lorelei (Gelo)','Bruno (Lutador)','Agatha (Fantasma)','Lance (Dragão)','Campeão: o rival']],
-  21: ['HMs', ['HM01 Cut','HM02 Fly','HM03 Surf','HM04 Strength','HM05 Flash','HM06 Rock Smash','HM07 Waterfall']],
+  9: ['As oito insígnias', pfrGyms.map(([leader,city,,badge]) => `${badge} · ${leader} (${city})`)],
+  10: ['Elite Four e Campeão', ['Lorelei · elétricos contra o time de Água e Gelo','Bruno · ataques de Água para os Onix e Psíquico para os lutadores','Agatha · Psíquico funciona contra os Pokémon de Veneno','Lance · Gelo para Dragonair e Dragonite, Elétrico para Gyarados','Campeão · prepare-se para o inicial que o rival escolheu']],
+  21: ['Onde pegar os sete HMs', [
+    'HM01 Cut · Capitão do S.S. Anne, em Vermilion.',
+    'HM02 Fly · Casa no trecho da Rota 16 a oeste de Celadon, atrás da árvore de Cut.',
+    'HM03 Surf · Secret House, Area 3 da Safari Zone.',
+    'HM04 Strength · Entregue os Gold Teeth da Area 3 ao guarda da Safari Zone em Fuchsia.',
+    'HM05 Flash · Assistente de Oak no portão da Rota 2, após registrar 10 espécies capturadas.',
+    'HM06 Rock Smash · Homem no Ember Spa, em One Island.',
+    'HM07 Waterfall · Poké Ball depois do quebra-cabeça do gelo em Icefall Cave, Four Island.',
+  ]],
+  29: ['A máquina de rede de Celio', [
+    'Ruby · Caverna dos Rockets no Mt. Ember.',
+    'Rainbow Pass · Entregue o Ruby para Celio.',
+    'Four Island · Pegue Waterfall e ajude Lorelei.',
+    'Dotted Hole · Abra a entrada com Cut e siga cima, esquerda, direita, baixo.',
+    'Sapphire · Recupere a gema de Gideon no Rocket Warehouse.',
+    'Rede ativa · Entregue o Sapphire para Celio.',
+  ]],
+  33: ['O que completar com trocas', [
+    'Iniciais · Importe as outras duas famílias e registre suas evoluções.',
+    'Fósseis · Troque para obter a família que faltou entre Kabuto e Omanyte.',
+    'Dojô · Consiga o outro Hitmon por troca ou evolua um Tyrogue recebido.',
+    'Eevee · Garanta exemplares para Vaporeon, Jolteon e Flareon, por troca ou ovos em Four Island.',
+    'Evoluções por troca · Alakazam, Machamp, Golem e Gengar.',
+    'Exclusivos de LeafGreen · Sandshrew, Vulpix, Bellsprout, Slowpoke, Staryu, Pinsir e Magmar e suas evoluções de Kanto.',
+    'Diploma · Com 150 espécies capturadas, fale com o diretor em Celadon.',
+  ]],
+  36: ['Tanoby Ruins', ['Ache a entrada de Tanoby Key em Sevault Canyon.', 'Preencha as sete marcas com Strength.', 'Use Surf até uma câmara e capture um Unown.']],
+  37: ['Captura do lendário errante', ['Ative a máquina de rede de Celio.', 'Identifique o lendário associado ao seu inicial.', 'Prepare Repels, um líder de nível 49 ou 50 e uma Master Ball, se disponível.', 'Capture o lendário e confira o registro na Pokédex.']],
 };
 
 const pfrChecklistKey = 'retroprofiles-pfr-guide-v1';
@@ -210,7 +254,7 @@ let pfrActiveSection = 'pfr-overview';
 
 function pfrTrophyLink(i, earned) {
   const [tier,name] = pokemonFireRed.trophies[i];
-  return `<a class="${tier}" lang="en" href="#pfr-trophy-${i}" data-pfr-earned="${earned.has(i)}">${cup(tier,true)}${name}</a>`;
+  return `<a class="${tier}" lang="en" href="#pfr-trophy-${pfrTrophyIds[i]}" data-pfr-earned="${earned.has(i)}">${cup(tier,true)}${name}</a>`;
 }
 
 function pfrStageCards(ids, earned) {
@@ -218,7 +262,7 @@ function pfrStageCards(ids, earned) {
     const [tier,name,description] = pokemonFireRed.trophies[i];
     return `<div class="guide-card ${earned.has(i)?'earned':''}" data-pfr-earned="${earned.has(i)}">
       ${pfrTrophyBadge(i)}
-      <a href="#pfr-trophy-${i}"><span class="${tier}" lang="en">${name}</span><small>${description}</small></a>
+      <a href="#pfr-trophy-${pfrTrophyIds[i]}"><span class="${tier}" lang="en">${name}</span><small>${description}</small></a>
     </div>`;
   }).join('')}</div>`;
 }
@@ -230,7 +274,7 @@ function pfrGuideContent(earned) {
     <div class="guide-tags" lang="en">${pfrTrophyGroups.map(([label,ids]) =>
       `<div class="guide-tagrow">${guideTagBadge(label)}<div>${ids.map(i => pfrTrophyLink(i,earned)).join('')}</div></div>`
     ).join('')}</div>
-    <div class="guide-intro"><p>Platina personalizada para a versão de Game Boy Advance. Uma única partida basta: a história leva umas 25 horas e o resto vem do pós-jogo nas Sevii Islands e da coleção. Os presentes de Lapras e do Dojô são únicos por partida. Completar a Pokédex de Kanto e chegar a 200 espécies exige trocas com outros jogos da geração.</p></div>
+    <div class="guide-intro"><p>Platina personalizada para Pokémon FireRed de Game Boy Advance. A rota cobre uma campanha principal, o pós-jogo das Sevii Islands e o diploma da Pokédex de Kanto. Para o diploma, prepare uma fonte de trocas com jogos compatíveis da terceira geração. Salve antes das capturas únicas e reserve a Master Ball para o lendário errante.</p></div>
   </section>
   <section id="pfr-roadmap" tabindex="-1" class="guidebox" lang="pt-BR">
     <h2 class="heading" lang="en">Roadmap</h2>
@@ -244,10 +288,30 @@ function pfrGuideContent(earned) {
     <h2 class="heading" lang="en">Tips &amp; Strategies</h2>
     <div class="guide-intro"><h3 lang="en">Gym Leaders</h3></div>
     <div class="guide-intro sh4-endings"><table lang="en">
-      <thead><tr><th scope="col">#</th><th scope="col">Leader</th><th scope="col">City</th><th scope="col">Type</th><th scope="col">Badge</th></tr></thead>
-      <tbody>${pfrGyms.map(([leader,city,type,badge],i) => `<tr><th scope="row">${i+1}</th><td>${esc(leader)}</td><td>${esc(city)}</td><td>${esc(type)}</td><td>${esc(badge)}</td></tr>`).join('')}</tbody>
+      <thead><tr><th scope="col">#</th><th scope="col">Leader</th><th scope="col">City</th><th scope="col">Type</th><th scope="col">Badge</th><th scope="col">Video</th></tr></thead>
+      <tbody>${pfrGyms.map(([leader,city,type,badge],i) => `<tr><th scope="row">${i+1}</th><td>${esc(leader)}</td><td>${esc(city)}</td><td>${esc(type)}</td><td>${esc(badge)}</td><td><a href="https://www.youtube.com/watch?v=${pfrLongplay.id}&amp;t=${pfrGymVideoStarts[i]}" target="_blank" rel="noopener" aria-label="Vídeo de ${esc(leader)}">Watch</a></td></tr>`).join('')}</tbody>
     </table></div>
-    <div class="guide-intro"><p>Monte um time variado de seis Pokémon para cobrir os tipos dos líderes. O Vs. Seeker, que você recebe em Vermilion, permite revanches com treinadores e é a melhor forma de treinar. Guarde a Master Ball para Mewtwo.</p></div>
+    <div class="guide-intro"><p>Pegue o Vs. Seeker no Centro Pokémon de Vermilion para treinar em revanches nas rotas. Carregue Master Ball, Ultra Balls, Repels e cura antes do pós-jogo. Consulte os vídeos com os tempos de cada trecho.</p></div>
+    <div class="guide-intro sh4-endings">
+      <h3 lang="en">Sevii Islands</h3>
+      <table>
+        <thead lang="en"><tr><th scope="col">Island</th><th scope="col">What to do</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">One</th><td>Receba Rock Smash, capture Moltres e volte para buscar o Ruby depois da Pokédex Nacional.</td></tr>
+          <tr><th scope="row">Two</th><td>Fale com o pai de Lostelle e descubra onde procurá-la.</td></tr>
+          <tr><th scope="row">Three</th><td>Enfrente os motoqueiros e resgate Lostelle em Berry Forest.</td></tr>
+          <tr><th scope="row">Four</th><td>Pegue Waterfall em Icefall Cave e ajude Lorelei.</td></tr>
+          <tr><th scope="row">Five</th><td>Entre no Rocket Warehouse com as duas senhas e recupere o Sapphire.</td></tr>
+          <tr><th scope="row">Six</th><td>Use Cut na Dotted Hole e encontre o Sapphire antes de Gideon.</td></tr>
+          <tr><th scope="row">Seven</th><td>Suba a Trainer Tower e abra as câmaras de Unown em Tanoby Key.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul class="sh4-references">
+      <li><a href="https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_FireRed_and_LeafGreen_Versions" target="_blank" rel="noopener">Versões de GBA, pós-jogo e exclusivos</a></li>
+      <li><a href="https://bulbapedia.bulbagarden.net/wiki/Tanoby_Key" target="_blank" rel="noopener">Mapa do quebra-cabeça Tanoby Key</a></li>
+      <li><a href="https://bulbapedia.bulbagarden.net/wiki/Appendix:FireRed_and_LeafGreen_walkthrough/Section_20" target="_blank" rel="noopener">Cerulean Cave e lendário errante</a></li>
+    </ul>
   </section>`;
 }
 
@@ -340,23 +404,23 @@ function renderPokemonFireRed(main) {
       <button class="tierbutton" data-pfr-i="${i}" ${i===0?'disabled':''} aria-label="${i===0?'Automatic platinum':(complete?'Unmark ':'Mark ')+name}">
         ${cup(tier)}<small>${complete?'Earned':i===0?'Auto':'Mark'}</small>
       </button>`;
-    if (!guide) return `<div id="pfr-trophy-${i}" class="trophy ${complete?'earned':''}" data-trophy-tier="${tier}">${header}</div>`;
-    return `<article id="pfr-trophy-${i}" class="guide-detail sh4-guide-entry" tabindex="-1" data-pfr-earned="${complete}">
+    if (!guide) return `<div id="pfr-trophy-${pfrTrophyIds[i]}" class="trophy ${complete?'earned':''}" data-trophy-tier="${tier}">${header}</div>`;
+    return `<article id="pfr-trophy-${pfrTrophyIds[i]}" class="guide-detail sh4-guide-entry" tabindex="-1" data-pfr-earned="${complete}">
       <div class="trophy sh4-guide-trophy ${complete?'earned':''}">${header}</div>
       <p class="sh4-trophy-walkthrough" lang="pt-BR">${walkthrough}</p>
       ${pfrTrophyVideos[i]?guideVideo(pfrTrophyVideos[i]):''}
-      ${pfrChecklist(i)}
+      ${pfrChecklist(pfrTrophyIds[i])}
     </article>`;
   }).join('');
   main.innerHTML = `<div class="gamebar">
-    <div class="crumb"><a href="#guides" data-page="guide-catalog">Guides</a> ❯ ${game.name}${guide?' ❯ Trophy Guide':''}</div>
+    <div class="crumb">${guide?'<a href="#guide-catalog" data-page="guide-catalog">Guides</a>':'<a href="#games" data-page="games">Games</a>'} ❯ ${game.name}${guide?' ❯ Trophy Guide':''}</div>
     <div class="tabs"><button ${pfrTrophyRoute} class="${guide?'':'active'}">Trophies</button><button ${game.route} class="${guide?'active':''}">Trophy Guide</button></div>
   </div>
   <div class="gamegrid ${guide?'guide-layout sh4-guide-layout':''}">
     <div class="sh4-main">
       ${guide?pfrGuideContent(earned):gameGuideShortcut('pfr')}
       <section class="guidebox">
-        <h2 class="heading">${guide?'Trophy Guide':game.name+' · Trophies'}</h2>
+        <h2 class="heading">${guide?'Trophy Details':game.name+' · Trophies'}</h2>
         ${guide?'':`<div class="tools">
           <input id="pfr-search" type="search" aria-label="Search trophies" placeholder="Search trophies">
           <select id="pfr-filter" aria-label="Filter trophies">${[
@@ -375,10 +439,11 @@ function renderPokemonFireRed(main) {
 function togglePfrTrophy(button) {
   const index = Number(button.dataset.pfrI);
   if (!Number.isInteger(index) || index < 1 || index >= pokemonFireRed.trophies.length) return;
-  const earned = pfrProgress();
-  if (earned.has(index)) earned.delete(index);
-  else earned.add(index);
-  localStorage.setItem(pokemonFireRed.storageKey, JSON.stringify([...earned].filter(i => i > 0)));
+  const id = pfrTrophyIds[index];
+  const earned = pfrSavedTrophies();
+  if (earned.has(id)) earned.delete(id);
+  else earned.add(id);
+  localStorage.setItem(pokemonFireRed.storageKey, JSON.stringify([...earned]));
   const scroll = window.scrollY;
   render();
   const updated = $('main').querySelector(`[data-pfr-i="${index}"]`);

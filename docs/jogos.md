@@ -57,7 +57,7 @@ Roadmap em quatro etapas para o jogo de PlayStation 2 (Avalanche Software, Atari
 
 ### Pokémon FireRed (36 troféus)
 
-Roadmap em quatro etapas para o jogo de Game Boy Advance (Game Freak, Nintendo, 2004). Os troféus cobrem as oito insígnias, a Elite Four e o Campeão, a Equipe Rocket (Mt. Moon, esconderijo de Celadon, Pokémon Tower e Silph Co.), os presentes únicos (Lapras, Eevee e o Pokémon do Dojô), os sete HMs, os pássaros lendários e Mewtwo, o pós-jogo nas Sevii Islands (Pokédex Nacional, Lostelle, depósito da Equipe Rocket, Ruby e Sapphire, revanche da Elite Four e Trainer Tower) e a coleção (Diploma de Kanto, 200 espécies e nível 100). Progresso em `retroprofiles-pfr-v1`, checklists em `retroprofiles-pfr-guide-v1`.
+Roadmap em cinco etapas para Game Boy Advance (Game Freak, Nintendo, 2004). A lista inclui a campanha de Kanto, as Sevii Islands, Tanoby Key, a revanche da Liga, o lendário errante e o diploma de 150 espécies, que exige trocas. Os troféus de 200 espécies e nível 100 foram substituídos. Progresso em `retroprofiles-pfr-v1` e checklists em `retroprofiles-pfr-guide-v1`. Os objetivos mantidos conservam os IDs e as datas.
 
 ### Dragon Ball Z: Buu’s Fury (24 troféus)
 
@@ -85,7 +85,7 @@ Lista própria para o GBA com os principais marcos da campanha, as sete Esferas 
 
 **Dragon Ball Z: Sagas.** Os ícones WebP em `assets/dbz-trophy-art/v2` são ilustrações originais para o RetroProfiles, inspiradas nos personagens, fases e objetivos do jogo. A capa `assets/covers/dragon-ball-z-sagas-cover.webp` foi fornecida pelo usuário e recortada no formato quadrado.
 
-**Pokémon FireRed.** Os ícones da pasta `assets/pfr-trophy-art` são arte original simples, feita para o RetroProfiles. A capa `assets/covers/pokemon-firered-cover.webp` foi fornecida pelo usuário e recortada sem as bordas.
+**Pokémon FireRed.** As 36 ilustrações em `assets/pfr-trophy-art/v2` foram criadas para os objetivos do RetroProfiles. As cenas representam insígnias, Pokémon, itens e lugares da versão de GBA. A capa `assets/covers/pokemon-firered-cover.webp` foi fornecida pelo usuário e recortada sem as bordas.
 
 **Dragon Ball Z: Buu’s Fury.** Os ícones WebP da pasta `assets/dbf-trophy-art` combinam retratos do jogo, extraídos por Omega e disponíveis no [Sprite Database](https://spritedatabase.net/file/21488), e desenhos pixel art de itens e locais feitos para o RetroProfiles. A capa `assets/covers/dragon-ball-z-buus-fury-cover.webp` foi fornecida pelo usuário.
 
