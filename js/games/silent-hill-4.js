@@ -1,11 +1,11 @@
 const sh4TrophyData = [
   ['p','Room 302','O Quarto 302','Earn every other trophy.','Obtenha todos os outros troféus.','keys-of-liberation',[],
     'Marque os outros 39 troféus conforme cumprir cada objetivo. A platina é liberada automaticamente pelo RetroProfiles.'],
-  ['b','Don’t Go Out!!','Não Saia!!','Climb through Room 302’s bathroom hole for the first time.','Atravesse pela primeira vez o buraco do banheiro do Quarto 302.','steel-pipe',['STORY','UNMISSABLE'],
+  ['b','Don’t Go Out!!','Não Saia!!','Climb through Room 302’s bathroom hole for the first time.','Atravesse pela primeira vez o buraco do banheiro do Quarto 302.','steel-pipe',['UNMISSABLE'],
     'Após a abertura, investigue o barulho no banheiro. Retire o Steel Pipe que bloqueia a passagem, entre no buraco e siga em direção à luz até chegar ao Subway World.'],
-  ['b','Reunion','Reencontro','Find Eileen in the Hospital World.','Encontre Eileen no Hospital World.','hospital-room-key',['STORY','UNMISSABLE'],
+  ['b','Reunion','Reencontro','Find Eileen in the Hospital World.','Encontre Eileen no Hospital World.','hospital-room-key',['UNMISSABLE'],
     'No segundo andar, procure a Hospital Room Key na boca da estátua de cobra. Use a chave para sair da gaiola e abrir o quarto de Eileen. Chame o elevador no 2F para liberar o poço no térreo. Leve Eileen ao portal do banheiro no 1F e, no 302, pegue a Small Key sob a porta para destrancar a saída no poço.'],
-  ['b','End of the Line','Fim da Linha','Complete the Subway World.','Conclua a Subway World.','temptation-placard',['STORY','UNMISSABLE'],
+  ['b','End of the Line','Fim da Linha','Complete the Subway World.','Conclua a Subway World.','temptation-placard',['STORY'],
     'Recolha a Lynch Street Line Coin no banheiro e use-a na catraca. Abra as portas dos vagões no painel, atravesse o trem e siga pela manutenção até as escadas rolantes. Tire a Temptation Placard da cabine e entre para encerrar a primeira visita.'],
   ['g','Escape','Fuga','See Escape by clearing at least 80% of Room 302’s hauntings and saving Eileen.','Veja Escape após exorcizar ao menos 80% das assombrações do 302 e salvar Eileen.','holy-candle',['ENDINGS'],
     'Na segunda metade, procure exorcizar todas as manifestações do 302 para ter margem. Na escolta, mantenha Eileen perto e retire inimigos do caminho. Pegue o Umbilical Cord no 105 e deixe pelo menos quatro espaços livres. Na arena, use o cordão na criatura presa e recolha e finque as oito lanças em quantas viagens forem necessárias. Derrote Walter antes que Eileen alcance a piscina.'],
@@ -43,17 +43,17 @@ const sh4TrophyData = [
     'Antes de mudar o segundo andar, gire as celas do terceiro andar uma vez para a direita. Suba à cela das quatro horas no 3F e salte pelo buraco até a cela trancada do 2F. Pegue a Stun Gun no móvel. Na segunda visita, a cela já não pode ser alinhada por esse método.'],
   ['s','The Third Bullet','A Terceira Bala','Retrieve the third Silver Bullet from Eileen’s hospital bed after finding the Keys of Liberation and before using them.','Após pegar as Keys of Liberation e antes de usá-las, volte com Eileen ao hospital e pegue a terceira Silver Bullet na cama dela.','silver-bullet',['COLLECTABLE','SIDE QUEST','MISSABLE'],
     'Pegue as chaves no corpo atrás da parede do 302. Entre pelo portal da lavanderia e refaça o caminho com Eileen: apartamento do passado, Building World, Water Prison, Forest, Subway e Hospital World. Suba ao quarto dela no segundo andar para pegar a bala na cama. Faça esse desvio na primeira campanha, antes de abrir as correntes da porta do 302.'],
-  ['b','Into the Woods','Entre as Árvores','Complete the Forest World.','Conclua a Forest World.','source-placard',['STORY','UNMISSABLE'],
+  ['b','Into the Woods','Entre as Árvores','Complete the Forest World.','Conclua a Forest World.','source-placard',['STORY'],
     'Leve o Chocolate Milk do 302 e entregue a Jasper em Wish House. Use a pá que ele lhe dá para desenterrar a Rusted Bloody Key nas raízes da trilha sudeste. Guarde-a no baú via portal, volte a Wish House e recupere-a de lá para contornar a maldição. Abra a porta e avance com a Source Placard.'],
-  ['b','Water Prison','Prisão d’Água','Complete the Water Prison World.','Conclua a Water Prison World.','watchfulness-placard',['STORY','UNMISSABLE'],
+  ['b','Water Prison','Prisão d’Água','Complete the Water Prison World.','Conclua a Water Prison World.','watchfulness-placard',['STORY'],
     'Abra a comporta no topo da torre e alinhe nas salas de vigilância as celas com camas ensanguentadas na posição de 1 hora. Pegue a Stun Gun antes do alinhamento final. Desça pelos buracos para iluminar o acesso à sala de tortura e use 0302 no painel.'],
-  ['b','Concrete and Steel','Concreto e Aço','Complete the Building World.','Conclua a Building World.','chaos-placard',['STORY','UNMISSABLE'],
+  ['b','Concrete and Steel','Concreto e Aço','Complete the Building World.','Conclua a Building World.','chaos-placard',['STORY'],
     'Pegue a Ghost’s Key no salão do bolo e use as chaves e o elevador para alcançar o Bar Southfield. Confira a placa pela janela do 302 para descobrir 3750. Abra a porta do bar, suba a longa escadaria e recolha a Chaos Placard. Ao retornar ao 302, examine o vaso antes de entrar no buraco de novo.'],
-  ['b','South Ashfield Heights','South Ashfield Heights','Complete the Apartment World.','Conclua o Apartment World.','apartment-keys',['STORY','UNMISSABLE'],
+  ['b','South Ashfield Heights','South Ashfield Heights','Complete the Apartment World.','Conclua o Apartment World.','apartment-keys',['STORY'],
     'No 301, examine a foto alaranjada à esquerda no quarto dos fundos. Use a chave do zelador no 105 para pegar as Apartment Keys na parede. Passe o papel da geladeira do 102 sob a porta do 302, entre pelo portal e leia o bilhete por dentro. Recolha a Doll Key junto à cama de Henry e use-a no 303 para concluir a visita.'],
-  ['b','Room 302 of the Past','O Quarto do Passado','Complete Room 302 of the Past.','Conclua o Room 302 of the Past.','pickaxe-of-hope',['STORY','UNMISSABLE'],
+  ['b','Room 302 of the Past','O Quarto do Passado','Complete Room 302 of the Past.','Conclua o Room 302 of the Past.','pickaxe-of-hope',['STORY'],
     'No apartamento do passado, examine os diários e recolha a Pickaxe of Hope. Volte ao 302 atual, quebre a parede indicada no corredor e examine o corpo para achar as Keys of Liberation. Antes de usá-las, faça o desvio da terceira bala se quiser completá-lo nesta campanha.'],
-  ['b','Outside at Last','Do Lado de Fora','Leave Room 302 through its front door.','Saia do Quarto 302 pela porta da frente.','outside-302',['STORY','UNMISSABLE'],
+  ['b','Outside at Last','Do Lado de Fora','Leave Room 302 through its front door.','Saia do Quarto 302 pela porta da frente.','outside-302',['UNMISSABLE'],
     'Depois de buscar a terceira Silver Bullet, se estiver fazendo esse desvio, use as Keys of Liberation nas correntes da entrada. Atravesse a porta para iniciar Outside Room 302.'],
   ['b','Haunted Room','Quarto Assombrado','Witness your first haunting in Room 302.','Testemunhe a primeira assombração no Quarto 302.','rattling-windows',['SIDE QUEST'],
     'Depois do hospital, volte ao 302 e investigue ruídos ou distorções. O primeiro fenômeno varia entre partidas. A cena do ventilador caindo sinaliza a mudança do quarto; procure uma manifestação ativa para marcar.'],
@@ -247,8 +247,8 @@ function sh4ListEntry() {
 }
 
 const sh4TrophyGroups = [
-  'STORY','MISSABLE','ENDINGS','COLLECTABLE','DIFFICULTY SPECIFIC',
-  'UNMISSABLE','TIME LIMITED','SIDE QUEST',
+  'STORY','UNMISSABLE','MISSABLE','ENDINGS','COLLECTABLE',
+  'DIFFICULTY SPECIFIC','TIME LIMITED','SIDE QUEST',
 ].map(label => [label,sh4TrophyOrder.filter(i => sh4TrophyData[i].tags.includes(label))]);
 
 const sh4Roadmap = [

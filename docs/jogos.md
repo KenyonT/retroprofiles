@@ -11,6 +11,8 @@ Notas dos guias e créditos das artes de cada jogo. Ao adicionar um jogo, inclua
 | Azul | `CO-OP OR SOLO`, `ONLINE CO-OP`, `OFFLINE CO-OP`, `MULTIPLAYER ONLY` |
 | Roxo | `NO ROADMAP`, `NEW IN REMAKE`, `MINIGAME`, `UNLOCKABLE` |
 
+Use `STORY` para conclusões de capítulos e marcos narrativos. Reserve `UNMISSABLE` para ações ou itens obrigatórios no caminho e use uma única dessas duas tags por troféu.
+
 Use `RNG` quando a sorte for necessária para cumprir o objetivo, como um drop aleatório. Atribua a tag apenas aos troféus em que a condição se aplica.
 
 ## Notas de cada guia
