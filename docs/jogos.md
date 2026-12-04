@@ -65,9 +65,9 @@ Roadmap em quatro etapas para o jogo de PlayStation 2 (Avalanche Software, Atari
 
 Versão internacional de Game Boy (Game Freak, Nintendo, 1998). O set cobre as oito insígnias, o Team Rocket, os cinco HMs, os três pássaros lendários, a Liga e Mewtwo em uma campanha solo. Usa a capa norte-americana do [Libretro Thumbnails](https://github.com/libretro-thumbnails/Nintendo_-_Game_Boy/tree/master/Named_Boxarts) e compartilha as miniaturas de espécies e itens de Kanto com FireRed. Progresso em `retroprofiles-pred-v1` e checklist em `retroprofiles-pred-guide-v1`.
 
-### Pokémon FireRed (36 troféus)
+### Pokémon FireRed (36 troféus base + 1 extra)
 
-Roadmap em cinco etapas para Game Boy Advance (Game Freak, Nintendo, 2004). A lista inclui a campanha de Kanto, as Sevii Islands, Tanoby Key, a revanche da Liga, o lendário errante e o diploma de 150 espécies, que exige trocas. Os troféus de 200 espécies e nível 100 foram substituídos. Progresso em `retroprofiles-pfr-v1` e checklists em `retroprofiles-pfr-guide-v1`. Os objetivos mantidos conservam os IDs e as datas.
+Roadmap em cinco etapas para Game Boy Advance (Game Freak, Nintendo, 2004). A lista inclui a campanha de Kanto, as Sevii Islands, Tanoby Key, a revanche da Liga, o lendário errante e o diploma de 150 espécies, que exige trocas. Os troféus de 200 espécies e nível 100 foram substituídos. Progresso em `retroprofiles-pfr-v1` e checklists em `retroprofiles-pfr-guide-v1`. Os objetivos mantidos conservam os IDs e as datas. O pacote extra National Pokédex exige o diploma de 380 espécies e conta para 100%, enquanto a platina exige os outros 35 troféus do jogo base.
 
 ### Dragon Ball Z: Buu’s Fury (24 troféus)
 

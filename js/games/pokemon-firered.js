@@ -17,7 +17,7 @@ const pfrGymTip = (n, extra = '') => {
 
 const pfrTrophyData = [
   ['p','Pokémon Master','Mestre Pokémon','Earn every other trophy.','Obtenha todos os outros troféus.','pokeball-gold',[],
-    'Marque os outros 35 troféus conforme cumprir cada objetivo. A platina é liberada automaticamente pelo RetroProfiles.'],
+    'Marque os outros 35 troféus do jogo base conforme cumprir cada objetivo. A platina é liberada automaticamente pelo RetroProfiles.'],
   ['b','A New Journey','Uma Nova Jornada','Choose your first Pokémon in Professor Oak’s lab.','Escolha seu primeiro Pokémon no laboratório do Professor Oak.','starter',['UNMISSABLE'],
     'No laboratório de Oak, escolha Bulbasaur, Charmander ou Squirtle. Bulbasaur facilita Brock e Misty. A escolha também define o lendário errante do pós-jogo: Entei com Bulbasaur, Suicune com Charmander ou Raikou com Squirtle.'],
   ['b','Boulder Badge','Insígnia da Rocha','Defeat Brock.','Derrote Brock.','badge-1',['STORY'],pfrGymTip(0,'Ataques de Água e Planta são super efetivos. Com Charmander, use Metal Claw após o nível 13 ou capture Mankey na Rota 22 para usar Low Kick.')],
@@ -82,10 +82,19 @@ const pfrTrophyData = [
     'Depois de entregar o Ruby e o Sapphire a Celio, um lendário de nível 50 passa a vagar por Kanto. Bulbasaur libera Entei, Charmander libera Suicune e Squirtle libera Raikou. Na Rota 2, use Repel com um Pokémon de nível 49 ou 50 à frente e alterne entre Viridian e a rota. Ter visto o lendário permite consultar a área atual na Pokédex. Guarde a Master Ball para essa captura, especialmente contra Entei ou Raikou: se um deles usar Roar no GBA, pode sumir permanentemente.'],
 ];
 
-const pfrTrophyRecords = pfrTrophyData.map(([tier,title,portuguese,english,description,art,tags,walkthrough])=>({tier,title,portuguese,english,description,art,tags,walkthrough}));
+const pfrNationalDexIndex = pfrTrophyData.length;
+const pfrNationalDexArt = 'assets/pfr-trophy-art/pokedex-gold.svg';
+const pfrNationalDexTrophy = [
+  'g','National Pokédex Diploma','Diploma da Pokédex Nacional',
+  'Register all 380 required species as caught and receive the National Pokédex Diploma.',
+  'Registre as 380 espécies exigidas como capturadas e receba o Diploma da Pokédex Nacional.',
+  'pokedex-gold',['COLLECTABLE','GRIND'],
+  'Ative a rede de Celio com o Ruby e o Sapphire. Complete os registros de Kanto, Johto e Hoenn com capturas, evoluções e trocas com jogos compatíveis da terceira geração. Mew, Lugia, Ho-Oh, Celebi, Jirachi e Deoxys ficam fora da exigência. Depois, fale com o diretor da Game Freak na Celadon Mansion para receber o diploma nacional.',
+];
+const pfrTrophyRecords = [...pfrTrophyData,pfrNationalDexTrophy].map(([tier,title,portuguese,english,description,art,tags,walkthrough])=>({tier,title,portuguese,english,description,art,tags,walkthrough}));
 
 // Keep original IDs in saved progress and dates. IDs 34 and 35 belonged to retired trophies.
-const pfrTrophyIds = pfrTrophyData.map((_,i) => i < 34 ? i : i + 2);
+const pfrTrophyIds = pfrTrophyRecords.map((_,i) => i < 34 ? i : i + 2);
 const pfrTrophyIndex = id => pfrTrophyIds.indexOf(id);
 
 const pokemonFireRed = {
@@ -136,6 +145,9 @@ const pfrPortraitLayouts = {
 };
 
 function pfrTrophyBadge(i) {
+  if (i === pfrNationalDexIndex) {
+    return `<span class="sh4-trophy-art pfr-trophy-art" data-art="pokedex-gold"><img src="${pfrNationalDexArt}" alt="" loading="lazy"></span>`;
+  }
   return pokemonTrophyArt(pfrTrophyRecords[i].art);
 }
 
@@ -191,12 +203,12 @@ function pfrSavedTrophies() {
   try {
     saved = JSON.parse(localStorage.getItem(pokemonFireRed.storageKey) || '[]');
   } catch {}
-  return new Set(Array.isArray(saved) ? saved.filter(id => Number.isInteger(id) && id > 0 && id <= 37) : []);
+  return new Set(Array.isArray(saved) ? saved.filter(id => Number.isInteger(id) && id > 0 && id <= pfrTrophyIds.at(-1)) : []);
 }
 
 function pfrProgress() {
   const done = new Set([...pfrSavedTrophies()].map(pfrTrophyIndex).filter(i => i > 0));
-  if (done.size === pfrTrophyIds.length - 1) done.add(0);
+  if (pfrTrophyIds.slice(1,pfrNationalDexIndex).every(id => done.has(pfrTrophyIndex(id)))) done.add(0);
   return done;
 }
 
@@ -223,7 +235,9 @@ const pfrRoadmap = [
     [25,30,35,33,0]],
 ];
 
-const pfrTrophyOrder = [0,...pfrRoadmap.flatMap(([, ,ids]) => ids).filter(i => i > 0)];
+const pfrBaseOrder = [0,...pfrRoadmap.flatMap(([, ,ids]) => ids).filter(i => i > 0)];
+const pfrTrophyOrder = [...pfrBaseOrder,pfrNationalDexIndex];
+
 
 const pfrTrophyGroups = ['STORY','UNMISSABLE','MISSABLE','COLLECTABLE','SIDE QUEST','MINIGAME','GRIND','RNG','BUGGY']
   .map(label => [label,pfrTrophyOrder.filter(i => pfrTrophyRecords[i].tags.includes(label))]);
@@ -258,6 +272,12 @@ const pfrChecklists = {
     'Diploma · Com 150 espécies capturadas, fale com o diretor em Celadon.',
   ]],
   36: ['Tanoby Ruins', ['Ache a entrada de Tanoby Key em Sevault Canyon.', 'Preencha as sete marcas com Strength.', 'Use Surf até uma câmara e capture um Unown.']],
+  38: ['Rota do diploma nacional', [
+    'Registre as 150 espécies de Kanto que contam para o Diploma de Kanto.',
+    'Ative a máquina de rede do Celio.',
+    'Registre as 97 espécies exigidas de Johto e as 133 de Hoenn com capturas, evoluções e trocas.',
+    'Confirme o Diploma da Pokédex Nacional com o diretor da Game Freak em Celadon.',
+  ]],
   37: ['Captura do lendário errante', ['Ative a máquina de rede de Celio.', 'Identifique o lendário associado ao seu inicial.', 'Prepare Repels, um líder de nível 49 ou 50 e uma Master Ball, se disponível.', 'Capture o lendário e confira o registro na Pokédex.']],
 };
 
@@ -315,7 +335,7 @@ function pfrGuideContent(earned) {
     <div class="guide-tags" lang="en">${pfrTrophyGroups.map(([label,ids]) =>
       `<div class="guide-tagrow">${guideTagBadge(label)}<div>${ids.map(i => pfrTrophyLink(i,earned)).join('')}</div></div>`
     ).join('')}</div>
-    <div class="guide-intro"><p>Platina personalizada para Pokémon FireRed de Game Boy Advance. A rota cobre uma campanha principal, o pós-jogo das Sevii Islands e o diploma da Pokédex de Kanto. Para o diploma, prepare uma fonte de trocas com jogos compatíveis da terceira geração. Salve antes das capturas únicas e reserve a Master Ball para o lendário errante.</p></div>
+    <div class="guide-intro"><p>Platina personalizada para Pokémon FireRed de Game Boy Advance. A rota cobre uma campanha principal, o pós-jogo das Sevii Islands e o diploma da Pokédex de Kanto. Para o diploma, prepare uma fonte de trocas com jogos compatíveis da terceira geração. Salve antes das capturas únicas e reserve a Master Ball para o lendário errante. O <a href="#pfr-trophy-38">Diploma da Pokédex Nacional</a> é um objetivo extra para os 100%.</p></div>
   </section>
   <section id="pfr-roadmap" tabindex="-1" class="guidebox" lang="pt-BR">
     <h2 class="heading" lang="en">Roadmap</h2>
@@ -428,15 +448,30 @@ function bindPfrGuide(main) {
   highlight();
 }
 
+function pfrPackHeader(name,cover,ids,earned) {
+  const trophies = ids.map(i=>pokemonFireRed.trophies[i]);
+  const count = ids.filter(i=>earned.has(i)).length;
+  const percent = Math.floor(100*count/ids.length);
+  return `<header class="pfr-pack-header">
+    <img src="${cover}" alt="">
+    <div><h3>${name}</h3><small>${count} of ${ids.length} Trophies</small></div>
+    <div class="pfr-pack-progress">${medals(false,trophies)}
+      <div class="progress" aria-label="${name} progress" role="progressbar" aria-valuenow="${percent}" aria-valuemin="0" aria-valuemax="100">
+        <div class="fill" style="width:${percent}%"></div><span>${percent}%</span>
+      </div>
+    </div>
+  </header>`;
+}
+
 function renderPokemonFireRed(main) {
   const guide = page === 'pfr-guide';
   const game = pokemonFireRed;
   const earned = pfrProgress();
   const total = game.trophies.length;
   const completion = Math.floor(earned.size / total * 100);
-  const stats = [[1,'Game owners (local)'],['—','Recent players'],[Number(earned.has(0)),'Platinum achievers (local)'],[completion+'%','Your completion'],[earned.size,'Trophies earned (local)'],[Number(earned.has(0)),'100% completed (local)']];
+  const stats = [[1,'Game owners (local)'],['—','Recent players'],[Number(earned.has(0)),'Platinum achievers (local)'],[completion+'%','Your completion'],[earned.size,'Trophies earned (local)'],[Number(earned.size===total),'100% completed (local)']];
   $('stats').innerHTML = stats.map(([value,label]) => `<div class="stat"><b>${value}</b><small>${label}</small></div>`).join('');
-  const rows = pfrTrophyOrder.map(i => {
+  const row = i => {
     const [tier,name,description,walkthrough] = game.trophies[i];
     const complete = earned.has(i);
     const header = `<div class="icon sh4-trophy-icon">${pfrTrophyBadge(i)}</div>
@@ -452,7 +487,7 @@ function renderPokemonFireRed(main) {
       ${pfrTrophyVideos[i]?guideVideo(pfrTrophyVideos[i]):''}
       ${pfrChecklist(pfrTrophyIds[i])}
     </article>`;
-  }).join('');
+  };
   main.innerHTML = `<div class="gamebar">
     <div class="crumb">${guide?'<a href="#guide-catalog" data-page="guide-catalog">Guides</a>':'<a href="#games" data-page="games">Games</a>'} ❯ ${game.name}${guide?' ❯ Trophy Guide':''}</div>
     <div class="tabs"><button ${pfrTrophyRoute} class="${guide?'':'active'}">Trophies</button><button ${game.route} class="${guide?'active':''}">Trophy Guide</button></div>
@@ -465,10 +500,20 @@ function renderPokemonFireRed(main) {
         ${guide?'':`<div class="tools">
           <input id="pfr-search" type="search" aria-label="Search trophies" placeholder="Search trophies">
           <select id="pfr-filter" aria-label="Filter trophies">${[
-            ['all','All trophies'],['earned','Earned'],['locked','Unearned'],['p','Platinum'],['g','Gold'],['s','Silver'],['b','Bronze'],
+            ['all','All trophies'],['base','Base game'],['bonus','Bonus trophy pack'],['earned','Earned'],['locked','Unearned'],['p','Platinum'],['g','Gold'],['s','Silver'],['b','Bronze'],
           ].map(([value,label])=>`<option value="${value}">${label}</option>`).join('')}</select>
         </div>`}
-        <div id="${guide?'pfr-guide-list':'pfr-list'}">${rows}</div>
+        <div id="${guide?'pfr-guide-list':'pfr-list'}">
+          <section data-trophy-pack="base" class="pfr-trophy-pack">
+            ${pfrPackHeader('Base Game',game.coverPath,pfrBaseOrder,earned)}
+            ${pfrBaseOrder.map(row).join('')}
+          </section>
+          <section data-trophy-pack="bonus" class="pfr-trophy-pack">
+            <h3 class="heading">Bonus Trophy Pack 1</h3>
+            ${pfrPackHeader('National Pokédex',pfrNationalDexArt,[pfrNationalDexIndex],earned)}
+            ${row(pfrNationalDexIndex)}
+          </section>
+        </div>
         ${guide?'':'<div id="pfr-trophy-empty" class="empty" role="status" hidden>No trophies found.</div>'}
       </section>
     </div>
