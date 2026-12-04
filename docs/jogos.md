@@ -59,6 +59,10 @@ Roadmap em quatro etapas para Ghost Rider de PlayStation 2 (Climax, 2K Games, 20
 
 Roadmap em quatro etapas para o jogo de PlayStation 2 (Avalanche Software, Atari, 2005). O guia cobre as 19 fases com objetivos e vídeos, além de checklists para as Esferas do Dragão e os personagens do Pendulum. O cooperativo é local. Full Power inclui as melhorias de combate e as capacidades máximas de vida e ki. Progresso em `retroprofiles-dbz-v1`, checklists em `retroprofiles-dbz-guide-v1`. A revisão conserva os IDs de progresso e datas dos troféus que continuam na lista.
 
+### Pokémon Red (24 troféus)
+
+Versão internacional de Game Boy (Game Freak, Nintendo, 1998). O set cobre as oito insígnias, o Team Rocket, os cinco HMs, os três pássaros lendários, a Liga e Mewtwo em uma campanha solo. Usa a capa norte-americana do [Libretro Thumbnails](https://github.com/libretro-thumbnails/Nintendo_-_Game_Boy/tree/master/Named_Boxarts) e compartilha as miniaturas de espécies e itens de Kanto com FireRed. Progresso em `retroprofiles-pred-v1` e checklist em `retroprofiles-pred-guide-v1`.
+
 ### Pokémon FireRed (36 troféus)
 
 Roadmap em cinco etapas para Game Boy Advance (Game Freak, Nintendo, 2004). A lista inclui a campanha de Kanto, as Sevii Islands, Tanoby Key, a revanche da Liga, o lendário errante e o diploma de 150 espécies, que exige trocas. Os troféus de 200 espécies e nível 100 foram substituídos. Progresso em `retroprofiles-pfr-v1` e checklists em `retroprofiles-pfr-guide-v1`. Os objetivos mantidos conservam os IDs e as datas.

@@ -135,7 +135,10 @@ const pfrPortraitLayouts = {
 };
 
 function pfrTrophyBadge(i) {
-  const {art} = pfrTrophyRecords[i];
+  return pokemonTrophyArt(pfrTrophyRecords[i].art);
+}
+
+function pokemonTrophyArt(art) {
   const portrait = pfrTrophyPortraits[art];
   const badge = `class="sh4-trophy-art pfr-trophy-art" data-art="${art}"`;
   if (!portrait) return `<span ${badge}><img src="assets/pfr-trophy-art/v2/${art}.webp" alt="" loading="lazy"></span>`;
