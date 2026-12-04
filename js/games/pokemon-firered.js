@@ -464,6 +464,44 @@ function pfrPackHeader(name,cover,ids,earned) {
   </div>`;
 }
 
+// Synthetic completion rates. A stable seed keeps them consistent across reloads.
+const pfrRarityRanges = {
+  'pokeball-gold':[2.2,4.8], starter:[92,98],
+  'badge-1':[81,89], 'badge-2':[72,82], 'badge-3':[61,72], 'badge-4':[48,61],
+  'badge-5':[40,51], 'badge-6':[32,45], 'badge-7':[29,40], 'badge-8':[26,36],
+  'hall-of-fame':[21,31], fossil:[75,85], ship:[66,76], rocket:[49,60],
+  ghost:[44,55], snorlax:[42,54], 'master-ball':[34,46], lapras:[25,40],
+  eevee:[33,47], dojo:[22,34], lab:[17,27], hm:[9,16],
+  articuno:[13,19], zapdos:[18,25], moltres:[12,18], mewtwo:[7,10],
+  pokedex:[16,24], berry:[22,33], warehouse:[10,17], gems:[9,16],
+  'elite-rematch':[5,9], tower:[6,12], safari:[26,39], diploma:[3,5],
+  'tanoby-unown':[5,10], 'roaming-legend':[3.5,7], 'pokedex-gold':[0.55,1.35],
+};
+
+const pfrRarityLabels = [
+  [50,'Common','Comum'],
+  [20,'Uncommon','Incomum'],
+  [10,'Rare','Raro'],
+  [5,'Very Rare','Muito raro'],
+  [0,'Ultra Rare','Ultra raro'],
+];
+
+function pfrRarity(i) {
+  const [min,max] = pfrRarityRanges[pfrTrophyRecords[i].art] ?? [10,20];
+  const seed = Math.imul(pfrTrophyIds[i] + 73,2654435761) >>> 0;
+  const percent = Math.round((min+(max-min)*seed/2**32)*100)/100;
+  const [,english,portuguese] = pfrRarityLabels.find(([lower])=>percent>=lower);
+  return {percent,english,portuguese};
+}
+
+function pfrRarityCell(i) {
+  const {percent,english,portuguese} = pfrRarity(i);
+  return `<div class="rarity pfr-rarity" title="Estimated rarity" data-estimated-rarity>
+    <span class="pfr-rarity-number"><span class="pfr-rarity-symbol" aria-hidden="true"></span><span data-rarity-percent="${percent}">${percent.toFixed(2)}%</span></span>
+    <small data-rarity-en="${english}" data-rarity-pt="${portuguese}">${english}</small>
+  </div>`;
+}
+
 function renderPokemonFireRed(main) {
   const guide = page === 'pfr-guide';
   const game = pokemonFireRed;
@@ -477,7 +515,7 @@ function renderPokemonFireRed(main) {
     const complete = earned.has(i);
     const header = `<div class="icon sh4-trophy-icon">${pfrTrophyBadge(i)}</div>
       <div class="entrytext">${guide?`<h3 lang="en">${name}</h3>`:`<b>${name}</b>`}<p lang="pt-BR">${description}</p></div>
-      ${guide?'':'<div class="rarity">—<small>No rarity data</small></div>'}
+      ${guide?'':pfrRarityCell(i)}
       <button class="tierbutton" data-pfr-i="${i}" ${i===0?'disabled':''} aria-label="${i===0?'Automatic platinum':(complete?'Unmark ':'Mark ')+name}">
         ${cup(tier)}<small>${complete?'Earned':i===0?'Auto':'Mark'}</small>
       </button>`;
