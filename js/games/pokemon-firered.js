@@ -239,6 +239,75 @@ const pfrRoadmap = [
 const pfrBaseOrder = [0,...pfrRoadmap.flatMap(([, ,ids]) => ids).filter(i => i > 0)];
 const pfrTrophyOrder = [...pfrBaseOrder,pfrNationalDexIndex];
 
+// Dependencies represent access to an objective, using stable trophy art keys.
+const pfrAdvisorDependencies = {
+  'badge-1':['starter'], fossil:['badge-1'], 'badge-2':['fossil'],
+  ship:['badge-2'], 'badge-3':['ship'], eevee:['ship'], 'badge-4':['ship'],
+  rocket:['ship'], ghost:['rocket'], snorlax:['ghost'], safari:['snorlax'],
+  'badge-5':['snorlax'], lapras:['ship'], 'master-ball':['ship'], dojo:['ship'],
+  'badge-6':['master-ball'], zapdos:['badge-5'], articuno:['badge-5'], lab:['badge-5'],
+  'badge-7':['badge-5'], moltres:['badge-7'], berry:['badge-7'],
+  'badge-8':['badge-7','badge-6','badge-4','badge-3'],
+  'hall-of-fame':['badge-8'], pokedex:['hall-of-fame','berry'],
+  warehouse:['pokedex'], gems:['warehouse'], hm:['pokedex'], tower:['pokedex'],
+  'tanoby-unown':['pokedex'], mewtwo:['gems'], 'elite-rematch':['gems'],
+  'roaming-legend':['gems'], diploma:['mewtwo'],
+};
+
+function pfrAdvisorSuggestions(earned) {
+  const reached = new Set();
+  function recordAccess(art) {
+    if (reached.has(art)) return;
+    reached.add(art);
+    (pfrAdvisorDependencies[art] ?? []).forEach(recordAccess);
+  }
+  earned.forEach(i => recordAccess(pfrTrophyRecords[i].art));
+
+  const roadmap = pfrRoadmap.flatMap(([title,,indices], stage) =>
+    indices.filter(i => i !== 0).map(i => ({i,stage,title}))
+  );
+  const next = roadmap.findLastIndex(({i}) => earned.has(i)) + 1;
+  const ready = [...roadmap.slice(next), ...roadmap.slice(0,next)].filter(({i}) =>
+    !earned.has(i) && (pfrAdvisorDependencies[pfrTrophyRecords[i].art] ?? []).every(art => reached.has(art))
+  );
+  if (ready.length || !earned.has(0)) return ready.slice(0,3);
+  return earned.has(pfrNationalDexIndex) ? [] : [{i:pfrNationalDexIndex}];
+}
+
+function pfrAdvisorGuideTarget(hash) {
+  return /^pfr-guide\/(pfr-trophy-\d+)$/.exec(hash)?.[1];
+}
+
+function renderPfrAdvisor(earned = pfrProgress()) {
+  const pt = localStorage.getItem('rp-trophy-language') === 'pt';
+  const label = (en,br) => pt ? br : en;
+  const requirements = {
+    pokedex:label('Requires 60 caught species.','Exige 60 espécies capturadas.'),
+    warehouse:label('Bring Celio the Ruby to get the Rainbow Pass.','Entregue o Ruby ao Celio para obter o Rainbow Pass.'),
+    hm:label('Get the Rainbow Pass to reach Four Island and find Waterfall.','Pegue o Rainbow Pass para ir a Four Island buscar Waterfall.'),
+    tower:label('Get the Rainbow Pass to reach Seven Island.','Pegue o Rainbow Pass para chegar a Seven Island.'),
+    'tanoby-unown':label('Get the Rainbow Pass and bring Surf and Strength.','Pegue o Rainbow Pass e leve Surf e Strength.'),
+    diploma:label('Plan trades with compatible Gen III games.','Planeje trocas com jogos compatíveis da terceira geração.'),
+    'pokedex-gold':label('Requires trades with compatible Gen III games.','Exige trocas com jogos compatíveis da terceira geração.'),
+  };
+  const suggestions = pfrAdvisorSuggestions(earned);
+  return `<section class="guidebox pfr-advisor">
+    <h2 class="heading">${label('Pokémon FireRed · Next trophies','Pokémon FireRed · Próximos troféus')}</h2>
+    ${suggestions.length ? `<ol>${suggestions.map(({i,stage,title}) => {
+      const trophy = pfrTrophyRecords[i];
+      const moment = title ? `${label('Stage','Etapa')} ${stage + 1} · ${title}` : label('Bonus pack · National Pokédex','Pacote bônus · Pokédex Nacional');
+      return `<li>
+        <div aria-hidden="true">${pfrTrophyBadge(i)}</div>
+        <div><small>${esc(moment)}</small><strong>${esc(pt ? trophy.portuguese : trophy.title)}</strong>
+          <p>${esc(pt ? trophy.description : trophy.english)}</p>
+          ${requirements[trophy.art] ? `<small>${esc(requirements[trophy.art])}</small>` : ''}
+        </div>
+        <a href="#pfr-guide/pfr-trophy-${pfrTrophyIds[i]}" aria-label="${esc(label('Open guide for ','Abrir guia de ') + (pt ? trophy.portuguese : trophy.title))}">${label('Open guide','Abrir guia')}</a>
+      </li>`;
+    }).join('')}</ol>` : `<p>${label('All FireRed trophies completed.','Todos os troféus do FireRed foram conquistados.')}</p>`}
+  </section>`;
+}
+
 
 const pfrTrophyGroups = ['STORY','UNMISSABLE','MISSABLE','COLLECTABLE','SIDE QUEST','MINIGAME','GRIND','RNG','BUGGY']
   .map(label => [label,pfrTrophyOrder.filter(i => pfrTrophyRecords[i].tags.includes(label))]);
